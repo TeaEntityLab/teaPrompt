@@ -113,6 +113,7 @@
             "openspec-survey-2026-11-25.md",
             "edu-agi-discourse-survey-2026-11-20.md",
             "prime-agent-survey-2026-08-06.md",
+            "llm-likert-ssr-survey-2026-11-29.md",
             "minimax-code-trace-map-survey-2026-09-19.md",
             "jev-diffusion-eval-survey-2026-09-19.md",
             "mcode-stack-survey-2026-11-10.md",
@@ -8831,6 +8832,59 @@
       "char_count": 29375
     },
     {
+      "path": "reflective-prompt-library/plans/llm-likert-ssr-survey-2026-11-29.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "llm-likert-ssr-survey-2026-11-29",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "../skills/reflective-review/SKILL.md#evidence-tiers",
+          "../skills/golden-benchmark-runner/SKILL.md#methods"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "Likert Readouts and Synthetic Survey Validity (2026-11-29)"
+        },
+        {
+          "level": 2,
+          "text": "Research Question"
+        },
+        {
+          "level": 2,
+          "text": "Evidence vs Inference"
+        },
+        {
+          "level": 3,
+          "text": "What SSR measured"
+        },
+        {
+          "level": 3,
+          "text": "What the four follow-up studies tested"
+        },
+        {
+          "level": 3,
+          "text": "Released code and limits"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability and Handoff"
+        }
+      ],
+      "line_count": 54,
+      "char_count": 8757
+    },
+    {
       "path": "reflective-prompt-library/plans/minimax-code-trace-map-survey-2026-09-19.md",
       "type": "prompt",
       "category": "prompt-library",
@@ -13910,6 +13964,7 @@
           "andy-lin-skills-levels-survey-2026-11-25.md",
           "openspec-survey-2026-11-25.md",
           "superpowers-skill-libraries-comparison-survey-2026-11-25.md",
+          "llm-likert-ssr-survey-2026-11-29.md",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -14137,8 +14192,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 706,
-      "char_count": 174027
+      "line_count": 707,
+      "char_count": 174451
     },
     {
       "path": "reflective-prompt-library/plans/pi-creators-stream-survey-2026-11-17.md",
@@ -26210,5 +26265,5 @@
       "char_count": 11339
     }
   ],
-  "total_files": 280
+  "total_files": 281
 }
