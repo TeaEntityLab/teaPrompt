@@ -75,6 +75,12 @@ Checked 2026-11-04: [OpenHands' architecture](https://github.com/OpenHands/OpenH
 
 Checked 2026-11-04: [n8n's license](https://github.com/n8n-io/n8n/blob/44bc5b0fec5507b401041de0f4271d5644f3f4a8/LICENSE.md) allows specified internal-business/non-commercial uses under the Sustainable Use License, excludes `.ee` portions into separate enterprise terms, and says other branches are not licensed by that grant. Do not collapse this into either “MIT/open-source equivalent” or “all commercial internal use prohibited.” This is source-based license classification, not legal advice or a deployment decision. The three other comparator root licenses inspected are MIT; service terms and dependencies need separate review before operation.
 
+### Worked reference: AG-UI run closure is not product acceptance
+
+In the [AG-UI 1.0 lifecycle](https://docs.ag-ui.com/spec/1.0/events/lifecycle#run_finished), `RUN_FINISHED` can report interruption, cancellation, or success. A success outcome can still list unanswered frontend tool calls in `pendingToolCallIds`. An older consumer can drop an unrecognized outcome and interpret its absence as run success. [Resuming an interrupt](https://docs.ag-ui.com/spec/1.0/basic/patterns/interrupt-resume) starts a new run; a [truncated stream](https://docs.ag-ui.com/spec/1.0/basic/transports#truncation) gives the consumer no outcome, not confirmation of cancellation.
+
+**Host review example (from the spec, not an integration test):** If a run pauses for approval to publish the current draft, the UI can show **Awaiting approval**. The approval names revision 7; if revision 8 is now current, the host rejects the stale proposal. Neither approval nor run success means **Published**. That status requires the host to authorize, commit, and verify publication. This illustrates the product/runtime ownership boundary in §2a of the [Runtime Trust Boundary](../04-agent/runtime-trust-boundary.md), not a recommendation to adopt AG-UI.
+
 ## What the Articles Establish—and Do Not
 
 ### Portal: identity integration is not a complete authorization proof
