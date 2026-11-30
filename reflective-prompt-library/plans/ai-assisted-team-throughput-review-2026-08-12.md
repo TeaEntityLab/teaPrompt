@@ -182,6 +182,14 @@ Use a small metric constellation; no single target is safe from gaming.
 | Stability and recovery | Escaped defects, change failures, rollback/recovery time | Lagging indicators; segment by risk. |
 | Human sustainability and understanding | Working time/fatigue signal plus whether the accountable owner can explain key decisions and evidence | Do not turn comprehension checks into performance theater or surveillance. |
 
+### Worked reference: measure delivery and learning separately
+
+[Simon Willison's November 2026 interview](https://www.youtube.com/watch?v=izuAcwXLDso) gives a personal estimate of how much code agents wrote, not a measure of accepted throughput. [METR's task-substitution analysis](https://metr.org/blog/2026-05-08-task-substitution-and-uplift/) explains why faster execution can change which work gets done. In a pilot, compare comparable work at the same acceptance bar and record newly feasible work separately. A prototype that would otherwise have stayed on the backlog is a new option, not time saved on work the team would have done.
+
+[Shen and Tamkin's randomized study (v3, §5.2.2)](https://arxiv.org/html/2601.20245v3) analyzed 52 developers learning Python's Trio library with or without GPT-4o chat assistance. The assisted group scored 4.15 points lower on the immediate unaided 27-point quiz (15.4 percentage points); the study found no statistically significant difference in completion time. This measures short-term comprehension in one setting, not long-term skill loss or the effect of autonomous coding agents.
+
+**Pilot implication:** Where learning matters, measure it alongside delivery. Let an agent recap the work, then ask the owner to use the diff and test output to diagnose a different failure without the agent. The recap helps the owner resume; the diagnosis shows what the owner can do.
+
 ## Evidence vs Inference
 
 ### Observed
