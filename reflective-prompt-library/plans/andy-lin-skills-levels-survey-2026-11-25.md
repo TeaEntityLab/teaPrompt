@@ -51,6 +51,27 @@ Checked 2026-11-25. The target video has no captions; a local Whisper `tiny` tra
 - **Inference (this record):** that the skills-over-agents framing restates TeaPrompt's existing architecture; that the owner's model-vs-skill routing heuristic is budget-sensible but not universal; that the Cherny quote is a *second independent source* for skill ablation, strengthening the deferred UAS-DOC2 note.
 - **Unknown:** whether Anthropic engineers literally said "stopped building agents" in any single primary source (the engineering post does not); whether the 70-platform count is current; L4/L5 ladder content.
 
+### Follow-through (2026-12-01): test the draft against no Skill
+
+Checked 2026-12-01: [SkillsBench v4, Table 2](https://arxiv.org/html/2602.12670v4#S5.T2)
+and [Appendix D.6](https://arxiv.org/html/2602.12670v4#A4.SS6). Across 87 selected
+terminal tasks and 18 model–harness configurations, the authors report a mean
+task pass rate of 33.9% without Skills and 50.5% with curated Skills. In the
+separate self-authored arm, agents used Anthropic's `skill-creator` to write
+packs from task materials.
+Fresh solvers scored 8.1–11.5 percentage points below the no-Skill baseline
+across the three configurations tested. The diagnostic mixes authoring,
+discovery, and execution, and Claude Code used different effort settings
+between arms. It did not compare the video's L1 and L2 or test human-reviewed
+drafts extracted from successful sessions.
+
+For example, test a drafted weekly-report Skill on the same unseen week with and
+without the Skill, using the same model, permissions, and source records. Record
+selection in the Skill arm separately from whether each report's totals match
+those records. Forcing invocation can test the report but not automatic
+selection. This reference is not a local measurement and does not reopen the
+[deferred retirement practice](skills-update-review-2026-11-25.md#what-stayed-deferred-and-why).
+
 ## TeaPrompt Contract Map and Disposition
 
 | Finding | Existing surface | Disposition |

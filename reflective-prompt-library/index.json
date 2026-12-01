@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-11-30T14:40:51.265232",
+  "generated_at": "2026-12-01T12:37:16.817939",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -15088,7 +15088,9 @@
       "dependencies": {
         "ref_file": [],
         "ref_snippet": [],
-        "markdown_links": []
+        "markdown_links": [
+          "skills-update-review-2026-11-25.md#what-stayed-deferred-and-why"
+        ]
       },
       "structure": [
         {
@@ -15116,6 +15118,10 @@
           "text": "Evidence vs Inference"
         },
         {
+          "level": 3,
+          "text": "Follow-through (2026-12-01): test the draft against no Skill"
+        },
+        {
           "level": 2,
           "text": "TeaPrompt Contract Map and Disposition"
         },
@@ -15136,8 +15142,8 @@
           "text": "Standing Non-Goals"
         }
       ],
-      "line_count": 97,
-      "char_count": 11145
+      "line_count": 118,
+      "char_count": 12472
     },
     {
       "path": "reflective-prompt-library/plans/ambition-prompts-survey-2026-11-14.md",
