@@ -82,3 +82,24 @@ target browser and viewport. Check that focus lands on the intended control
 and that at least part of it is visible in the rendered page. The same check
 must fail if the dialog is moved to cover the control completely, even when
 keyboard focus still lands on it. Checking DOM focus alone misses that failure.
+
+### Shadow replay: verify parity and side effects separately
+
+In [Anthropic's Messages API migration](https://www.anthropic.com/research/migrating-api-to-rust),
+the team ran inference once and replayed the response into Rust. This kept
+model variability out of the comparison. The shadow request still had to
+avoid counting twice toward the customer's limits or bill.
+
+**Illustrative offline test:** Replay the same fixed model event stream through
+both API versions. Compare the client-visible events and computed usage.
+Separately, inspect an isolated billing ledger: it must record exactly one
+charge, from the serving path. Check that each test catches its own failure:
+
+- Keep the visible text unchanged but change the candidate's token count.
+  The parity check must fail.
+- Keep the events and computed usage identical but let the shadow path record
+  a second charge. The ledger check must fail.
+
+These checks cover only the fixture. Shadowing live traffic or touching real
+billing requires separate Human Review before execution; a passing fixture
+does not authorize rollout.

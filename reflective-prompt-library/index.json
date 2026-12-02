@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-01T12:37:16.817939",
+  "generated_at": "2026-12-02T13:07:02.994712",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -942,10 +942,14 @@
         {
           "level": 2,
           "text": "Optional Worked Reference"
+        },
+        {
+          "level": 3,
+          "text": "Shadow replay: verify parity and side effects separately"
         }
       ],
-      "line_count": 84,
-      "char_count": 2812
+      "line_count": 105,
+      "char_count": 3898
     },
     {
       "path": "reflective-prompt-library/06-repo/codex-opencode.md",
