@@ -90,16 +90,24 @@ the team ran inference once and replayed the response into Rust. This kept
 model variability out of the comparison. The shadow request still had to
 avoid counting twice toward the customer's limits or bill.
 
-**Illustrative offline test:** Replay the same fixed model event stream through
-both API versions. Compare the client-visible events and computed usage.
-Separately, inspect an isolated billing ledger: it must record exactly one
-charge, from the serving path. Check that each test catches its own failure:
+**Illustrative offline output test:** Run one fixed, billable synthetic request
+through the old version as the serving path and the candidate as the shadow
+path, feeding both the same scripted model event stream. The client-visible
+event sequence and computed usage must match. Capture billing writes in a
+fresh, isolated ledger. After both paths and their fixture writes finish, the
+ledger must contain exactly one charge for the request, from the serving path.
+
+Start from a run that passes both checks. Inject one fault at a time:
 
 - Keep the visible text unchanged but change the candidate's token count.
   The parity check must fail.
+- Keep the concatenated text and computed usage the same but move the stream-end
+  event before the last text delta. The parity check must fail.
 - Keep the events and computed usage identical but let the shadow path record
   a second charge. The ledger check must fail.
+- Keep the events and computed usage identical but move the only charge to
+  the shadow path. The ledger check must fail even though the count is one.
 
-These checks cover only the fixture. Shadowing live traffic or touching real
-billing requires separate Human Review before execution; a passing fixture
-does not authorize rollout.
+This fixture does not check input parity or rate-limit accounting. Shadowing
+live traffic or touching real billing requires separate Human Review before
+execution. A passing fixture does not authorize rollout.

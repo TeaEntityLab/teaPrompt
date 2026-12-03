@@ -84,7 +84,6 @@ def test_context_human_review_required_set_matches_detection():
 
 
 def test_context_human_review_exempt_prompts_have_no_preamble_section():
-    """Exempt prompts keep Human Review cues in fenced templates only."""
     assert_human_review_exempt_have_no_preamble_section(
         CONTEXT_HUMAN_REVIEW_EXEMPT, CONTEXT_PROMPTS
     )

@@ -184,7 +184,7 @@ def assert_human_review_exempt_have_no_preamble_section(
     exempt: frozenset[str],
     prompts: tuple[Path, ...],
 ) -> None:
-    """Exempt prompts keep Human Review cues in fenced templates only."""
+    """Require no Human Review section in exempt prompts' preambles."""
     by_name = {p.name: p for p in prompts}
     for name in sorted(exempt):
         assert not has_human_review_preamble(by_name[name]), (

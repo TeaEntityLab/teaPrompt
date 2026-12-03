@@ -948,8 +948,8 @@
           "text": "Shadow replay: verify parity and side effects separately"
         }
       ],
-      "line_count": 105,
-      "char_count": 3898
+      "line_count": 113,
+      "char_count": 4453
     },
     {
       "path": "reflective-prompt-library/06-repo/codex-opencode.md",

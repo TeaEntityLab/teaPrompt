@@ -90,7 +90,6 @@ def test_agent_human_review_required_set_matches_detection():
 
 
 def test_agent_human_review_exempt_prompts_have_no_preamble_section():
-    """Exempt prompts keep Human Review cues in fenced templates only."""
     assert_human_review_exempt_have_no_preamble_section(
         AGENT_HUMAN_REVIEW_EXEMPT, AGENT_PROMPTS
     )
