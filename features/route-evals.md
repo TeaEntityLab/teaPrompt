@@ -1,7 +1,7 @@
 ---
 feature: route paraphrase evals
-source_commit: 7147e91
-last_verified_at: 2026-09-24
+source_commit: 15cd97c
+last_verified_at: 2026-12-03
 verification_status: passing
 ---
 

@@ -107,3 +107,29 @@ def test_historical_records_are_out_of_scope():
 
 def test_live_repo_record_hygiene_passes():
     assert main() == 0
+
+
+def test_external_claim_without_date_fails_from_ratchet_date(tmp_path):
+    bad = GOOD.replace("Do the thing.", "Do the thing. See https://example.com/spec for detail.")
+    errors, warnings = check_record(_write(tmp_path, "ratchet-2026-12-03.md", bad))
+    assert any("access date" in e for e in errors)
+    assert warnings == []
+
+
+def test_external_claim_with_date_passes_on_ratchet_date(tmp_path):
+    ok = GOOD.replace(
+        "Do the thing.",
+        "Do the thing. See https://example.com/spec (checked 2026-12-03).",
+    )
+    errors, warnings = check_record(_write(tmp_path, "ratchet-2026-12-03.md", ok))
+    assert errors == []
+    assert warnings == []
+
+
+def test_ratchet_ignores_fenced_urls_but_requires_a_date_for_prose(tmp_path):
+    text = GOOD + "\n~~~markdown\nhttps://example.com/example\n~~~\n\nhttps://example.com/spec\n"
+    errors, warnings = check_record(_write(tmp_path, "ratchet-2026-12-03.md", text))
+    assert len(errors) == 1
+    assert errors[0].startswith(f"line {len(text.splitlines())}:")
+    assert "access date" in errors[0]
+    assert warnings == []

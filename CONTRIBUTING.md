@@ -50,16 +50,17 @@ See [ROUTING_CONTRACT](reflective-prompt-library/plans/ROUTING_CONTRACT.md) (R8â
 
 ### Prompt Quality Requirements
 
-All prompts must include:
+All composable prompts (`00-core/`â€“`06-repo/`) must include:
 
-1. **Clear Purpose** - A concise statement of what the prompt achieves
-2. **Module Contract** - Structured definition of:
-   - **Trigger** - When to use this prompt
-   - **Methods** - Core techniques or approaches
-   - **Output** - Expected output format
-   - **Never** - Anti-patterns to avoid
-3. **Escalation** - When to route to other workflows or request human review
-4. **Evidence-Based** - Claims should be backed by research or experience where applicable
+1. **Clear Purpose** (`## Purpose`) - A concise statement of what the prompt achieves
+2. **Contract Headings** - Structured definition of:
+   - `## Scope` - In-scope and out-of-scope boundaries
+   - `## Acceptance Criteria` - Testable completion criteria
+   - `## Falsifiability` - Concrete condition that would refute or fail the guidance
+   - `## Human Review` - Escalation trigger to `reflective-risk` when high-risk conditions apply
+3. **Evidence-Based** - Claims should be backed by research or experience where applicable
+
+*(Note: `Module Contract` with `Trigger`, `Methods`, `Output`, `Never`, and `Escalation` is the `SKILL.md` workflow skill schema below, not the composable prompt schema.)*
 
 ### Skill Quality Requirements
 
@@ -171,6 +172,7 @@ Contributions must pass these quality gates:
 
 ### New Skills
 
+- **Core freeze:** The nine core workflow skills are frozen (`CORE_SKILLS` in `validate_skill_examples.py`); adding a tenth core skill requires the three-recurrence promotion gate and explicit human approval. Optional domain packs (`DOMAIN_PACK_SKILLS`) require explicit human approval, a decision record, demotion triggers, and registry/guard updates per `reflective-prompt-library/06-repo/AGENTS.md`.
 - Add to `reflective-prompt-library/skills/`
 - Create subdirectory with `SKILL.md`
 - Include required frontmatter with governance metadata

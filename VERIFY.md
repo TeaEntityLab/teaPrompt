@@ -22,7 +22,7 @@ python -m pip install -r reflective-prompt-library/requirements-dev.txt
 make all                                # full gate: pytest + 8 validator scripts + 3 route evals
 ```
 
-Expected: exit 0. Total wall time ~15–30 s.
+Expected: exit 0. Wall time depends on Python, hardware, and fixture size.
 
 ## Doctor (fast smoke, ~2 s)
 
@@ -58,6 +58,10 @@ Per-feature commands live in `features/`:
   `arm-blinded-eval-harness`, `router-trace-linter`, and `governed-delivery`.
   The [current inventory and disposition](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#lint-warning-disposition-2026-10-12)
   preserves the earlier baseline and unchanged thresholds; it is not a waiver.
+- The Markdown scans in `lint_skills.py` and `validate_links.py` prune hidden
+  directories (including `.venv/`) and known cache directories. The linter
+  also checks co-installed pack `TEMPLATES.md` and `ARTIFACTS.md` files for
+  dangerous patterns.
 - `make validate` runs the route evals; `make test` runs pytest. `make all`
   runs both.
 - Repository tooling requires Python 3.9+ and the development requirements

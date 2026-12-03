@@ -15,6 +15,10 @@ import sys
 from pathlib import Path
 from typing import List, Dict, Tuple
 
+import yaml
+
+from markdown_scan import iter_markdown_files, unfenced_lines
+
 
 class LinkValidator:
     def __init__(self, repo_root: str):
@@ -35,11 +39,8 @@ class LinkValidator:
             "total_errors": 0
         }
 
-        # Find all markdown files
-        md_files = list(self.repo_root.rglob("*.md"))
-        results["total_files"] = len(md_files)
-
-        for md_file in md_files:
+        for md_file in iter_markdown_files(self.repo_root):
+            results["total_files"] += 1
             self.validate_file(md_file, results)
 
         results["total_errors"] = (
@@ -143,9 +144,10 @@ class LinkValidator:
     
     def validate_markdown_links(self, content: str, file_path: Path, relative_path: Path, results: Dict):
         """Validate markdown links."""
+        stripped_content = "\n".join(unfenced_lines(content))
         # Match [text](url) but not [text]: url style
         pattern = r'\[([^\]]+)\]\(([^)]+)\)'
-        matches = re.findall(pattern, content)
+        matches = re.findall(pattern, stripped_content)
         
         for text, url in matches:
             # Skip external URLs and anchor links
@@ -195,36 +197,47 @@ class LinkValidator:
             err("Missing frontmatter delimiter (---)")
             return
 
-        frontmatter_end = content.find('---', 3)
-        if frontmatter_end == -1:
+        fm_match = re.match(
+            r'^---\r?\n(.*?)^---(?:\r?\n|\Z)',
+            content,
+            re.DOTALL | re.MULTILINE,
+        )
+        if not fm_match:
             err("Unclosed frontmatter delimiter")
             return
 
-        # Top-level-aware parse: a top-level key starts at column 0; indented
-        # lines belong to the preceding key (e.g. the metadata map).
-        top_level: Dict[str, str] = {}
-        for line in content[3:frontmatter_end].split('\n'):
-            if not line or line.startswith((' ', '\t', '#')):
-                continue
-            if ':' not in line:
-                continue
-            key, value = line.split(':', 1)
-            top_level[key.strip()] = value.strip()
+        try:
+            parsed = yaml.safe_load(fm_match.group(1))
+        except yaml.YAMLError as exc:
+            err(f"Invalid YAML frontmatter: {exc}")
+            return
+
+        if parsed is None:
+            parsed = {}
+        if not isinstance(parsed, dict):
+            err("Frontmatter must be a YAML mapping")
+            return
+
+        top_level_keys = {str(k) for k in parsed.keys()}
 
         for field in ('name', 'description', 'license'):
-            if field not in top_level:
+            if field not in parsed:
                 err(f"Missing required field: {field}")
+            else:
+                value = parsed[field]
+                if not isinstance(value, str) or not value.strip():
+                    err(f"{field} must be a non-empty string")
 
-        for field in sorted(set(top_level) - self.SPEC_TOP_LEVEL_FIELDS):
+        for field in sorted(top_level_keys - self.SPEC_TOP_LEVEL_FIELDS):
             err(
                 f"Spec-unknown top-level field: {field} "
                 f"(allowed: {sorted(self.SPEC_TOP_LEVEL_FIELDS)}; "
                 "put extra properties under metadata:)"
             )
 
-        name = top_level.get('name', '')
-        if name:
-            if len(name) > self.SPEC_NAME_MAX or not self.SPEC_NAME_RE.match(name):
+        name = parsed.get('name')
+        if isinstance(name, str) and name.strip():
+            if len(name) > self.SPEC_NAME_MAX or not self.SPEC_NAME_RE.fullmatch(name):
                 err(
                     f"Spec-invalid name: {name!r} (lowercase alphanumerics and "
                     "single hyphens, no leading/trailing hyphen, max 64 chars)"
@@ -235,10 +248,10 @@ class LinkValidator:
                     f"{file_path.parent.name!r}"
                 )
 
-        description = top_level.get('description', '').strip('"\'')
-        if description and len(description) > self.SPEC_DESCRIPTION_MAX:
+        description = parsed.get('description')
+        if isinstance(description, str) and len(description.strip()) > self.SPEC_DESCRIPTION_MAX:
             err(
-                f"description exceeds spec cap: {len(description)} chars "
+                f"description exceeds spec cap: {len(description.strip())} chars "
                 f"(max {self.SPEC_DESCRIPTION_MAX})"
             )
 

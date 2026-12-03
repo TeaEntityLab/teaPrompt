@@ -1,15 +1,14 @@
 ---
 feature: standalone validators
-source_commit: 13fc95c
-last_verified_at: 2026-10-07
+source_commit: 15cd97c
+last_verified_at: 2026-12-03
 verification_status: passing
 ---
 
 # Standalone validators
 
-`source_commit` names the committed base. The verification includes the
-current uncommitted runtime-review repairs; this map refresh changes
-documentation, not validator behavior or acceptance rules.
+`source_commit` identifies the base of the worktree used for this map.
+Validator results apply to the tested tree; rerun after covered source changes.
 
 ## Entry points
 
@@ -36,6 +35,9 @@ python3 $P/validate_route_fixture.py      # ROUTE-002/003 minimum counts
   This observation is not an acceptance waiver: R10 covers only
   `agent-governance-scaffold` body length, and new or changed warnings remain
   findings to triage. Any error is a failure.
+- The linter and link validator prune hidden and known cache directories.
+  The linter scans co-installed pack `TEMPLATES.md` and `ARTIFACTS.md` files
+  for dangerous patterns.
 
 ## Failure paths
 

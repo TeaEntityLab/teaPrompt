@@ -389,3 +389,42 @@ def test_default_roots_cover_existing_dirs_only(tmp_path: Path):
         home / ".claude" / "skills",
         home / ".grok" / "skills",
     }
+
+
+def test_default_roots_permission_error_reports_root_and_continues(
+    tmp_path: Path, installation_guide_text: str, monkeypatch, capsys
+):
+    repo = _make_repo(tmp_path)
+    _write_skill(repo, "reflective-brief")
+    _commit_skills(repo)
+    pinned_root = tmp_path / "pinned-root"
+    assert (
+        _run_pinned(
+            repo, tmp_path, installation_guide_text, pinned_root, "HEAD", "reflective-brief"
+        ).returncode
+        == 0
+    )
+    blocked_root = tmp_path / "blocked-root"
+
+    spec = importlib.util.spec_from_file_location(
+        "verify_installed_skills", VERIFIER_SOURCE
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    orig_stat = Path.stat
+
+    def fake_stat(self: Path, *args, **kwargs):
+        if self == blocked_root:
+            raise PermissionError(1, "Operation not permitted", str(self))
+        return orig_stat(self, *args, **kwargs)
+
+    monkeypatch.setattr(module, "repo_root", lambda _start: repo)
+    monkeypatch.setattr(module, "default_roots", lambda _home: [blocked_root, pinned_root])
+    monkeypatch.setattr(Path, "stat", fake_stat)
+
+    rc = module.main([])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert f"FAIL root: {blocked_root}" in out
+    assert "OK pinned reflective-brief" in out

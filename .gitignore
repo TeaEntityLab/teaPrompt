@@ -24,3 +24,9 @@ reflective-prompt-library/plans/route-*-results.json
 .env
 .venv/
 *.pyc
+.omx/
+.benchmarks/
+reflective-prompt-library/.benchmarks/
+.ruff_cache/
+.claude/settings.local.json
+.devin/

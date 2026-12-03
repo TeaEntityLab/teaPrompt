@@ -21,7 +21,10 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from markdown_scan import unfenced_lines
+
 ADOPTION_DATE = date(2026, 7, 12)
+EXTERNAL_DATE_RATCHET_FROM = date(2026, 12, 3)
 
 DATED_RECORD = re.compile(r"(20\d\d)-(\d\d)-(\d\d)\.md$")
 STATUS_BANNER = re.compile(r"^>\s+\*\*Status", re.MULTILINE)
@@ -33,7 +36,6 @@ FALSIFIABILITY_HEADING = re.compile(r"^#{2,4}\s+Falsif", re.MULTILINE)
 LEDGER_HEADING = re.compile(r"^#{2,4}\s+.*Candidate Adoption Ledger", re.MULTILINE)
 INFERENCE_TAG = re.compile(r"\[INFERENCE\]")
 CANDIDATE_SIGNAL = re.compile(r"Candidate Adoption Ledger|\|\s*Candidate\s*\|")
-FENCE = re.compile(r"^```")
 DATE_NEAR = re.compile(r"(?:checked|accessed|as of|retrieved)\s+20\d\d-\d\d-\d\d", re.IGNORECASE)
 
 
@@ -48,18 +50,11 @@ def record_date(path: Path):
 
 
 def _external_claim_lines_missing_date(text: str) -> list[int]:
-    """Lines with a bare URL outside code fences and without a nearby access date.
-
-    Heuristic → warning, never a hard error (avoids false positives on link
-    references and citations that carry their date on an adjacent line)."""
+    """Locate URL lines outside fenced examples without a nearby access date."""
     missing = []
-    in_fence = False
-    lines = text.splitlines()
+    lines = unfenced_lines(text)
     for i, line in enumerate(lines):
-        if FENCE.match(line.strip()):
-            in_fence = not in_fence
-            continue
-        if in_fence or "http://" not in line and "https://" not in line:
+        if "http://" not in line and "https://" not in line:
             continue
         window = " ".join(lines[max(0, i - 1): i + 2])
         if not DATE_NEAR.search(window):
@@ -82,8 +77,15 @@ def check_record(path: Path) -> tuple[list[str], list[str]]:
     if CANDIDATE_SIGNAL.search(text) and not LEDGER_HEADING.search(text):
         errors.append("proposes candidates but has no 'Candidate Adoption Ledger' heading")
 
-    for ln in _external_claim_lines_missing_date(text):
-        warnings.append(f"line {ln}: external (http) claim without a nearby access date")
+    missing_date_lines = _external_claim_lines_missing_date(text)
+    d = record_date(path)
+    enforce_date_ratchet = d is not None and d >= EXTERNAL_DATE_RATCHET_FROM
+    for ln in missing_date_lines:
+        msg = f"line {ln}: external (http) claim without a nearby access date"
+        if enforce_date_ratchet:
+            errors.append(msg)
+        else:
+            warnings.append(msg)
     return errors, warnings
 
 
@@ -121,7 +123,11 @@ def main() -> int:
     print("\n" + "=" * 60)
     print(f"Enforced records (>= {ADOPTION_DATE.isoformat()}): {enforced}")
     print(f"Skipped historical records: {skipped}")
-    print(f"Errors: {total_errors} | Warnings: {total_warnings}")
+    print(
+        f"Errors: {total_errors} | Warnings: {total_warnings} "
+        f"(legacy < {EXTERNAL_DATE_RATCHET_FROM.isoformat()}; "
+        f"enforced as errors on >= {EXTERNAL_DATE_RATCHET_FROM.isoformat()})"
+    )
 
     if total_errors:
         print(f"\n❌ Record-hygiene validation failed: {', '.join(failing)}")

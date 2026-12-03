@@ -92,11 +92,6 @@ This contract applies to:
   fixed with its keywords. `test_route_004_independent_holdout.py` guards its pre-tuning
   baseline (35/63) as a floor and keeps its phrases out of every routed surface and fixture.
 
-### R10: Brief-before-plan
-
-- Phrases that scope goals, assumptions, or stakeholder alignment **before** PRD/ticket artifacts route to `reflective-brief`, not `reflective-spec-plan`.
-- Skill-catalog questions (which skill handles X) route to `reflective-dispatch`, not execution workflows.
-
 ### R9: Production-negation and plan-only boundaries
 
 - Phrases that **negate** production risk (e.g. "not production deploy", 不是正式環境風險)
@@ -104,6 +99,11 @@ This contract applies to:
 - Planning-only requests with explicit no-code context route to `reflective-spec-plan`,
   even when incidental words like "change" appear in "code changes".
 - Add holdout cases for these boundaries before tuning router keyword lists.
+
+### R10: Brief-before-plan
+
+- Phrases that scope goals, assumptions, or stakeholder alignment **before** PRD/ticket artifacts route to `reflective-brief`, not `reflective-spec-plan`.
+- Skill-catalog questions (which skill handles X) route to `reflective-dispatch`, not execution workflows.
 
 ### R11: Approved-spec delivery
 

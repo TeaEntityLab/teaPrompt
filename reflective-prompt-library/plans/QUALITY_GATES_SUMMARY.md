@@ -18,8 +18,8 @@ This document summarizes the Phase 1 quality gates implemented for TeaPrompt bas
   required name/description/license, top-level field whitelist (extra properties
   must nest under `metadata:`), name regex + directory match, description ≤1024 chars
 
-**Results:**
-- Latest observed `validate_links.py` scan: 190 files, 0 errors (2026-09-16 snapshot; snapshot-sensitive).
+**Historical results** (see [Key Metrics](#key-metrics) for newer evidence):
+- `validate_links.py` scanned 190 files with 0 errors (2026-09-16 snapshot).
 - All links and schema references were valid in that run.
 
 **Usage:**
@@ -38,7 +38,7 @@ python3 reflective-prompt-library/plans/validate_links.py
 - Documents structure (headings hierarchy)
 - Categorizes content by library structure
 
-**Results:**
+**Historical results** (current inventory: [`index.json`](../index.json)):
 - Observed generated index: 183 total files, 169 prompts and 14 skills after `generate_index.py` (2026-10-01 snapshot; includes prompt-library docs, skills, plans records and active planning artifacts).
 - 2 main categories (prompt-library, skills)
 - 10 prompt-library subcategories
@@ -64,8 +64,8 @@ python3 reflective-prompt-library/plans/generate_index.py
 - Inventories repository docs/plans as `document` without applying routing-input
   heuristics; prompt/skill checks run only on `00-core`–`06-repo` and `SKILL.md`.
 
-**Results:**
-- Latest observed lint run (2026-09-16): scanned 190 files
+**Historical results** (see [Key Metrics](#key-metrics) for newer evidence):
+- The 2026-09-16 lint run scanned 190 files.
 - 0 errors, 1 warning (non-blocking): `agent-governance-scaffold/SKILL.md` body exceeds the 20k-char length threshold (26,291 chars as lint measures the whole file) — accepted per the 2026-07-18 panels; shrink candidates stay ledgered as R10 in the panel record
 - 40 composable prompt/skill files with suggestions (non-blocking)
 - All 9 core + 5 domain-pack skills pass validation
@@ -223,6 +223,11 @@ are separate, unmeasured claims.
 - agent-governance-scaffold (high, true, false, medium)
 - governed-delivery (high, true, false, medium)
 - verification-map-generator (low, false, false, medium)
+- headless-agent-cli-contract (medium, true, true, low)
+- arm-blinded-eval-harness (medium, true, false, low)
+- acceptance-join-validator (low, false, false, low)
+- golden-benchmark-runner (medium, true, true, medium)
+- router-trace-linter (low, false, false, low)
 
 
 **Validation:** Created `validate_governance.py` to ensure compliance
@@ -430,7 +435,7 @@ evals 100% ([record](self-governance-dogfood-2026-09-24.md)).
 
 ### Done ✅
 
-1. **CI/CD** — `.github/workflows/python-tools.yml` configures independent Python 3.9 and 3.10 matrix workers, each installing the existing development requirements with its selected interpreter and running `make all`. This corrects the former multiline input's single-default execution; remote runs remain unobserved ([record, accessed 2026-10-10](whole-project-review-2026-10-09.md#post-preparation-evidence-and-ci-reconciliation-2026-10-10)).
+1. **CI/CD** — `.github/workflows/python-tools.yml` configures independent Python 3.9, 3.10, and 3.13 matrix workers, each installing the development requirements with its selected interpreter and running `make all`. This configuration does not establish a remote pass ([historical record, accessed 2026-10-10](whole-project-review-2026-10-09.md#post-preparation-evidence-and-ci-reconciliation-2026-10-10)).
    The [dated checkpoint-evidence correction](whole-project-review-2026-10-09.md#checkpoint-evidence-advisory-correction-2026-10-10)
    preserves the already-passed local branches, separates initial book-script
    creation from later revisions, and extends source bounds to Claude/Codex
@@ -443,7 +448,7 @@ evals 100% ([record](self-governance-dogfood-2026-09-24.md)).
 2. **ROUTE-001/002/003 in CI** — 128 + 138 + 108 paraphrases at 100% consistency (seeded fixtures); `validate_route_fixture.py` gates minimum coverage
 3. **Governance validators** — links, lint, governance metadata and GD template defaults, PROJECT_KNOWLEDGE, record hygiene, benchmark fixture, skill examples, route fixtures (eight validators; `Makefile` owns the composition)
 4. **Harness policy docs** — CONTRIBUTING, AGENTS, SKILL_INSTALLATION, maintenance playbook
-  5. **Doc anti-drift** — `test_routing_contract.py`, cheatsheet parity tests, `test_readme_governance.py`, `test_thinking_prompts_eval_harness.py`, `test_engineering_prompts_eval_harness.py`, `test_prompt_cross_links.py`, `test_core_prompts_eval_harness.py`, `test_human_review_library_registry.py`, `test_prompt_skill_links_library_registry.py`, `test_prompt_contract_library_registry.py`, `test_prompt_primary_workflow_surface_library_registry.py`, `test_workflow_skill_coverage_library_registry.py`, `test_prompt_eval_harness_score_library_registry.py`, `test_prompt_workflow_skill_reference_library_registry.py`, `test_prompt_eval_harness_fixture_library_registry.py`, `test_prompt_category_paths_library_registry.py`, `test_prompt_governance_surface_paths_library_registry.py`, `test_skill_verification_panel_record.py`, `test_installed_skills_general_lessons_record.py`, `test_llm_judge_lifecycle_survey_record.py`, `test_skill_scenario_panel_adoption_state.py`, `test_september_skills_review_record.py`, `test_flow_pack_adoption_state.py`, `test_governance_workflow_self_control_adoption.py`, `test_agent_governance_scaffold_adoption_state.py`, `test_flow_generator_consumers.py`, `test_flow_loop_consumers.py`, `test_skills_september_concepts_review_record.py`, `test_skill_module_contract.py`, `test_governed_delivery_adoption_state.py` (Escalation subsection + Trigger/Methods/Output/Never; 1802+ pytest anti-drift suite in CI); reciprocal thinking-lens ↔ skill checks and `00-core` + composable `Primary workflow` / route-trace guards check registered surfaces, structure, and declared protocols, not exact live-skill prose.
+  5. **Doc anti-drift** — `test_routing_contract.py`, cheatsheet parity tests, `test_readme_governance.py`, `test_thinking_prompts_eval_harness.py`, `test_engineering_prompts_eval_harness.py`, `test_prompt_cross_links.py`, `test_core_prompts_eval_harness.py`, `test_human_review_library_registry.py`, `test_prompt_skill_links_library_registry.py`, `test_prompt_contract_library_registry.py`, `test_prompt_primary_workflow_surface_library_registry.py`, `test_workflow_skill_coverage_library_registry.py`, `test_prompt_eval_harness_score_library_registry.py`, `test_prompt_workflow_skill_reference_library_registry.py`, `test_prompt_eval_harness_fixture_library_registry.py`, `test_prompt_category_paths_library_registry.py`, `test_prompt_governance_surface_paths_library_registry.py`, `test_skill_verification_panel_record.py`, `test_installed_skills_general_lessons_record.py`, `test_llm_judge_lifecycle_survey_record.py`, `test_skill_scenario_panel_adoption_state.py`, `test_september_skills_review_record.py`, `test_flow_pack_adoption_state.py`, `test_governance_workflow_self_control_adoption.py`, `test_agent_governance_scaffold_adoption_state.py`, `test_flow_generator_consumers.py`, `test_flow_loop_consumers.py`, `test_skills_september_concepts_review_record.py`, `test_skill_module_contract.py`, `test_governed_delivery_adoption_state.py` (Escalation subsection + Trigger/Methods/Output/Never; 1819+ pytest anti-drift suite in CI); reciprocal thinking-lens ↔ skill checks and `00-core` + composable `Primary workflow` / route-trace guards check registered surfaces, structure, and declared protocols, not exact live-skill prose.
 6. **Reliability follow-through (2026-11-27)** — [record](reliability-follow-through-2026-11-27.md): ROUTE-002/003 floors permit growth; anti-leak checks keep all routing fixtures out of cheatsheets and skill files. Independent ROUTE-004 measured 35/63 (55.6%), with its untouched baseline guarded in pytest; `make route-holdout` reports it outside `all`. Pinned-install consumer tests exercise committed-byte installs, tamper/stale/live/dangling checks and failure preservation; `make verify-installed` inspects this host outside CI. Decision Index entries dated from 2026-11-01 are capped at 1,000 characters.
 
 ### Ongoing maintenance (not blockers)

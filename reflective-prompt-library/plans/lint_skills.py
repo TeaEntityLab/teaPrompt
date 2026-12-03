@@ -19,6 +19,8 @@ from pathlib import Path
 from typing import Dict, List, Any
 from datetime import datetime
 
+from markdown_scan import iter_markdown_files
+
 
 PROMPT_CATEGORY_DIRS = frozenset(
     {"00-core", "01-thinking", "02-engineering", "03-context", "04-agent", "05-domain", "06-repo"}
@@ -70,12 +72,21 @@ class SkillLinter:
             r'sudo',
         ]
     
+    def _is_skill_support_doc(self, relative_path: Path) -> bool:
+        """Return True for co-installed skill TEMPLATES.md / ARTIFACTS.md files."""
+        parts = relative_path.parts
+        return (
+            len(parts) == 4
+            and parts[0] == "reflective-prompt-library"
+            and parts[1] == "skills"
+            and parts[3] in {"TEMPLATES.md", "ARTIFACTS.md"}
+        )
+
     def lint_all(self) -> Dict:
         """Run linter on all markdown files."""
-        md_files = list(self.repo_root.rglob("*.md"))
-        self.results["total_files"] = len(md_files)
-        
-        for md_file in md_files:
+        self.results["total_files"] = 0
+        for md_file in iter_markdown_files(self.repo_root):
+            self.results["total_files"] += 1
             file_result = self.lint_file(md_file)
             self.results["file_results"].append(file_result)
             
@@ -111,12 +122,18 @@ class SkillLinter:
                 self.check_dangerous_patterns(content, result)
                 self.check_human_review_triggers(content, result)
                 self.check_body_length(content, result)
+            elif self._is_skill_support_doc(relative_path):
+                self.check_dangerous_patterns(content, result)
             
             return result
             
         except Exception as e:
+            try:
+                shown = str(file_path.absolute().relative_to(self.repo_root))
+            except ValueError:
+                shown = str(file_path)
             return {
-                "file": str(file_path.relative_to(self.repo_root)),
+                "file": shown,
                 "type": "error",
                 "errors": [f"Failed to read file: {e}"],
                 "warnings": [],

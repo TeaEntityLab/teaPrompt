@@ -19,6 +19,7 @@ Exit status is nonzero on any FAIL. Requires Python 3.9+, ``git``. Writes nothin
 
 import argparse
 import os
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -553,13 +554,24 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"FAIL repo: {exc}", file=sys.stderr)
         return 2
     skills_dir = repo / SKILLS_PREFIX
+    total_fails = 0
     if args.root:
         roots = [Path(item) for group in args.root for item in group]
     else:
         home = Path(os.path.expanduser("~"))
-        roots = [path for path in default_roots(home) if path.is_dir()]
-    total_fails = 0
-    if not roots:
+        roots = []
+        for path in default_roots(home):
+            try:
+                mode = path.stat().st_mode
+            except (FileNotFoundError, NotADirectoryError):
+                continue
+            except OSError as exc:
+                print(f"FAIL root: {path} ({exc})")
+                total_fails += 1
+            else:
+                if stat.S_ISDIR(mode):
+                    roots.append(path)
+    if not roots and total_fails == 0:
         print("SUMMARY: no install roots found")
     for root in roots:
         findings, ignored = check_root(

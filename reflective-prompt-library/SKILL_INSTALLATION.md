@@ -112,6 +112,23 @@ the shipped `SKILL.md` frontmatter stays host-portable. **Dated supersession 202
 
 Companion examples live under `reflective-prompt-library/skills/examples/` and are part of the host-facing documentation surface. Co-install them when the target host supports companion files or when operators need example output shapes; the examples are not semantic execution proof.
 
+## Quick CLI Wrapper
+
+Instead of pasting the bash functions in [Install helpers](#install-helpers) into each fresh shell, run [scripts/install-skills.sh](../scripts/install-skills.sh) (which extracts and runs those canonical helpers directly) or `make install DEST=<skills-dir>`:
+
+```bash
+./scripts/install-skills.sh --dest .claude/skills            # copy 9 core skills
+./scripts/install-skills.sh --dest .claude/skills --packs    # also install registered domain packs
+./scripts/install-skills.sh --dest ~/.claude/skills --mode pinned --ref HEAD
+make install DEST=.claude/skills
+```
+
+The wrapper runs the helpers in the checkout it came from; run it only from
+a checkout you trust. Relative destinations are resolved from your current
+directory. In pinned mode, `--ref` selects both the entries and their bytes
+from one commit in the wrapper's checkout. Use `--source DIR` only with copy
+or symlink mode. A pin does not pin the wrapper itself.
+
 ## Install helpers
 
 Prerequisites: a POSIX `sh` with `cp` and `ln` (`install_skills_pinned`

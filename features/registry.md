@@ -1,7 +1,7 @@
 ---
 feature: skill registry cardinality
-source_commit: 13fc95c
-last_verified_at: 2026-10-07
+source_commit: 15cd97c
+last_verified_at: 2026-12-03
 verification_status: passing
 ---
 

@@ -16,7 +16,7 @@ Doing the right thing > doing things right.
 
 ## 北極星（North Star）
 
-TeaPrompt 幫助人類與宿主 agent 為任務選擇**恰當的嚴謹度**，記錄**決策理由**，並以**證據**驗證結果 —— 透過可組合的 prompt 層與九個 workflow skills 作為自然語言 harness policy，**不**自建 agent runtime。
+TeaPrompt 幫助人類與宿主 agent 為任務選擇**恰當的嚴謹度**，記錄**決策理由**，並以**證據**驗證結果 —— 透過可組合的 prompt 層、九個核心 workflow skills 與可選的已註冊 domain packs 作為自然語言 harness policy，**不**自建 agent runtime。
 
 完整庫文件：[reflective-prompt-library/README.zh-TW.md](reflective-prompt-library/README.zh-TW.md)。
 
@@ -56,12 +56,12 @@ TeaPrompt 幫助人類與宿主 agent 為任務選擇**恰當的嚴謹度**，�
 reflective-prompt-library/README.md
 ```
 
-或直接安裝 workflow skill 到兼容目錄：
+或將整個 skill 目錄（請勿只複製單一 `SKILL.md`，部分 domain packs 內含相依的 `TEMPLATES.md` / `ARTIFACTS.md`）安裝到兼容目錄：
 
 ```text
-.claude/skills/<skill-name>/SKILL.md
-~/.codex/skills/<skill-name>/SKILL.md
-.agents/skills/<skill-name>/SKILL.md
+.claude/skills/<skill-name>/
+~/.codex/skills/<skill-name>/
+.agents/skills/<skill-name>/
 ```
 
 各平台安裝路徑請見 [Skill Installation Guide（繁中精簡版）](reflective-prompt-library/SKILL_INSTALLATION.zh-TW.md)，helper 定義以[英文版](reflective-prompt-library/SKILL_INSTALLATION.md)為準。

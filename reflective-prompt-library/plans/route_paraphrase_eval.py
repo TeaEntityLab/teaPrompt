@@ -1199,21 +1199,30 @@ def main():
     print(f"\n💾 Results saved to: {output_file}")
     
     # Exit with appropriate code
-    hard_gates_pass = (
-        results["summary"]["consistency_rate"] >= eval.phase1_consistency_min
-        and results["summary"]["trace_coverage_rate"] == 1.0
-        and len(results["summary"]["silent_downgrade_incidents"]) == 0
-        and len(results["summary"].get("enhancement_visibility_failures", [])) == 0
-    )
+    failed_gates = []
+    if results["summary"]["consistency_rate"] < eval.phase1_consistency_min:
+        failed_gates.append(
+            f"{results['summary']['consistency_rate']:.1%} "
+            f"consistency < {eval.phase1_consistency_min:.0%} Phase-1 threshold"
+        )
+    if results["summary"]["trace_coverage_rate"] != 1.0:
+        failed_gates.append(
+            f"low-confidence trace coverage {results['summary']['trace_coverage_rate']:.1%} < 100%"
+        )
+    if len(results["summary"]["silent_downgrade_incidents"]) > 0:
+        failed_gates.append(
+            f"{len(results['summary']['silent_downgrade_incidents'])} silent downgrade incident(s)"
+        )
+    if len(results["summary"].get("enhancement_visibility_failures", [])) > 0:
+        failed_gates.append(
+            f"{len(results['summary']['enhancement_visibility_failures'])} enhancement visibility failure(s)"
+        )
 
-    if hard_gates_pass:
+    if not failed_gates:
         print("✅ Eval passed: Phase-1 consistency threshold met")
         return 0
     else:
-        print(
-            f"❌ Eval failed: {results['summary']['consistency_rate']:.1%} "
-            f"consistency < {eval.phase1_consistency_min:.0%} Phase-1 threshold"
-        )
+        print(f"❌ Eval failed: {'; '.join(failed_gates)}")
         return 1
 
 

@@ -166,3 +166,70 @@ def test_reflective_risk_human_review_flag_is_pinned():
         / "SKILL.md"
     ).read_text(encoding="utf-8").split("---", 2)[1]
     assert "human_review_required: true" in meta
+
+
+def test_governance_rejects_fields_under_non_metadata_nested_mapping(tmp_path):
+    skills_dir = tmp_path / "reflective-prompt-library" / "skills" / "reflective-brief"
+    skills_dir.mkdir(parents=True)
+    skills_dir.joinpath("SKILL.md").write_text(
+        """---
+name: reflective-brief
+description: test
+license: MIT
+extra:
+  risk_level: low
+  human_review_required: false
+  external_io: false
+  context_load: low
+---
+# Test
+""",
+        encoding="utf-8",
+    )
+    results = GovernanceValidator(str(tmp_path)).validate_all()
+    assert results["invalid_skills"] == 1
+    assert any(
+        "Missing required field" in err
+        for item in results["errors"]
+        for err in item["errors"]
+    )
+
+
+def test_governance_ignores_triple_dashes_inside_quoted_description(tmp_path):
+    skills_dir = tmp_path / "reflective-prompt-library" / "skills" / "reflective-brief"
+    skills_dir.mkdir(parents=True)
+    skills_dir.joinpath("SKILL.md").write_text(
+        """---
+name: reflective-brief
+description: "checks --- separator"
+license: MIT
+metadata:
+  risk_level: low
+  human_review_required: false
+  external_io: false
+  context_load: low
+---
+# Test
+""",
+        encoding="utf-8",
+    )
+    results = GovernanceValidator(str(tmp_path)).validate_all()
+    assert results["invalid_skills"] == 0, results["errors"]
+
+
+def test_governance_does_not_coerce_yaml_boolean_aliases(tmp_path):
+    skill_file = tmp_path / "reflective-prompt-library" / "skills" / "reflective-brief" / "SKILL.md"
+    skill_file.parent.mkdir(parents=True)
+    skill_file.write_text(
+        "---\nname: reflective-brief\ndescription: test\nlicense: MIT\n"
+        "metadata:\n  risk_level: low\n  human_review_required: off\n"
+        "  external_io: false\n  context_load: low\n---\n# Test\n",
+        encoding="utf-8",
+    )
+    results = GovernanceValidator(str(tmp_path)).validate_all()
+    assert results["invalid_skills"] == 1
+    assert any(
+        "Invalid value for human_review_required: off" in err
+        for item in results["errors"]
+        for err in item["errors"]
+    )

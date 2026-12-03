@@ -55,7 +55,18 @@ reflective-prompt-library/skills/
 
 ## 開始之前
 
-前置需求：POSIX `sh`，以及 `cp` 與 `ln`；`install_skills_pinned` 另需 `git`、`tar`、`mktemp`。以下每個 shell 都要做一次：
+**快速 CLI（推薦）：** 不必每次手動複製英文版的 bash helper 貼進 shell，可直接從倉庫根目錄執行 [scripts/install-skills.sh](../scripts/install-skills.sh)（執行時會直接載入英文版的 canonical helpers）或 `make install DEST=<目的地>`：
+
+```bash
+./scripts/install-skills.sh --dest .claude/skills            # 複製安裝 9 個核心 skills
+./scripts/install-skills.sh --dest .claude/skills --packs    # 一併安裝已註冊 domain packs
+./scripts/install-skills.sh --dest ~/.claude/skills --mode pinned --ref HEAD
+make install DEST=.claude/skills
+```
+
+請只執行你信任的工作樹中的安裝程式。相對目的地以呼叫時的目錄為準；pinned 模式的 `--ref` 會從安裝程式所在的儲存庫選定同一個 commit，再依該 commit 選取要安裝的項目與內容。`--source DIR` 只適用於 copy 或 symlink；pin 不會固定安裝程式本身的版本。
+
+前置需求：POSIX `sh`，以及 `cp` 與 `ln`；`install_skills_pinned` 另需 `git`、`tar`、`mktemp`。若要手動呼叫下方函式，以下每個 shell 都要做一次：
 
 1. 切到 TeaPrompt 倉庫根目錄。
 2. 從[英文版 Install helpers](SKILL_INSTALLATION.md#install-helpers) 複製 helper 定義，貼到目前的 shell 執行。

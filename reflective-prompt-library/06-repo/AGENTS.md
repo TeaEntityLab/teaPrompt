@@ -44,8 +44,8 @@ runtime. For non-trivial routing, governance, or skill-selection work:
 2. **Nine frozen core workflow skills** — nine is the current cardinality, not
    an optimality claim; the load-bearing invariant is a bounded registered core
    routing set. Do not add a tenth core skill without the three-recurrence
-   promotion gate and explicit human approval
-   ([PROJECT_KNOWLEDGE.md](../PROJECT_KNOWLEDGE.md)).
+   promotion gate (at least three documented cross-session recurrences) and
+   explicit human approval (rationale in [PROJECT_KNOWLEDGE.md](../PROJECT_KNOWLEDGE.md)).
 3. **Registered domain packs (not core routing)** — only skills listed in
    `plans/validate_skill_examples.py` `DOMAIN_PACK_SKILLS` may extend `skills/`
    outside the core set. They are host-invoked contracts, not selectable by
@@ -64,6 +64,12 @@ runtime. For non-trivial routing, governance, or skill-selection work:
 6. **Panel / multi-voice rethink** — optional method inside
    `reflective-research` (single host, role-based lenses); judgment record at
    [plans/multi-agent-panel-consensus-2026-06-25.md](../plans/multi-agent-panel-consensus-2026-06-25.md).
+7. **Runtime & authority boundaries** — author-side extracted-template test
+   harnesses in `plans/tests/*_consumers.py` are developer-only CI fixtures and
+   must never be exported, published, or promoted into a host execution layer
+   without explicit human owner approval. An inquiry or rethink prompt
+   authorizes evaluation only; lifting a Standing Non-Goal requires explicit
+   human owner approval paired with a reproduced local defect.
 
 Run `make all` from the repository root before claiming routing or governance changes are verified.
 

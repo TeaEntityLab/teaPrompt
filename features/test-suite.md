@@ -16,10 +16,8 @@ verification_status: passing
 Historical snapshots: the generation-time baseline (2026-09-24, `7147e91`)
 had 99 files and 1290 tests; the 2026-10-02 drive reported 106 files and
 1358 passing tests.
-`source_commit` now names the committed base; the verified working tree
-includes the current runtime-review and consumer-regression repairs.
-This map refresh changes documentation, not test code. Run receipts and
-limits are recorded in `review/final-report.md`.
+The metadata records the last full-suite baseline documented here. A focused
+test run does not refresh it. See `review/final-report.md` for prior receipts.
 
 ## Drive
 

@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from validate_project_knowledge import ProjectKnowledgeValidator  # noqa: E402
+from validate_project_knowledge import GOVERNANCE_SURFACE_PATHS, ProjectKnowledgeValidator  # noqa: E402
 
 REPO_ROOT = Path(__file__).parent.parent.parent.parent
 
@@ -222,3 +222,20 @@ def test_documented_governance_commit_subject_suppresses_warning(tmp_path, monke
     )
     result = validator.validate()
     assert not any("Governance-surface commit" in w for w in result["warnings"])
+
+
+def test_governance_surface_paths_exist_and_cover_verification_surfaces():
+    required = {
+        "VERIFY.md",
+        "acceptance.yaml",
+        "features",
+        "reflective-prompt-library/plans/route-004-independent-holdout-eval.yaml",
+        "reflective-prompt-library/plans/validate_links.py",
+        "reflective-prompt-library/plans/validate_record_hygiene.py",
+        "reflective-prompt-library/plans/validate_benchmark_fixture.py",
+        "reflective-prompt-library/plans/validate_route_fixture.py",
+        "reflective-prompt-library/plans/verify_installed_skills.py",
+    }
+    assert required <= set(GOVERNANCE_SURFACE_PATHS)
+    for rel in GOVERNANCE_SURFACE_PATHS:
+        assert (REPO_ROOT / rel).exists(), f"missing governance surface path: {rel}"

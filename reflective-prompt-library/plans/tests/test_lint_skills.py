@@ -110,6 +110,7 @@ def _write_broken_skill_repo(root: Path) -> None:
     plans_dir.mkdir(parents=True)
     skill_dir.mkdir(parents=True)
     shutil.copy(LINT_SCRIPT, plans_dir / "lint_skills.py")
+    shutil.copy(LINT_SCRIPT.with_name("markdown_scan.py"), plans_dir)
     (skill_dir / "SKILL.md").write_text(
         """---
 name: broken-skill
@@ -138,3 +139,30 @@ def test_lint_skills_cli_exits_nonzero_on_errors(tmp_path):
     assert completed.returncode != 0, output
     assert "Linting failed" in output
     assert "description" in output.lower()
+
+
+def test_lint_all_skips_hidden_venv_and_cache_directories(tmp_path):
+    (tmp_path / "ok.md").write_text("# OK\n", encoding="utf-8")
+    for hidden in (".venv", ".pytest_cache"):
+        d = tmp_path / hidden / "pkg" / "bad-skill"
+        d.mkdir(parents=True)
+        (d / "SKILL.md").write_text("# Bad\n", encoding="utf-8")
+    results = SkillLinter(str(tmp_path)).lint_all()
+    assert results["total_files"] == 1
+    assert results["total_errors"] == 0
+
+
+def test_lint_file_checks_dangerous_patterns_in_skill_support_docs(tmp_path):
+    tpl = tmp_path / "reflective-prompt-library" / "skills" / "flow-control-generator" / "TEMPLATES.md"
+    tpl.parent.mkdir(parents=True)
+    tpl.write_text("# Templates\n```bash\nrm -rf /tmp/demo\n```\n", encoding="utf-8")
+    result = SkillLinter(str(tmp_path)).lint_file(tpl)
+    assert result["type"] == "document"
+    assert any("dangerous pattern" in w.lower() for w in result["warnings"])
+
+
+def test_lint_file_missing_relative_path_handles_error_without_value_error(tmp_path):
+    missing = Path("does-not-exist-outside-root.md")
+    result = SkillLinter(str(tmp_path)).lint_file(missing)
+    assert result["type"] == "error"
+    assert result["errors"]

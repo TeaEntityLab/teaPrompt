@@ -11,9 +11,9 @@ Validates that all SKILL.md files have required governance metadata:
 Canonical position since the 2026-07-11 spec-conformance migration: nested under
 the Agent Skills `metadata:` map (agentskills.io allows only name/description/
 license/compatibility/metadata/allowed-tools at top level; validate_links.py
-enforces that whitelist). This validator's line-based parser flattens the
-metadata map, so it reads the fields in either position; spec conformance is
-validate_links.py's job, semantics are this validator's job.
+enforces that whitelist). For compatibility, this validator reads the
+governance fields in either position. Spec conformance is validate_links.py's
+job; semantics are this validator's job.
 
 Also enforces the skills-directory registry: every SKILL.md under skills/
 must be one of the nine frozen CORE_SKILLS or a registered domain-pack skill
@@ -351,28 +351,33 @@ class GovernanceValidator:
             self.results["invalid_skills"] += 1
     
     def extract_frontmatter(self, content: str) -> Dict:
-        """Extract YAML frontmatter."""
+        """Extract YAML frontmatter via PyYAML (top-level and metadata: scalars only)."""
         if not content.startswith('---'):
             return {}
-        
-        try:
-            frontmatter_end = content.find('---', 3)
-            if frontmatter_end == -1:
-                return {}
-            
-            frontmatter_text = content[3:frontmatter_end].strip()
-            return self.parse_simple_yaml(frontmatter_text)
-        except Exception:
+
+        fm_match = re.match(
+            r'^---\r?\n(.*?)^---(?:\r?\n|\Z)',
+            content,
+            re.DOTALL | re.MULTILINE,
+        )
+        if not fm_match:
             return {}
-    
-    def parse_simple_yaml(self, text: str) -> dict:
-        """Simple YAML parser."""
-        result = {}
-        for line in text.split('\n'):
-            line = line.strip()
-            if ':' in line and not line.startswith('#'):
-                key, value = line.split(':', 1)
-                result[key.strip()] = value.strip()
+
+        try:
+            # Keep the textual enums: YAML 1.1 aliases like "off" are not "false".
+            parsed = yaml.load(fm_match.group(1), Loader=yaml.BaseLoader)
+        except yaml.YAMLError:
+            return {}
+
+        if not isinstance(parsed, dict):
+            return {}
+
+        result = {key: value for key, value in parsed.items() if isinstance(value, str)}
+
+        metadata = parsed.get("metadata")
+        if isinstance(metadata, dict):
+            result.update((key, value) for key, value in metadata.items() if isinstance(value, str))
+
         return result
 
 

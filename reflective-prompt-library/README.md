@@ -52,6 +52,7 @@ Multi-agent Socratic consensus on project goals and the nine skills (Rounds 1–
 - `plans/ROUTING_CONTRACT.md`: routing fairness, observability, and risk-based default-up contract.
 - `plans/route-001-paraphrase-eval.yaml`: paraphrase routing eval seed for ROUTE-001.
 - `GLOSSARY.md`: operational definitions of load-bearing terms used across the library.
+- `FIELD_MANUAL.md`: distilled practitioner guide to TeaPrompt's 11 empirically earned engineering laws and runtime trust-boundary invariants.
 - `METHODOLOGY_MAP.md`: maps the source methodology families to repo prompts and workflow skills.
 - `LANGUAGE_POLICY.md`: explains why operational docs are English while some prompt sources remain localized.
 
@@ -80,6 +81,8 @@ The design intentionally avoids one skill per prompt. Use the prompt library for
 > Skills are prompt-level workflow wrappers: natural-language procedures interpreted by the host runtime (Claude Code, Codex, OpenCode, etc.). They do not provide a multi-agent runtime, async messaging, or role isolation.
 
 ## Recommended Defaults
+
+> **Prompt language note:** Operational docs and `SKILL.md` contracts are English. Most composable prompt templates in `00-core/`–`05-domain/` use Traditional Chinese (Taiwan) bodies under English governance headings (see [LANGUAGE_POLICY.md](LANGUAGE_POLICY.md)).
 
 Daily thinking:
 

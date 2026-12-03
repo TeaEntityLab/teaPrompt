@@ -43,7 +43,6 @@ DEFAULT_RUBRIC: Dict = {
             "severity": "warning",
             "patterns": [
                 r"## Falsifiability",
-                r"## Falsifiability",
                 r"## Stop Conditions",
                 r"## Failure",
                 r"## Failure Conditions",

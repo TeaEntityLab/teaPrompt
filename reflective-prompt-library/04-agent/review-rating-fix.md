@@ -77,7 +77,7 @@ In [Anthropic's randomized study of expert judgment](https://www.anthropic.com/r
 50 professional analysts worked on one task. Across their analytical
 decisions, they matched the agent's assigned preference 86% of the time.
 The study strengthened those preferences on purpose; 86% is not an error rate.
-In [OpenAI's SWE-bench Pro audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/),
+In [OpenAI's SWE-bench Pro audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/#human-annotation-campaign),
 reviewers made an initial judgment from the task, tests, and reference patch
 before consulting the agent's findings. The audit did not measure whether
 that sequence reduced bias.

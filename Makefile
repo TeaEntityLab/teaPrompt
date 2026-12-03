@@ -1,4 +1,4 @@
-.PHONY: test validate all route-holdout verify-installed
+.PHONY: test validate all route-holdout verify-installed install
 
 PLANS = reflective-prompt-library/plans
 
@@ -28,3 +28,8 @@ route-holdout:
 
 verify-installed:
 	python3 $(PLANS)/verify_installed_skills.py
+
+install: export TEAPROMPT_INSTALL_DEST := $(value DEST)
+install: export TEAPROMPT_INSTALL_MODE := $(or $(value MODE),copy)
+install:
+	./scripts/install-skills.sh --dest "$$TEAPROMPT_INSTALL_DEST" --mode "$$TEAPROMPT_INSTALL_MODE"

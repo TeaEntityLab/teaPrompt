@@ -16,11 +16,13 @@ PLANS = Path(__file__).resolve().parent.parent
 LIBRARY = PLANS.parent
 sys.path.insert(0, str(PLANS))
 
+import route_paraphrase_eval  # noqa: E402
 from route_paraphrase_eval import ParaphraseEval, load_route_eval_config  # noqa: E402
 from validate_route_fixture import VALID_WORKFLOWS  # noqa: E402
 
 ROUTE_004 = PLANS / "route-004-independent-holdout-eval.yaml"
 BASELINE_MATCHES, BASELINE_TOTAL = 35, 63
+BASELINE_MAX_SILENT_DOWNGRADES = 10
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
 
@@ -46,6 +48,21 @@ def test_route_004_accuracy_never_drops_below_pre_tuning_baseline():
     summary = results["summary"]
     assert summary["total_paraphrases"] == BASELINE_TOTAL
     assert summary["consistency_rate"] >= BASELINE_MATCHES / BASELINE_TOTAL
+    assert len(summary["silent_downgrade_incidents"]) <= BASELINE_MAX_SILENT_DOWNGRADES
+
+
+def test_route_004_cli_failure_reports_silent_downgrades_not_consistency(tmp_path, monkeypatch, capsys):
+    plans = tmp_path / "reflective-prompt-library" / "plans"
+    plans.mkdir(parents=True)
+    fixture = plans / ROUTE_004.name
+    fixture.write_bytes(ROUTE_004.read_bytes())
+    monkeypatch.setattr(route_paraphrase_eval, "__file__", str(plans / "route_paraphrase_eval.py"))
+    monkeypatch.setattr(sys, "argv", ["route_paraphrase_eval.py", str(fixture)])
+    rc = route_paraphrase_eval.main()
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "silent downgrade incident(s)" in out
+    assert "consistency <" not in out
 
 
 def test_route_004_phrases_stay_out_of_routed_surfaces_router_and_other_fixtures():

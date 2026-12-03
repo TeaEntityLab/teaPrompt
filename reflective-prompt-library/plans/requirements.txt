@@ -3,11 +3,11 @@
 # This file lists Python package dependencies for the validation
 # scripts under reflective-prompt-library/plans/.
 #
-# Most scripts use only the Python standard library. The author-side
-# governed-delivery template checks require PyYAML; installed skills do not.
+# Most scripts use only the Python standard library. Author-side YAML
+# frontmatter and governed-delivery template checks use PyYAML; installed skills do not.
 #
 # Scripts covered:
-#   validate_links.py          — os, re, sys, pathlib, typing
+#   validate_links.py          — os, re, sys, pathlib, typing, yaml (PyYAML)
 #   lint_skills.py             — re, pathlib, typing, datetime
 #   validate_governance.py     — re, pathlib, typing, yaml (PyYAML)
 #   route_paraphrase_eval.py   — json, pathlib, typing, dataclasses

@@ -78,6 +78,7 @@ def test_validate_links_cli_reports_read_error_and_fails(tmp_path):
     plans_dir = tmp_path / "reflective-prompt-library" / "plans"
     plans_dir.mkdir(parents=True)
     shutil.copy(VALIDATE_LINKS_SCRIPT, plans_dir / "validate_links.py")
+    shutil.copy(VALIDATE_LINKS_SCRIPT.with_name("markdown_scan.py"), plans_dir)
     # Repo root resolves two levels above the script via __file__.
     (tmp_path / "ok.md").write_text("# ok\n", encoding="utf-8")
     (tmp_path / "broken.md").symlink_to(tmp_path / "does-not-exist.md")
@@ -187,3 +188,73 @@ def test_skill_frontmatter_description_length_capped(tmp_path):
         f"name: reflective-dispatch\ndescription: {long_description}\nlicense: MIT",
     )
     assert any("description exceeds spec cap" in err for err in errors)
+
+
+def test_skill_frontmatter_multiline_description_length_capped(tmp_path):
+    long_description = "x" * 1025
+    errors = _frontmatter_errors(
+        tmp_path,
+        "reflective-dispatch",
+        f"name: reflective-dispatch\ndescription: >\n  {long_description}\nlicense: MIT",
+    )
+    assert any("description exceeds spec cap" in err for err in errors)
+
+
+def test_skill_frontmatter_ignores_dashes_inside_quoted_description(tmp_path):
+    errors = _frontmatter_errors(
+        tmp_path,
+        "reflective-dispatch",
+        'name: reflective-dispatch\ndescription: "checks --- separator"\nlicense: MIT',
+    )
+    assert errors == []
+
+
+@pytest.mark.parametrize(("field", "invalid"), [
+    ("name", "null"),
+    ("description", "[not, a, string]"),
+    ("license", '""'),
+])
+def test_skill_frontmatter_requires_nonempty_text_fields(tmp_path, field, invalid):
+    fields = {"name": "reflective-dispatch", "description": "test", "license": "MIT"}
+    fields[field] = invalid
+    errors = _frontmatter_errors(
+        tmp_path,
+        "reflective-dispatch",
+        "\n".join(f"{key}: {value}" for key, value in fields.items()),
+    )
+    assert errors == [f"{field} must be a non-empty string"]
+
+
+def test_validate_all_skips_hidden_venv_and_cache_directories(tmp_path):
+    (tmp_path / "ok.md").write_text("# OK\n", encoding="utf-8")
+    for hidden in (".venv", ".pytest_cache"):
+        d = tmp_path / hidden / "pkg"
+        d.mkdir(parents=True)
+        (d / "README.md").write_text("[broken](missing.md)\n", encoding="utf-8")
+    results = LinkValidator(str(tmp_path)).validate_all()
+    assert results["total_files"] == 1
+    assert results["total_errors"] == 0
+
+
+@pytest.mark.parametrize("example", [
+    "```markdown\n[example](not-a-prose-link.md)\n```\n",
+    "````markdown\n```json\n[example](not-a-prose-link.md)\n```\n````\n",
+    "~~~~markdown\n~~~text\n[example](not-a-prose-link.md)\n~~~\n~~~~~\n",
+])
+def test_validate_markdown_links_skips_only_fenced_code_blocks(tmp_path, example):
+    doc = tmp_path / "doc.md"
+    doc.write_text(
+        "The marker is `` ``` ``.\n\n[before](missing-before.md)\n\n"
+        + example + "\n[after](missing-after.md)\n",
+        encoding="utf-8",
+    )
+    results = _empty_results()
+    LinkValidator(str(tmp_path)).validate_markdown_links(
+        doc.read_text(encoding="utf-8"),
+        doc,
+        doc.relative_to(tmp_path),
+        results,
+    )
+    assert [error["target"] for error in results["markdown_link_errors"]] == [
+        "missing-before.md", "missing-after.md",
+    ]
