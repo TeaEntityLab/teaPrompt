@@ -14,7 +14,7 @@
 
 > Latest AI-engineering interview survey — 2026-11-20: [what evidence to request after a failure](ai-engineer-jobs-survey-2026-11-17.md#interview-practice-2026-11-20). Sharma’s checklist, UPing’s commentary and the selected replies are interview advice, not additions to the [November 17 employer sample](ai-engineer-jobs-survey-2026-11-17.md). `AIJ-DOC1` remains reference only; neither a required project count nor a hiring advantage was established.
 
-> Latest agent-trust survey — 2026-11-20: [CabLate's guide to Lauren Tan's methods](agent-trust-pyramid-survey-2026-11-15.md#cablate-guide-2026-11-20) combines pstack's four correction choices with the talk's human-review tip. The five-layer table and thirteen-rule checklist are Cab's synthesis. `ATP-DOC1/2` remain reference and navigation only; neither a passing check nor a reported revert rate authorizes a merge.
+> Latest agent-trust follow-through — 2026-12-04: [pstack `/no-prose` and a navigation comparison](agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation). The release ships an ablation procedure, not an A/B/C scorecard. The illustrative comparison holds readable docs fixed and varies only the root signpost. `ATP-DOC1/2` remain reference and navigation only.
 
 > Latest meta-discourse survey — 2026-11-20: [Education/AGI commentary on the Model Generation discussion](edu-agi-discourse-survey-2026-11-20.md). `EDU-DOC1` is a reference on the same essay, reply and reception, not an independent learning study. The learning-coach prompt offers practice without the answer; neither the prompt nor the metaphor demonstrates learning.
 

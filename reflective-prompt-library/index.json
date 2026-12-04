@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-03T11:56:46.335742",
+  "generated_at": "2026-12-04T11:23:55.078170",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -8571,7 +8571,8 @@
         "markdown_links": [
           "../skills/verification-map-generator/SKILL.md",
           "../04-agent/workflow-acquisition.md",
-          "pstack-matt-lauren-survey-2026-10-03.md"
+          "pstack-matt-lauren-survey-2026-10-03.md",
+          "skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition"
         ]
       },
       "structure": [
@@ -8630,10 +8631,14 @@
         {
           "level": 3,
           "text": "What the numbers establish"
+        },
+        {
+          "level": 2,
+          "text": "Follow-through: pruning prose without losing navigation"
         }
       ],
-      "line_count": 134,
-      "char_count": 20628
+      "line_count": 146,
+      "char_count": 22946
     },
     {
       "path": "reflective-prompt-library/plans/openspec-survey-2026-11-25.md",
@@ -13818,7 +13823,7 @@
           "code-quality-state-mismatch-survey-2026-11-20.md#count-the-states-not-just-their-sizes",
           "ai-engineer-jobs-survey-2026-11-17.md#interview-practice-2026-11-20",
           "ai-engineer-jobs-survey-2026-11-17.md",
-          "agent-trust-pyramid-survey-2026-11-15.md#cablate-guide-2026-11-20",
+          "agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation",
           "edu-agi-discourse-survey-2026-11-20.md",
           "model-generation-discourse-survey-2026-11-20.md",
           "grok-bot-automation-survey-2026-11-20.md",
@@ -14203,7 +14208,7 @@
         }
       ],
       "line_count": 707,
-      "char_count": 174451
+      "char_count": 174434
     },
     {
       "path": "reflective-prompt-library/plans/pi-creators-stream-survey-2026-11-17.md",
