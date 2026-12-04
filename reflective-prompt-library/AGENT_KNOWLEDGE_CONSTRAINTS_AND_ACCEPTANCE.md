@@ -2,7 +2,7 @@
 
 Language: English
 
-> **Status: non-authoritative reference.** A question-led synthesis of the [Lauren Tan source survey and follow-through](plans/agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation), not a new prompt, Skill, operating rule, or runtime guarantee. Source checks and version pins remain in that record; the interpretation below is not experimental validation.
+> **Status: non-authoritative reference.** A question-led synthesis of source-qualified agent-design examples, including the [Lauren Tan source survey and follow-through](plans/agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation), not a new prompt, Skill, operating rule, or runtime guarantee. Source identities and limits are recorded with each example; the interpretation below is not experimental validation.
 
 This reference connects questions that are easy to conflate: what an agent needs to know, how it finds that knowledge, which properties a host can enforce, and what makes a result acceptable and authorized.
 
@@ -20,6 +20,18 @@ This reference connects questions that are easy to conflate: what an agent needs
 These are responsibilities, not a fixed execution sequence. Authorization can be needed before an action, regardless of whether later checks pass. Green CI, a completed run, and an approving reviewer are different observations. A reviewer who did not write the code can still share the author's mistaken specification or blind spot. Formal verification establishes modeled properties under assumptions, not an automatic correspondence to the entire product.
 
 The existing [runtime trust boundary](04-agent/runtime-trust-boundary.md) (§2a) owns the acceptance and authority distinctions; this reference does not replace it.
+
+## Worked reference: prior judgment and decision evidence
+
+[Paul Kuo's intent-debt article](https://paulkuo.tw/articles/intent-debt-before-you-ask/) (published 2026-12-04; checked 2026-12-04) applies [Addy Osmani's critical-thinking essay](https://x.com/addyosmani/status/2117512471930167377) (published 2026-11-03; checked 2026-12-04) to writing: record the owner's assumptions before asking, then examine the decisions the agent made. [Storey's original abstract](https://arxiv.org/abs/2603.22106) (published 2026-03-23; checked 2026-12-04; abstract only) defines intent debt as missing or eroded externalized rationale, goals and constraints, not merely an unclear prompt. These sources establish the framing and recommendations, not their comparative effectiveness.
+
+**Illustrative article task, not run.** Before asking for a follow-up draft, an owner records that returning readers need a new angle on pre-delegation judgment, not another overview. The note includes the owner's starting hypothesis and what evidence would change it. On receipt, the owner compares the draft's audience, scope and cited basis with that note and with the agent's stated decisions and assumptions. Turning an author's two-round rewrite suggestion into a mandatory rule would be a substantive new choice, not a faithful restatement.
+
+The prospective owner note and retrospective agent account answer different questions. A later reconstruction cannot become a pre-answer baseline. The decision list is a review aid, not proof that every decision was disclosed or that the explanation is faithful; important claims still need observable artifacts, source checks and the owner's actual decisions. A plausible recovered rationale is not authenticated historical intent, and an approved new direction is not evidence of what the owner meant earlier.
+
+Existing [Intent Fidelity](skills/reflective-brief/SKILL.md#intent-fidelity) and [Claims Ledger](skills/reflective-review/SKILL.md#claims-ledger) contracts carry the agent-facing duties. Human pre-answer judgment is a distinct timing question, not a new Skill or proof that an installed agent followed those contracts.
+
+**Limits.** The two-round rewrite suggestion and [Thariq's perfect-quiz practice](https://x.com/trq212/status/2073100352921215386) (published 2026-07-03; checked 2026-12-04) are author practices, not validated universal thresholds or new acceptance gates here. A quiz may probe taught understanding; it does not independently establish product correctness, authorization or safe release. Voice-input normalization differs from choosing a product goal, and repeated failure may instead involve tools, source versions, environment or a faulty check. Neither unclear wording nor a fluent answer establishes what the owner understood.
 
 ## Reduce context without deleting knowledge
 
@@ -58,7 +70,7 @@ A frozen failure record such as the source's `IMPOSSIBLE.md` example can support
 
 ## Evidence, portability, and retirement
 
-The survey contains source-qualified examples, not a local demonstration of this combined design. TeaPrompt's [X4b dispositions](plans/skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition) remain inconclusive and are not the proposed Lauren A/B/C trial. Curated-Skill and repository-context studies also test different interventions; neither settles whether all prose helps or hurts.
+The source examples are not a local demonstration of this combined design. TeaPrompt's [X4b dispositions](plans/skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition) remain inconclusive and are not the proposed Lauren A/B/C trial. Curated-Skill and repository-context studies also test different interventions; neither settles whether all prose helps or hurts.
 
 Model collapse from recursively generated training data, degraded use of long context at inference time, and a change of model generation are different phenomena. None alone establishes that a particular session topology or prompt will work across models. The transferable hypothesis concerns responsibilities and observable acceptance; concrete prompts, budgets, signposts, and coordination choices remain conditional on the task, model, tools, and host.
 
