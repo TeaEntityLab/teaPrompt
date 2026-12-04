@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-04T11:48:26.698428",
+  "generated_at": "2026-12-04T12:08:03.134396",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -8569,10 +8569,12 @@
         "ref_file": [],
         "ref_snippet": [],
         "markdown_links": [
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md",
           "../skills/verification-map-generator/SKILL.md",
           "../04-agent/workflow-acquisition.md",
           "pstack-matt-lauren-survey-2026-10-03.md",
-          "skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition"
+          "skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md"
         ]
       },
       "structure": [
@@ -8637,8 +8639,8 @@
           "text": "Follow-through: pruning prose without losing navigation"
         }
       ],
-      "line_count": 150,
-      "char_count": 24423
+      "line_count": 153,
+      "char_count": 25291
     },
     {
       "path": "reflective-prompt-library/plans/openspec-survey-2026-11-25.md",

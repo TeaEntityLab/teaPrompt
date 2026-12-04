@@ -1,7 +1,7 @@
 # Agent Trust Pyramid Survey — Lauren Tan "All Code Is Slop (Except Mine)" (2026-11-15)
 Language: English
 
-> **Status: reference documentation and navigation adopted (`ATP-DOC1/2`); no Skill, operating-rule, or runtime change.** The owner supplied a Chinese digest of the talk plus a summarized set of reader comments and asked for a survey and doc update. This record preserves the primary source (official machine transcript), checks the digest's fidelity, and separates verifiable talk claims from supplier-summarized comments. It does not authorize a new Skill, a lint rule, or any claim that these numbers generalize.
+> **Status: reference documentation and navigation adopted (`ATP-DOC1/2/3`); no Skill, operating-rule, or runtime change.** The owner supplied a Chinese digest of the talk plus a summarized set of reader comments and asked for a survey and doc update. This record preserves the primary source (official machine transcript), checks the digest's fidelity, and separates verifiable talk claims from supplier-summarized comments. It does not authorize a new Skill, a lint rule, or any claim that these numbers generalize.
 
 ## Research Question and Direct Recommendation
 
@@ -74,6 +74,7 @@ This is a source-qualified example from one team's self-reported metrics (11K PR
 | --- | --- | --- | --- |
 | ATP-DOC1 | This source-bound record and its catalogue row | Adopted; documentation only | Owner asked to survey and update docs. Refresh if transcript/talk is revised, metrics are publicly audited, or the pinned pruning contract changes. |
 | ATP-DOC2 | Optional worked-reference links appended under `runtime-trust-boundary.md`'s and `workflow-acquisition.md`'s existing Optional Worked Reference sections, outside both prompt fences | Adopted; navigation only | Keeps the corrections→checks example discoverable without changing prompt contracts. |
+| ATP-DOC3 | Question-led [Agent Knowledge, Constraints, and Acceptance](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md) reference, linked from the methodology map and library README | Adopted; documentation only | Owner authorized the thematic reference on 2026-12-04. Existing contracts remain authoritative; source examples and diagnostic designs are not efficacy evidence. Review when linked contracts, source claims, or measured outcomes change. |
 | ATP-SK1 | New Skill or edits encoding the trust pyramid | No change | Every layer already maps to an existing contract; the pyramid is a portfolio-ordering heuristic, not a runnable contract. |
 | ATP-RUN1 | Adopt Dune/Bombadil/TLA+/Lean tooling or auto-merge loops | Not adopted | A host would need its own scoped authorization, verifier and recovery path. Another team's telemetry supplies none of these. |
 | ATP-RULE1 | Ban comments/`useEffect`-class APIs, or promote the pyramid ordering, as a TeaPrompt rule | Rejected | Specific bans are codebase decisions. The cost of routine review does not move required Human Review to the end of a high-risk action. |
@@ -148,3 +149,5 @@ The pinned [`/no-prose` Skill](https://github.com/cursor/plugins/blob/aa9d1dfec8
 [Addy Osmani's `IMPOSSIBLE.md` example](https://x.com/addyosmani/status/2128026328871952420) (checked 2026-12-04) records a failed task, its prompt and context, and the check it failed. To measure a model upgrade, replay the frozen case with only the model changed; to see whether better inputs or checks rescue the task, vary those separately on the same model.
 
 **Decision:** Extend `ATP-DOC1` as reference only. The [local X4b dispositions](skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition) remain inconclusive. No instruction, Skill, CI gate, deletion, or model run is adopted here.
+
+For a question-led synthesis beyond this source, see [Agent Knowledge, Constraints, and Acceptance](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md). It connects knowledge access, enforcement, acceptance and authorization, and separates text-removal, navigation, session-topology and model-upgrade comparisons. `ATP-DOC3` publishes reference material only; it does not reopen the no-adoption decisions above.

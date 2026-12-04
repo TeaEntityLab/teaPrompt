@@ -163,6 +163,14 @@ TeaPrompt should adopt this as a planning lens, not a runtime dependency. The pr
 
 Memory, retros, external sources, and successful sessions should be routed to the smallest durable artifact that preserves their value. Use `04-agent/artifact-promotion.md` to classify candidate material as decision, durable lesson, prompt lens, workflow skill, verifier/test, runtime/orchestration, or no change. Use `04-agent/workflow-acquisition.md` when the candidate is an observed process that needs trace capture, SOP extraction, dry replay, and a promotion gate before becoming a skill, verifier, or runner. Use `04-agent/external-adoption-review.md` when the input is an external tool, paper, repo, or method; external interest is not local promotion evidence, and no-change outcomes should be recorded when they settle a repeated question.
 
+## Agent Knowledge, Constraints, and Acceptance Reference
+
+[Agent Knowledge, Constraints, and Acceptance](AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md)
+connects context placement, discoverability, enforced properties, verification,
+acceptance, and authorization. It explains what text-removal, navigation,
+session-topology, and model-upgrade comparisons can establish, without turning
+unexecuted designs into results or adding a Skill or operating rule.
+
 ## Project-Knowledge Addendum
 
 A project can need normative product and architecture principles without giving

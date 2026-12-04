@@ -54,6 +54,7 @@ Multi-agent Socratic consensus on project goals and the nine skills (Rounds 1–
 - `GLOSSARY.md`: operational definitions of load-bearing terms used across the library.
 - `FIELD_MANUAL.md`: distilled practitioner guide to TeaPrompt's 11 empirically earned engineering laws and runtime trust-boundary invariants.
 - `METHODOLOGY_MAP.md`: maps the source methodology families to repo prompts and workflow skills.
+- [Agent Knowledge, Constraints, and Acceptance](AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md): non-authoritative reference for context placement, enforcement, acceptance, and the limits of pruning or coordination comparisons.
 - `LANGUAGE_POLICY.md`: explains why operational docs are English while some prompt sources remain localized.
 
 Install the workflow skills with [SKILL_INSTALLATION.md](SKILL_INSTALLATION.md). It covers Claude Code, Codex, Cursor, Antigravity CLI / IDE, and OpenCode.
