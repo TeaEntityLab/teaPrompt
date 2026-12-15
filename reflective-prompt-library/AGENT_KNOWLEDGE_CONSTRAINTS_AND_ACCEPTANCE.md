@@ -60,6 +60,20 @@ A check rejecting one known violation demonstrates sensitivity to that case, not
 
 For a candidate change, the existing [external-adoption local-gap test](04-agent/external-adoption-review.md) (§4) asks what problem is verified, what already covers it, and what the smallest useful check would be.
 
+### Worked reference: comparing agent runs
+
+**Did the model improve?** [Anthropic's Terminal-Bench 2.0 experiment](https://www.anthropic.com/research/infrastructure-noise) (published 2026-02-05; checked 2026-12-15) held the model, harness and tasks fixed. Raising the hard limit from one to three times the guaranteed allocation reduced infrastructure errors from 5.8% to 2.1%, but the change in task success stayed within noise. Removing the cap entirely raised task success by six percentage points relative to the original limit. The experiment does not establish a universal multiplier.
+
+For a model comparison, record and match three things separately: guaranteed CPU and memory, hard resource limits, and wall-clock timeouts. A run killed for exceeding its memory limit, a timed-out run and a completed wrong answer need different diagnoses.
+
+**What got cheaper?** [Anthropic's MCP example](https://www.anthropic.com/research/code-execution-with-mcp) (published 2025-11-04; checked 2026-12-15) reports 150,000 to 2,000 tokens when loading only the tool definitions needed. That 98.7% reduction applies to tool loading. If definitions accounted for 10% of all task tokens and nothing else changed, total token use would fall by about 9.87% (illustration, not a measured bill).
+
+To measure **cost per accepted task**, divide the cost of all attempts, including failures and retries, by the number of distinct tasks accepted under the same criteria. Count model usage, execution and review on the same basis in both runs. If no task passes, report total spend and zero accepted tasks; the unit cost is undefined.
+
+**Does the upgraded model still need this step?** In [Anthropic's application development example](https://www.anthropic.com/research/harness-design-long-running-apps) (published 2026-03-24; checked 2026-12-15), the author removed sprints for Opus 4.6 and moved evaluation to the end of the build. Prompts changed too. The example does not isolate the value of any one change.
+
+A diagnostic replay could first change only the model. Then, with the upgraded model fixed, compare the existing harness with a version that omits one optional step. Include the failure that motivated the step and previously successful cases. Compare accepted outcomes and cost per accepted task without changing permissions, safety controls or final acceptance checks.
+
 ## Bigger goals, bounded effects
 
 [INFERENCE] Ambitious goals and restrained permissions can coexist: a larger checkable outcome does not require an unrestricted action surface. Fresh sessions trade history for handoff and integration costs; more agents or review roles do not inherently improve accepted outcomes. PR counts and low reverts omit fix-forward defects and do not measure product value or total delivery cost.
