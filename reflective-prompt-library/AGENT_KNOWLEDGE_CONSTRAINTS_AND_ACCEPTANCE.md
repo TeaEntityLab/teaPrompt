@@ -74,6 +74,25 @@ To measure **cost per accepted task**, divide the cost of all attempts, includin
 
 A diagnostic replay could first change only the model. Then, with the upgraded model fixed, compare the existing harness with a version that omits one optional step. Include the failure that motivated the step and previously successful cases. Compare accepted outcomes and cost per accepted task without changing permissions, safety controls or final acceptance checks.
 
+### Worked reference: comparing agent teams
+
+A team might finish sooner simply because it tried more approaches at once. [Anthropic measured time to a target; METR compared collaboration with independent attempts](plans/anthropic-agent-scaling-survey-2026-12-16.md). Those questions call for different comparisons.
+
+| Question | Hold fixed | Measure |
+| --- | --- | --- |
+| Did we finish sooner? | The quality and acceptance criteria | Elapsed time from assignment to the first accepted delivery, including setup and review. Report how often the deadline passed without one. |
+| Did we deliver more? | The task set and total budget across all workers | Distinct tasks accepted within budget, not patches submitted. Charge failed attempts, retries, selection, integration and review. |
+| Did sharing work help? | The number of workers and total budget | Compare the team's merged result with the selected result from equally many independent attempts, using the same final checks. |
+
+**Illustrative comparison, not run.** Give the same task and evidence to one fully informed worker, to `k` workers solving it independently, and to `k` workers allowed to coordinate. Keep the model, tools and permissions the same. Decide in advance how to select one independent answer using only development checks. Choosing the winner by its hidden final score would give an upper bound, not a selection method available to the team.
+
+Repeat on fresh cases and report these two kinds of work separately:
+
+- **Independent repairs:** Workers can split broken links by document and check targets quickly. Check the merged pages for the intended sections and preserved valid links. A single review queue can still dominate elapsed time.
+- **Coupled decisions:** In the [stock handoff](skills/examples/reflective-handoff-retro.examples.md#resume-a-blocked-csv-change), approval to add `item_id` on revision 3 does not authorize removing `sku` on revision 4. A fast, readable CSV can still fail the task.
+
+If the team beats one worker but not the independent attempts, the result does not show that coordination helped.
+
 ## Bigger goals, bounded effects
 
 [INFERENCE] Ambitious goals and restrained permissions can coexist: a larger checkable outcome does not require an unrestricted action surface. Fresh sessions trade history for handoff and integration costs; more agents or review roles do not inherently improve accepted outcomes. PR counts and low reverts omit fix-forward defects and do not measure product value or total delivery cost.

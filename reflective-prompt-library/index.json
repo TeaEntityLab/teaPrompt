@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-16T10:41:48.820441",
+  "generated_at": "2026-12-16T14:51:59.284118",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -231,6 +231,7 @@
             "flow-pack-usage-log.md",
             "thorsten-ball-agent-workflow-survey-2026-10-28.md",
             "perplexity-ai-research-survey-2026-11-20.md",
+            "anthropic-agent-scaling-survey-2026-12-16.md",
             "agent-execution-assurance-taxonomy-survey-2026-09-30.md",
             "agnix-agent-skills-hook-survey-2026-08-04.md",
             "graph-engineering-synthesis-survey-2026-09-16.md",
@@ -13861,6 +13862,7 @@
           "agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-prior-judgment-and-decision-evidence",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
           "edu-agi-discourse-survey-2026-11-20.md",
           "model-generation-discourse-survey-2026-11-20.md",
@@ -14021,6 +14023,8 @@
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-prior-judgment-and-decision-evidence",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
+          "anthropic-agent-scaling-survey-2026-12-16.md",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -14079,6 +14083,7 @@
           "ai-engineer-jobs-survey-2026-11-17.md",
           "agent-memory-survey-2026-11-21.md#candidate-adoption-ledger",
           "archdev-factory-attention-survey-2026-11-21.md#candidate-adoption-ledger",
+          "anthropic-agent-scaling-survey-2026-12-16.md#candidate-adoption-ledger",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#firstmate-separate-project-prior-baseline-and-latest-identity",
           "agentic-sop-workflow-reflection-2026-06-13.md",
@@ -14248,8 +14253,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 720,
-      "char_count": 178019
+      "line_count": 722,
+      "char_count": 178963
     },
     {
       "path": "reflective-prompt-library/plans/pi-creators-stream-survey-2026-11-17.md",
@@ -21143,6 +21148,56 @@
       "char_count": 7294
     },
     {
+      "path": "reflective-prompt-library/plans/anthropic-agent-scaling-survey-2026-12-16.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "anthropic-agent-scaling-survey-2026-12-16",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
+          "QUALITY_GATES_SUMMARY.md#task-outcomes",
+          "../04-agent/review-rating-fix.md"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "Evidence from scaling agents at Anthropic (2026-12-16)"
+        },
+        {
+          "level": 2,
+          "text": "Evidence vs inference"
+        },
+        {
+          "level": 3,
+          "text": "What grew at Anthropic"
+        },
+        {
+          "level": 3,
+          "text": "Two different 95% targets"
+        },
+        {
+          "level": 3,
+          "text": "What collaboration added"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        }
+      ],
+      "line_count": 40,
+      "char_count": 5534
+    },
+    {
       "path": "reflective-prompt-library/plans/agent-execution-assurance-taxonomy-survey-2026-09-30.md",
       "type": "prompt",
       "category": "prompt-library",
@@ -26338,5 +26393,5 @@
       "char_count": 11339
     }
   ],
-  "total_files": 281
+  "total_files": 282
 }
