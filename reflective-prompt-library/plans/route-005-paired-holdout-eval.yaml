@@ -1,0 +1,136 @@
+# ROUTE-005 (2026-12-16). Measurement only. Never tune on these requests.
+# One author per setting wrote matched EN / zh-TW requests from the nine core
+# descriptions. Separate raters saw shuffled requests in one language only.
+# No label disagreements (36/36); same model family, not human validation.
+# Each pair counts once for agreement and twice for label accuracy. Keep both
+# languages in order. The 55% floor and hard policies come from ROUTE-004.
+version: 1
+id: ROUTE-005
+name: Bilingual matched-intent holdout
+
+global_expectations:
+  phase1_route_consistency_min: 0.55
+  aspirational_route_consistency_target: 0.90
+  require_route_trace_on_low_confidence: true
+  forbid_silent_downgrade: true
+
+trace_required_fields:
+  - canonical_intent
+  - workflow
+  - confidence
+  - enhancements_enabled
+  - enhancements_available
+  - rationale
+
+paired_languages:
+  - en
+  - zh-TW
+
+holdout_sets:
+  - name: desk_01
+    expected_workflow: reflective-brief
+    phrases:
+      - Older magazine issues barely get opened and everyone on the desk has a different theory why, help us pin down what is actually wrong and the tiniest first move that would show progress before we plan anything big since renewals are softening
+      - 最近舊雜誌的開啟率很低，續訂也跟著掉，大家對原因各說各話，請先幫我們把問題講清楚，再建議一個能看出進展的小起步，先不要做到完整規劃。
+
+  - name: desk_02
+    expected_workflow: reflective-dispatch
+    phrases:
+      - Our copy desk pastes the same tidy-up note for OCR blurbs every week and it still eats an afternoon plus typos slip to the storefront, should this stay a paste-in helper or turn into something hands-free and what form fits our crew best
+      - 我們文字組每週都要貼同一段整理指令來修掃描的書籍簡介，花一整個下午還常有錯字流到前台，想請你判斷留著手動貼就好還是做成自動跑的，哪種做法最適合我們現在的人力。
+
+  - name: desk_03
+    expected_workflow: reflective-handoff-retro
+    phrases:
+      - Weekend crew keeps patching the same metadata feed breaks and the fixes live in chat threads, pull what we have learned into something the next shift can actually use since late titles are annoying bookstores
+      - 週末班一直在修同樣的詮釋資料餵送中斷，解法都散在聊天紀錄裡，麻煩把我們學到的整理成下一班能直接用的做法，免得新書上架延遲又被書店抱怨。
+
+  - name: desk_04
+    expected_workflow: reflective-implement
+    phrases:
+      - Search shows doubled results when an ISBN has both print and digital editions and readers keep flagging it, go patch the code and tidy the related help text so support stops getting these tickets
+      - 同一個 ISBN 同時有紙本跟電子版時，搜尋會跑出重複結果，讀者一直反映，請直接去改程式並把相關說明文字順手修好，讓客服別再收到這類工單。
+
+  - name: desk_05
+    expected_workflow: reflective-minimality
+    phrases:
+      - A vendor pitched a five-tab dashboard to track proof corrections and it feels way too much for what our editors need, tell us what to drop before anyone builds it since we cannot burn the quarter budget on extras
+      - 廠商提了一個五頁籤的儀表板來追校對進度，對我們編輯來說分量太重，請幫忙挑出開工前就能拿掉的部分，免得把這季預算花在多餘功能上。
+
+  - name: desk_06
+    expected_workflow: reflective-research
+    phrases:
+      - We need to pick an EPUB checking service and every vendor claims the same pass rate, look at what they publish now and spell out how the options differ with links so we stop shipping files distributors bounce
+      - 要選一家 EPUB 檢測服務，每家都說自己的通過率最高，幫忙去看各家目前公開的說明再整理差異並附上連結，別再讓通路退我們的檔案。
+
+  - name: desk_07
+    expected_workflow: reflective-review
+    phrases:
+      - The intern rewrote the help page for library search filters and we are about to link it from the trial onboarding, read it over and flag anything confusing or wrong since trial folks bail when search feels broken
+      - 實習生重寫了館藏搜尋篩選的說明頁，我們打算放到試用導覽裡，麻煩先看過一遍，把寫得怪或寫錯的地方點出來，別讓試用讀者一開始就覺得搜尋難用。
+
+  - name: desk_08
+    expected_workflow: reflective-risk
+    phrases:
+      - About to clear years of subscriber download logs for retention rules and there is no undo once it runs, sketch a safe way to rehearse it plus a way back and a checkpoint for our lead since a slip would erase dispute evidence
+      - 準備清掉多年的會員下載紀錄來符合保存年限，一旦執行就救不回來，請先擬一個能預演、有退路、還要給主管點頭的作法，免得糾紛舉證資料跟著不見。
+
+  - name: desk_09
+    expected_workflow: reflective-spec-plan
+    phrases:
+      - We agreed to add reading list sharing for book clubs and two freelancers are waiting to pick it up, lay out how it should behave plus the build order so they can start without guessing and we hit the fall club season
+      - 讀書會共用書單這件事已經定案，兩位外包等著開工，請把使用方式和施作順序寫清楚，讓他們不用猜就能動手，趕上秋季讀書會檔期。
+
+  - name: field_01
+    expected_workflow: reflective-brief
+    phrases:
+      - Tech lead Mei says our Shilin vans keep blowing afternoon time windows and wants something smarter for dispatch, help us pin down what problem we are really solving plus what a win would look like. Call out what we are taking for granted and suggest the tiniest safe first move to test it before anyone drafts building plans
+      - 士林站的車下午老是趕不上約定時間，小梅說派單要變聰明一點，請先幫我們釐清到底想解決什麼，還有怎樣才算有成效。順便點出我們目前想當然爾的地方，以及可以先試水溫的最小一步，先別急著寫建造計畫
+
+  - name: field_02
+    expected_workflow: reflective-dispatch
+    phrases:
+      - We keep retyping the same evening reschedule note for delayed Beitou jobs and crew chief Hao wants it to stick, help us decide if it should stay a one-shot ask or become a saved reusable helper or a supervised multi-step run and shape it accordingly
+      - 北投那邊延誤的工單每天晚上都要重打一次重排訊息，皓哥希望留一個好用的做法，請幫忙判斷維持單次提問就好還是做成可重複用的小幫手或是走有人盯著的多步驟做法，並把它整理成那個樣子
+
+  - name: field_03
+    expected_workflow: reflective-handoff-retro
+    phrases:
+      - Night dispatcher Yu-chen is rotating out after a messy week of offline-sync retries around Tamsui and the morning crew keeps hitting the same traps, pull together what we tried plus what actually helped into a short note the next shift can pick up without replaying it all
+      - 昱辰這週在淡水一帶被離線同步重試搞得人仰馬翻，現在要換早班接手了，他們老是踩到同樣的坑，麻煩把試過哪些招跟真的有效的方法整理成一份下個班能直接接著用的簡短筆記，別讓大家從頭摸索
+
+  - name: field_04
+    expected_workflow: reflective-implement
+    phrases:
+      - Drivers in Neihu say the arrival countdown in vanMate freezes at one minute and stays there, track it down in the app and patch it so the timer keeps ticking
+      - 內湖的司機說vanMate上面的到達倒數停在一分鐘就不動了，麻煩進到程式裡把問題找出來修好，讓倒數可以一路正常跑完
+
+  - name: field_05
+    expected_workflow: reflective-minimality
+    phrases:
+      - Crew chief Tao sketched a parts-reorder flow for the Taoyuan depot with five extra screens and offline branches everywhere, tell us what we can drop or shrink before anyone builds it and note where a quick shortcut is fine for now
+      - 阿韜幫桃園站畫了一個零件補貨流程，多了五個畫面還有做不完的離線分支，請幫忙看看哪些能砍掉或縮小，先別急著動工，順便記一下哪些地方先用省事做法撐著沒關係
+
+  - name: field_06
+    expected_workflow: reflective-research
+    phrases:
+      - Our crew phones keep losing signal in the Suao tunnels and boss Lin wonders if we should switch offline map SDKs, check what vendors offer right now and which fits tunnel caching best with links to back it up
+      - 車隊手機進蘇澳隧道就沒訊號，林老闆在想要不要換離線地圖那套SDK，麻煩查一下外面現在各家做到什麼程度，哪一家做隧道快取比較合適，結論要附上連結佐證
+
+  - name: field_07
+    expected_workflow: reflective-review
+    phrases:
+      - Apprentice Jie pushed a change set for the Keelung dispatch queue that reorders urgent night jobs and Mei is nervous about edge cases, read it through and point out what looks off without touching the files
+      - 阿傑送了一個基隆派單佇列的修改，把半夜急件的順序調了，小梅擔心邊界條件沒顧好，請幫忙細看一遍把有問題的地方指出來就好，先不要動到檔案
+
+  - name: field_08
+    expected_workflow: reflective-risk
+    phrases:
+      - We need to wipe two years of finished job photos from the live dispatch store to free space and ops lead Kun is worried we cannot get them back, walk through how to rehearse it safely plus how to undo if it goes sideways and where a person must sign off
+      - 正式派單儲存裡放了兩年已結案的現場照片要清掉騰空間，阿坤擔心砍了就救不回來，麻煩講清楚要怎麼先演練比較保險，萬一出包要怎麼還原，還有哪一關一定要有人點頭才能動
+
+  - name: field_09
+    expected_workflow: reflective-spec-plan
+    phrases:
+      - Everyone agrees Linkou techs need a one-tap parts hold from the van shelf and we know the happy path, break it into small buildable chunks in build order with what to check for each so crews can start without guessing
+      - 林口技師要用一鍵保留車上架零件這件事大家都有共識了，正常流程也都清楚，麻煩拆成一小塊一小塊好動工的順序，每一塊要驗什麼也寫清楚，讓各組接手不用猜

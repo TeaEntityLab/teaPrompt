@@ -41,7 +41,7 @@ Per-feature commands live in `features/`:
 | --- | --- | --- |
 | Governance test suite | `features/test-suite.md` | `python3 -m pytest reflective-prompt-library/plans/tests/` |
 | Standalone validators | `features/validators.md` | 7 `plans/validate_*.py` + `lint_skills.py` (8 scripts) |
-| Route paraphrase evals | `features/route-evals.md` | `route_paraphrase_eval.py` over 3 YAML fixtures |
+| Route paraphrase evals | [features/route-evals.md](features/route-evals.md) | 3 seeded gates; `make route-holdout` reports 2 independent measurements outside the gates and ignores nonzero evaluator exits |
 | Skill registry | `features/registry.md` | `CORE_SKILLS` (9) / `DOMAIN_PACK_SKILLS` (10) cardinality |
 
 ## Environment quirks (verbatim)

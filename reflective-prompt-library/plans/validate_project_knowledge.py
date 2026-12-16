@@ -69,6 +69,7 @@ GOVERNANCE_SURFACE_PATHS = [
     "reflective-prompt-library/plans/route-002-holdout-eval.yaml",
     "reflective-prompt-library/plans/route-003-adversarial-eval.yaml",
     "reflective-prompt-library/plans/route-004-independent-holdout-eval.yaml",
+    "reflective-prompt-library/plans/route-005-paired-holdout-eval.yaml",
     "reflective-prompt-library/plans/route_paraphrase_eval.py",
     "reflective-prompt-library/plans/validate_links.py",
     "reflective-prompt-library/plans/validate_governance.py",

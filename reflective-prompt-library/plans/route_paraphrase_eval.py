@@ -9,6 +9,7 @@ Tests that same intent groups route to the same canonical workflow.
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 from dataclasses import dataclass, asdict, field
@@ -96,7 +97,7 @@ def load_route_eval_config(config_path: Path) -> Dict[str, Any]:
             config[section][key] = parse_scalar(value)
             continue
 
-        if section == "trace_required_fields" and line.startswith("- "):
+        if section in ("trace_required_fields", "paired_languages") and line.startswith("- "):
             config[section].append(line[2:].strip())
             continue
 
@@ -794,7 +795,9 @@ class ParaphraseRouter:
 
     def route(self, text: str) -> Tuple[str, float, List[str], str]:
         """Route text to a workflow based on keyword matching."""
-        text_lower = text.lower()
+        # Preserve the original request for reporting. Normalize once so the
+        # scorer, boundary rules and enhancement proposals see the same words.
+        text_lower = " ".join(unicodedata.normalize("NFKC", text).casefold().split()).replace("’", "'")
         
         # Count matches for each workflow
         scores = {}
@@ -807,6 +810,19 @@ class ParaphraseRouter:
         for workflow, adjustment in adjustments.items():
             scores[workflow] = scores.get(workflow, 0) + adjustment
         
+        # Weak signals need both an action and its purpose. They cannot
+        # displace an explicit task (e.g. editing a handover tool) or risk gate.
+        if not scores:
+            if re.search(r"\bcite\b|引用|附上|列出", text_lower) and re.search(
+                r"\bstudies\b|\bpublications?\b|一手資料|出處|文獻", text_lower
+            ):
+                scores["reflective-research"] = 1
+                boundary_reasons.append("citation of external evidence requested")
+            if re.search(r"\b(?:leave|prepare|write|sum up|summari[sz]e)\b|整理|留下|列出|寫", text_lower) and re.search(
+                r"\bnext shift\b|\btake over\b|\bpick (?:this|it) up\b|接手|交班", text_lower
+            ):
+                scores["reflective-handoff-retro"] = 1
+                boundary_reasons.append("continuation for a successor requested")
         if not scores:
             return "reflective-dispatch", 0.3, self.propose_enhancements(text_lower, "reflective-dispatch"), "No keywords matched, defaulting to dispatch"
 
@@ -975,6 +991,17 @@ class ParaphraseEval:
                 if not group["phrases"]:
                     raise ValueError(f"{label} has no phrases: {group['name']}")
 
+        if "paired_languages" in self.config:
+            languages = self.config["paired_languages"]
+            groups = self.config["holdout_sets"]
+            if (not isinstance(languages, list) or len(languages) != 2
+                    or not all(isinstance(lang, str) and lang.strip() for lang in languages)
+                    or languages[0] == languages[1]):
+                raise ValueError("paired_languages requires two distinct language names")
+            if (not groups or self.config["intent_groups"] or self.config["adversarial_sets"]
+                    or any(len(g["phrases"]) != 2 for g in groups)):
+                raise ValueError("paired evaluation requires only two-phrase holdout groups")
+
     def define_adversarial_groups(self) -> List[IntentGroup]:
         """Load adversarial boundary cases from the ROUTE YAML fixture."""
         return self.define_named_groups("adversarial_sets", "adversarial")
@@ -1107,6 +1134,19 @@ class ParaphraseEval:
         self.results["summary"]["consistency_rate"] = total_matches / total_paraphrases if total_paraphrases > 0 else 0
         self.results["summary"]["avg_confidence"] = total_confidence / total_paraphrases if total_paraphrases > 0 else 0
         self.results["summary"]["trace_coverage_rate"] = trace_passed / trace_checked if trace_checked > 0 else 1.0
+        if "paired_languages" in self.config:
+            # Agreement alone also counts pairs sent to the same wrong workflow.
+            hits = dict.fromkeys(self.config["paired_languages"], 0)
+            both_correct = same_route = 0
+            for group in self.results["intent_groups"]:
+                left, right = group["paraphrase_results"]
+                for lang, result in zip(hits, (left, right)):
+                    hits[lang] += int(result["matched_canonical"])
+                both_correct += int(left["matched_canonical"] and right["matched_canonical"])
+                same_route += int(left["routed_workflow"] == right["routed_workflow"])
+            self.results["summary"]["paired"] = {
+                "matches": hits, "both_correct": both_correct, "same_route": same_route,
+            }
         
         return self.results
     
@@ -1134,6 +1174,13 @@ class ParaphraseEval:
         lines.append(f"Holdout groups: {summary['holdout_groups']}")
         lines.append(f"Total paraphrases tested: {summary['total_paraphrases']}")
         lines.append(f"Overall consistency rate: {summary['consistency_rate']:.1%}")
+        if "paired" in summary:
+            paired = summary["paired"]
+            total = summary["total_groups"]
+            for lang, hits in paired["matches"].items():
+                lines.append(f"{lang} correct: {hits}/{total}")
+            lines.append(f"Both correct: {paired['both_correct']}/{total}")
+            lines.append(f"Same route (including shared errors): {paired['same_route']}/{total}")
         lines.append(f"Average confidence: {summary['avg_confidence']:.2f}")
         lines.append(f"Low-confidence trace coverage: {summary['trace_coverage_rate']:.1%}")
         lines.append("")

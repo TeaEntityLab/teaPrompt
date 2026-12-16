@@ -494,6 +494,32 @@ holdout_sets:
       - critique the PRD draft the PM sent over
       - examine the requirements doc for contradictions
       - 審查這份計畫的缺漏
+
+  - name: continuation_recipient_holdout
+    expected_workflow: reflective-handoff-retro
+    expected_enhancements:
+      - transition_ownership
+    phrases:
+      - leave notes on where we stopped for the next shift
+      - sum up what is still open so Morgan can pick this up tomorrow
+      - 把未完成的事整理給明天接手的同事
+      - 幫我列出交班時要留下的進度與待辦
+
+  - name: cited_evidence_holdout
+    expected_workflow: reflective-research
+    expected_enhancements:
+      - source_check
+    phrases:
+      - cite the latest studies on the reliability of this method
+      - 請附上最新研究以外的一手資料並列出出處
+
+  - name: mixed_typography_holdout
+    expected_workflow: reflective-review
+    expected_enhancements:
+      - quality_review
+    phrases:
+      - ＣＲＩＴＩＱＵＥ the batch importer
+      - 請幫忙 ＲＥＶＩＥＷ 這份草稿
 evaluation_rules:
   - name: route_equivalence
     assert: same_intent_group_same_workflow

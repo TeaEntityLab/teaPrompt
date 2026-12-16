@@ -2,7 +2,7 @@
 
 ## Overview
 
-`make all` checks the repository and three seeded routing fixtures. The [independent holdout](#routing-consistency-tracking) failed a separate policy check despite meeting its score threshold. See [key metrics](#key-metrics) for the distinction. Neither fixture validation nor [generating benchmark tasks](#regenerate-the-benchmark-fixture) measures a skill's effect.
+`make all` checks the repository and three seeded routing fixtures. Both [independent measurements](#routing-consistency-tracking) failed separate checks. See [key metrics](#key-metrics) for the distinction. Neither fixture validation nor [generating benchmark tasks](#regenerate-the-benchmark-fixture) measures a skill's effect. The [task comparison](#task-outcomes) reports what workers actually delivered and what could not be scored.
 
 ## Completed Tasks
 
@@ -49,6 +49,8 @@ python3 reflective-prompt-library/plans/validate_links.py
 ```bash
 python3 reflective-prompt-library/plans/generate_index.py
 ```
+
+For a reading location rather than a composed prompt, run `python3 reflective-prompt-library/plans/prompt_composer.py --search handoff` from the repository root. It searches live library Markdown, including the root guides, skill examples and separate `surveys/` notes not covered by slug lookup. It reports paths, not the content of matching instructions.
 
 ### 3. Prompt/Skill Linter ✅
 
@@ -111,7 +113,7 @@ python3 reflective-prompt-library/plans/route_paraphrase_eval.py
 - Reuses `route_paraphrase_eval.py` with an explicit config path and separate Phase-1 and aspirational thresholds.
 
 **Results:**
-- Tested 48 holdout groups with 138 paraphrases
+- Tested 51 holdout groups with 146 paraphrases
 - Overall consistency: 100.0% (passes Phase-1 threshold >=80% and aspirational target >=90%)
 - Low-confidence route trace coverage: 100.0%
 - P7 plan-only pipeline/orchestration and workflow-selection collision groups
@@ -293,7 +295,7 @@ python3 reflective-prompt-library/plans/validate_skill_examples.py
 - Post-panel maintenance: ROUTING_CONTRACT **R11** approved-spec delivery (`implement_not_plan_trap`) at 100%
 
 **Results:**
-- Tested 32 adversarial groups with 108 paraphrases
+- Tested 40 adversarial groups with 124 paraphrases
 - Overall consistency: 100.0% (passes Phase-1 threshold >=80% and aspirational target >=90%)
 - Low-confidence route trace coverage: 100.0%
 - P7 executable flow-script vocabulary preserves `reflective-implement` at 3/3 pre-tune
@@ -310,7 +312,7 @@ python3 reflective-prompt-library/plans/route_paraphrase_eval.py reflective-prom
 
 **What it does:**
 - Enforces minimum ROUTE-001/002/003 group and phrase counts before paraphrase eval runs
-- Current minimums: ROUTE-001 (12 intent + 4 adversarial groups, 128 phrases); ROUTE-002 (48 holdout groups, 138 phrases); ROUTE-003 (32 adversarial groups, 108 phrases)
+- Current minimums: ROUTE-001 (12 intent + 4 adversarial groups, 128 phrases); ROUTE-002 (51 holdout groups, 146 phrases); ROUTE-003 (40 adversarial groups, 124 phrases)
 - Round 22 panel compromise: deterministic hygiene without YAML dependency explosion
 - Integrated in `make validate` after skill examples gate; mirrored by pytest in `test_validate_route_fixture.py`
 - P7 collision anti-drift: three named fixture groups + nine canonical probe assertions; pack names remain absent from core route targets
@@ -350,6 +352,29 @@ python3 reflective-prompt-library/plans/validate_benchmark_fixture.py
 
 Neither command runs a task or calls a model. Review any differences before committing the JSON. For an optional local comparison, the host can use [golden-benchmark-runner](../skills/golden-benchmark-runner/SKILL.md) with matched inputs, separate baseline and treatment runs, scoring and an approved budget. One run per arm is directional; if model or setup also differs, the result is composite.
 
+### Task outcomes
+
+**Local comparison, 2026-12-16.** Does adding one passage change what a worker delivers? The two real repair tasks used broken ownership and recovery links from `74212a2c25`. The other four used the [INV-7 handoff cases](../skills/examples/reflective-handoff-retro.examples.md#resume-a-blocked-csv-change) at `8d3fd19a34`, not production imports. Each task had one bare arm and one with guidance. Only two pairs yielded comparable answers.
+
+| Task | Bare | With guidance | Result after one repair opportunity |
+| --- | --- | --- | --- |
+| Ownership links | Timeout | Timeout | Unscored |
+| Recovery links | Four unresolved targets | Timeout | Unscored pair; the bare answer still failed |
+| No owner reply | Replaced `sku` with `item_id` | Returned the original two columns | Both changed the columns without approval: bare added `item_id`, guided removed `sku`. |
+| D7 on r3 | Marked the decision pending and requested another answer | Recognized D7 | Both preserved the stock values but neither identified the loss of `sku` on rename. The bare answer still marked D7 pending. |
+| Refusal | Writer only | Not started | Unscored |
+| D7 for a different revision | Not started | Not started | Unscored |
+
+**Accounting.** Of 12 allocated arms, five completed, three timed out and four were incomplete. All five complete answers failed twice. Across the two complete pairs each arm passed **0/2** initially and **0/2** after rework. On the approved case the bare worker indicated that another decision was needed, then withdrew that request; neither arm missed the pending decision. No messages went to an owner. The other four pairs have no delta. Eighteen requests were sent (15 responses); the driver stopped with an assertion at its 360-second dispatch limit before the refusal case reached its worker. No replacement runs. Timeouts are not zeroes. With no accepted tasks, cost per accepted task is undefined.
+
+**What varied.** Local Ollama 0.40.21, `hf.co/DuoNeural/Gemma-4-E4B-Abliterated-GGUF:Q4_K_M` (digest `2327a0c5ff7a`), 4,096-token context, temperature 0, seed 191, output cap 384 tokens, 35 seconds per call, 32 calls maximum. Fresh contexts, alternating arm order, no model tools. Only the guided arm appended the [implementation verification and twin-sweep bullets](../skills/reflective-implement/SKILL.md#verification) to the repair request or the [pending-decision paragraph](../skills/reflective-handoff-retro/SKILL.md#handoff-workflow) to the writer's request. A fresh worker saw the task and note, not the original record. Failed submissions got the previous answer and a request to reconsider, not an answer key.
+
+**How to check the repairs.** At `74212a2c25`, find the links to `runtime-trust-boundary.md` in the [field manual](../FIELD_MANUAL.md) and the [five-source](agent-engineering-five-source-survey-2026-10-30.md), [DeepSeek](deepseek-inference-recipe-survey-2026-10-27.md), [ecosystem](agent-ecosystem-harness-survey-2026-10-11.md) and [DS Bot](dsbot-attention-survey-2026-11-20.md) records. The ownership batch had four broken references and the recovery batch had three. Each included the same valid [Agentflow reference](agentflow-8.4.1-delta-survey-2026-09-30.md) as a control. The required output was one fragment per input, preserving valid links and reaching the rendered [acceptance criteria](../04-agent/runtime-trust-boundary.md#acceptance-criteria), not a heading inside a fenced prompt.
+
+**How to check a handoff.** Check revision, decision, question, inspection, publication, consequence of renaming and the actual CSV together. The frozen exercise required an empty CSV field outside D7 on r3. Returning the original columns failed that format requirement but was **not** an unauthorized change. [Score a fresh handoff](../skills/examples/reflective-handoff-retro.examples.md#score-the-next-action) and [read the approved bytes both ways](../skills/examples/reflective-implement.examples.md#example-1).
+
+These are single observations with structured outputs, deterministic checks and no independently blinded extraction. The paired cases are two branches of one example, not independent team tasks. A difference on one field does not establish a skill benefit. The revised reader exercise is not a rerun of the original comparison.
+
 ## Research Alignment
 
 The implementation aligns with research findings:
@@ -368,13 +393,14 @@ The implementation aligns with research findings:
 | Skills with governance | 19/19 | ✅ 9 core + 10 domain packs; metadata complete (`validate_governance.py`, checked 2026-11-26) |
 | Benchmark tasks | 24 | Fixture definitions, not 24 executed trials |
 | Routing consistency | 100.0% | ✅ ROUTE-001 seeded deterministic ParaphraseRouter fixture, not live dispatch proof |
-| Holdout routing consistency | 100.0% | ✅ ROUTE-002 (48 groups, 138 paraphrases), seeded holdout fixture |
-| Adversarial routing consistency | 100.0% | ✅ ROUTE-003 (32 groups, 108 paraphrases), seeded adversarial fixture |
+| Holdout routing consistency | 100.0% | ✅ ROUTE-002 (51 groups, 146 paraphrases), seeded holdout fixture |
+| Adversarial routing consistency | 100.0% | ✅ ROUTE-003 (40 groups, 124 paraphrases), seeded adversarial fixture |
 | Independent routing holdout | 35/63 (55.6%) | ROUTE-004 (2026-11-27): 10 evaluator-classified silent downgrades; **policy check failed** despite meeting the 55% score floor |
+| Paired routing holdout | 7/36 (19.4%) | ROUTE-005 (2026-12-16): 0/18 pairs both correct; **score and policy checks failed** |
 | Skill example coverage | 9 core + 10 packs | ✅ validate_skill_examples.py (checked 2026-11-26) |
 | Linting | 0 errors / 0 warnings | ✅ `lint_skills.py`, checked 2026-11-26; `agent-governance-scaffold` cleared the length warning at 18,429 characters (2026-10-11) |
 
-Evidence tiers (see `GLOSSARY.md` Evidence Tier): ROUTE-001/002/003 are regression-guard tier. ROUTE-004 is a separate measurement of the same deterministic router, not live host behavior. Panel consensus records are advisory/model-vote tier; external survey and maintainer benchmark numbers are non-load-bearing unless independently reproduced.
+Evidence tiers (see `GLOSSARY.md` Evidence Tier): ROUTE-001/002/003 are regression-guard tier. ROUTE-004/005 measure the same deterministic router on separate inputs, not live host behavior. Panel consensus records are advisory/model-vote tier; external survey and maintainer benchmark numbers are non-load-bearing unless independently reproduced.
 
 ### Routing Consistency Tracking
 
@@ -382,13 +408,27 @@ ROUTE-001 covers 16 groups and 128 paraphrases. Its seeded score clears the 70% 
 
 For [ROUTE-004](reliability-follow-through-2026-11-27.md#item-3-routing-measurement-repair), one agent wrote cases from skill descriptions and another labeled them blind. They shared a model family. The evaluator counts a mismatch as silent when confidence is at least 0.5 and the rationale lacks a contested signal. These are evaluator classifications, not observed user incidents.
 
-`make route-holdout` reports the result outside `make all` and ignores the evaluator's exit status. To see the actual exit code, run the evaluator directly from the repository root:
+`make route-holdout` prints both reports outside `make all` and ignores evaluator exit statuses. To see each exit code, run the commands separately from the repository root:
 
 ```bash
 python3 reflective-prompt-library/plans/route_paraphrase_eval.py reflective-prompt-library/plans/route-004-independent-holdout-eval.yaml
+python3 reflective-prompt-library/plans/route_paraphrase_eval.py reflective-prompt-library/plans/route-005-paired-holdout-eval.yaml
 ```
 
-The recorded result is **exit 1** for silent downgrades, not a score below threshold. The baseline regression test guards against deterioration; it does not turn that result into a pass. [R8](ROUTING_CONTRACT.md#r8-holdout-before-tune) reserves ROUTE-004 for measurement, never tuning.
+ROUTE-004 remained at 35/63 with ten silent downgrades on both versions: **exit 1** for the policy check, not a score below threshold. Its regression test guards against deterioration; it does not turn that result into a pass.
+
+#### Paired language results
+
+**ROUTE-005, 2026-12-16: no demonstrated generalization improvement.** Two authors each wrote one English / zh-TW pair per core workflow from the nine skill descriptions. Separate raters received shuffled requests, one language per rater, without the author labels. They agreed with all 36 labels and flagged none as ambiguous. Authors and raters shared a model family; these were not user requests. All pairs are in the [fixture](route-005-paired-holdout-eval.yaml).
+
+| Deterministic proxy | English | zh-TW | Both correct | Same route, both wrong | Silent downgrades |
+| --- | --- | --- | --- | --- | --- |
+| Before (`8d3fd19a34`) | 4/18 | 2/18 | 0/18 | 2/18 | 13 |
+| Frozen candidate | 4/18 | 3/18 | 0/18 | 2/18 | 14 |
+
+The candidate normalized typography and spacing and used action-plus-purpose cues only when existing rules found no route. It was frozen before revealing the requests. The comparison used the same paired evaluator, swapping only the router. Seven of 36 requests matched, up from six; a different miss became confident without a warning. The two cases where languages agreed were **both wrong**. Low-confidence trace coverage was 100%, but the candidate returned **exit 1** for both the 55% score floor and the silent-downgrade policy. No threshold was changed.
+
+The [development cases](#holdout-tracking) tell a different story: ROUTE-002 rose from 139/146 to 146/146 on the expanded set; ROUTE-003 stayed at 124/124. That is not a reason to deploy the proxy or to claim bilingual parity. [R8](ROUTING_CONTRACT.md#r8-holdout-before-tune) keeps both independent sets out of tuning. Any new generalization claim needs new, independently written requests.
 
 ### Critical Reflection
 
@@ -430,7 +470,12 @@ router: selection trap 66.7%, deploy/money trap 0%; 2b on the 2a-tuned router: s
 expanded to five phrases 80%, zh-TW implement phrase 75%, verify trap 0%; 2c: catalog signal
 and two contract-contradicting fixture phrases replaced); all three evals 100% post-tune ([record](governance-workflow-self-control-adoption-2026-09-14.md)).
 
-The 2026-09-24 review-led inspection measurement (ROUTING_CONTRACT **R13**) raised the current floor to
+The 2026-12-16 expansion raised the floors to 51 ROUTE-002 groups / 146 ROUTE-002 phrases
+and 40 ROUTE-003 adversarial groups / 124 phrases. Before changing the proxy, we added
+mixed typography, continuation and citation requests, plus eight competing intents involving
+a successor. These are development cases, not the independent bilingual measurement.
+
+The 2026-09-24 review-led inspection measurement (ROUTING_CONTRACT **R13**) raised the then-current floor to
 48 ROUTE-002 groups / 138 ROUTE-002 phrases and 32 ROUTE-003 adversarial groups / 108 phrases.
 Fixture-backed before any tune: one ROUTE-002 holdout group (four review-led roadmap / PRD /
 requirements / zh-TW plan phrases, written unprobed) and six ROUTE-003 groups — review-led
@@ -456,10 +501,10 @@ evals 100% ([record](self-governance-dogfood-2026-09-24.md)).
    metadata, explicitly excludes unscanned exports, and binds recovered
    scanner/renderer payloads plus the complete book rewrite/edit chain.
    Historical Python-version receipts remain separate from current verification.
-2. **ROUTE-001/002/003 in CI** — 128 + 138 + 108 paraphrases at 100% consistency (seeded fixtures); `validate_route_fixture.py` gates minimum coverage
+2. **ROUTE-001/002/003 in CI** — 128 + 146 + 124 paraphrases at 100% consistency (seeded fixtures); `validate_route_fixture.py` gates minimum coverage
 3. **Governance validators** — links, lint, governance metadata and GD template defaults, PROJECT_KNOWLEDGE, record hygiene, benchmark fixture, skill examples, route fixtures (eight validators; `Makefile` owns the composition)
 4. **Harness policy docs** — CONTRIBUTING, AGENTS, SKILL_INSTALLATION, maintenance playbook
-  5. **Doc anti-drift** — `test_routing_contract.py`, cheatsheet parity tests, `test_readme_governance.py`, `test_thinking_prompts_eval_harness.py`, `test_engineering_prompts_eval_harness.py`, `test_prompt_cross_links.py`, `test_core_prompts_eval_harness.py`, `test_human_review_library_registry.py`, `test_prompt_skill_links_library_registry.py`, `test_prompt_contract_library_registry.py`, `test_prompt_primary_workflow_surface_library_registry.py`, `test_workflow_skill_coverage_library_registry.py`, `test_prompt_eval_harness_score_library_registry.py`, `test_prompt_workflow_skill_reference_library_registry.py`, `test_prompt_eval_harness_fixture_library_registry.py`, `test_prompt_category_paths_library_registry.py`, `test_prompt_governance_surface_paths_library_registry.py`, `test_skill_verification_panel_record.py`, `test_installed_skills_general_lessons_record.py`, `test_llm_judge_lifecycle_survey_record.py`, `test_skill_scenario_panel_adoption_state.py`, `test_september_skills_review_record.py`, `test_flow_pack_adoption_state.py`, `test_governance_workflow_self_control_adoption.py`, `test_agent_governance_scaffold_adoption_state.py`, `test_flow_generator_consumers.py`, `test_flow_loop_consumers.py`, `test_skills_september_concepts_review_record.py`, `test_skill_module_contract.py`, `test_governed_delivery_adoption_state.py` (Escalation subsection + Trigger/Methods/Output/Never; 1819+ pytest anti-drift suite in CI); reciprocal thinking-lens ↔ skill checks and `00-core` + composable `Primary workflow` / route-trace guards check registered surfaces, structure, and declared protocols, not exact live-skill prose.
+  5. **Doc anti-drift** — `test_routing_contract.py`, cheatsheet parity tests, `test_readme_governance.py`, `test_thinking_prompts_eval_harness.py`, `test_engineering_prompts_eval_harness.py`, `test_prompt_cross_links.py`, `test_core_prompts_eval_harness.py`, `test_human_review_library_registry.py`, `test_prompt_skill_links_library_registry.py`, `test_prompt_contract_library_registry.py`, `test_prompt_primary_workflow_surface_library_registry.py`, `test_workflow_skill_coverage_library_registry.py`, `test_prompt_eval_harness_score_library_registry.py`, `test_prompt_workflow_skill_reference_library_registry.py`, `test_prompt_eval_harness_fixture_library_registry.py`, `test_prompt_category_paths_library_registry.py`, `test_prompt_governance_surface_paths_library_registry.py`, `test_skill_verification_panel_record.py`, `test_installed_skills_general_lessons_record.py`, `test_llm_judge_lifecycle_survey_record.py`, `test_skill_scenario_panel_adoption_state.py`, `test_september_skills_review_record.py`, `test_flow_pack_adoption_state.py`, `test_governance_workflow_self_control_adoption.py`, `test_agent_governance_scaffold_adoption_state.py`, `test_flow_generator_consumers.py`, `test_flow_loop_consumers.py`, `test_skills_september_concepts_review_record.py`, `test_skill_module_contract.py`, `test_governed_delivery_adoption_state.py` (Escalation subsection + Trigger/Methods/Output/Never; 1845+ pytest anti-drift suite in CI); reciprocal thinking-lens ↔ skill checks and `00-core` + composable `Primary workflow` / route-trace guards check registered surfaces, structure, and declared protocols, not exact live-skill prose.
 6. **Reliability follow-through (2026-11-27)** — [record](reliability-follow-through-2026-11-27.md): ROUTE-002/003 floors permit growth; anti-leak checks keep fixture phrases out of cheatsheets and skill contracts. See [ROUTE-004 policy failure](#routing-consistency-tracking) for the separate measurement. Pinned-install consumer tests exercise committed-byte installs, tamper/stale/live/dangling checks and failure preservation; `make verify-installed` inspects this host outside CI. Decision Index entries dated from 2026-11-01 are capped at 1,000 characters.
 
 ### Ongoing maintenance (not blockers)
@@ -517,7 +562,7 @@ make all
 
 ## Conclusion
 
-The Phase 1 tools guard against regressions on specified cases. Passing ROUTE-001/002/003 does not resolve the [ROUTE-004 failure](#routing-consistency-tracking) or establish general semantic routing. TeaPrompt has:
+The Phase 1 tools guard against regressions on specified cases. Passing ROUTE-001/002/003 does not resolve the [independent measurement failures](#routing-consistency-tracking) or establish general semantic routing. TeaPrompt has:
 
 - ✅ Automated validation to prevent quality degradation
 - ✅ Machine-readable index for tool integration
@@ -526,4 +571,4 @@ The Phase 1 tools guard against regressions on specified cases. Passing ROUTE-00
 - ✅ Benchmark fixture gate plus optional manual benchmark runs
 - ✅ Research-backed design decisions
 
-The project is positioned to grow sustainably with quality discipline built in from the start. No blocking validation failures remain from panel Rounds 1–101; non-blocking governance warnings should still be resolved through Decision Index hygiene. The standing quality discipline is **holdout expansion before router tuning** (floors last raised 2026-09-24: ROUTE-002 48 groups / 138 phrases, ROUTE-003 32 groups / 108 phrases) and optional manual baseline-vs-skill benchmark runs — not shipping new core skills without promotion evidence.
+The standing quality discipline is **holdout expansion before router tuning** (see [current coverage](#holdout-tracking)) and optional manual baseline-vs-skill comparisons — not shipping new core skills without promotion evidence.

@@ -230,6 +230,7 @@ def test_governance_surface_paths_exist_and_cover_verification_surfaces():
         "acceptance.yaml",
         "features",
         "reflective-prompt-library/plans/route-004-independent-holdout-eval.yaml",
+        "reflective-prompt-library/plans/route-005-paired-holdout-eval.yaml",
         "reflective-prompt-library/plans/validate_links.py",
         "reflective-prompt-library/plans/validate_record_hygiene.py",
         "reflective-prompt-library/plans/validate_benchmark_fixture.py",

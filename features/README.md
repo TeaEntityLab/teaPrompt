@@ -7,7 +7,7 @@ Companion to `../VERIFY.md`. One file per feature area; each carries
 | --- | --- | --- |
 | `test-suite.md` | Governance pytest suite | `plans/tests/` — current source/date/count and drive receipt in `test-suite.md`; initial 1290-test snapshot remains labeled there |
 | `validators.md` | Standalone gate scripts | 7 `validate_*.py` + `lint_skills.py` (8 scripts) |
-| `route-evals.md` | Routing paraphrase evals | 3 YAML fixtures via `route_paraphrase_eval.py` |
+| [route-evals.md](route-evals.md) | Routing paraphrase evals | 3 seeded gates via `route_paraphrase_eval.py`; 2 independent measurements via `make route-holdout` |
 | `registry.md` | Skill registry cardinality | `validate_skill_examples.py` lists |
 
 Maintenance rule: event-driven. Re-verify a feature file when its covered

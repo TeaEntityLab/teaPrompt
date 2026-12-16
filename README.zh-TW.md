@@ -20,6 +20,22 @@ TeaPrompt 幫助人類與宿主 agent 為任務選擇**恰當的嚴謹度**，�
 
 **[免安裝，試做一個任務](reflective-prompt-library/README.zh-TW.md#試做一個任務)。** 新版庫存匯入程式要求不同的欄名，怎麼做才能讓舊版繼續使用？從這個例子看何時該問、怎麼驗收、哪一步必須先停下來。
 
+## 查決策與範例
+
+| 想知道什麼？ | 先看哪裡？ | 怎麼查證？ |
+| --- | --- | --- |
+| 交接後，接手的人可以照這則回覆改檔嗎？ | [交接流程](reflective-prompt-library/skills/reflective-handoff-retro/SKILL.md#handoff-workflow) | [判斷下一步是否正確](reflective-prompt-library/skills/examples/reflective-handoff-retro.examples.md#score-the-next-action)・[實測時出了什麼錯](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#task-outcomes) |
+| 同一個需求用英文或繁中表達，都能分到正確的流程嗎？ | [如何保留未參與調整的題目](reflective-prompt-library/plans/ROUTING_CONTRACT.md#r8-holdout-before-tune) | [中英文配對結果](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#paired-language-results) |
+| 調查過的做法，後來有採用嗎？ | [決策索引](reflective-prompt-library/PROJECT_KNOWLEDGE.md#decision-index) | [按來源查採用決定與理由](reflective-prompt-library/plans/external-adoption-case-studies-2026-06-20.md#case-comparison) |
+
+在儲存庫根目錄，用關鍵字、技能名稱或案例編號查找：
+
+```bash
+python3 reflective-prompt-library/plans/prompt_composer.py --search 交接
+```
+
+這個指令只讀取檔案，依名稱、標題、內文的順序比對字串，不分大小寫。每類最多列出三筆「路徑:行號」。也可以試試 `INV-7` 或 `ROUTE-005`。查到研究紀錄後，請看當時的決定，別把建議當成現行規則。
+
 ## 導覽（Orientation）
 
 第一次接觸？建議依序閱讀：

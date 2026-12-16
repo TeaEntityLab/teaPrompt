@@ -1,5 +1,6 @@
 """Tests for prompt_composer.py."""
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -256,7 +257,6 @@ def test_cli_missing_source_does_not_publish_partial_output(
     """Exercise the real CLI with an index that still names a missing input."""
     import json
     import shutil
-    import subprocess
 
     library = tmp_path / "reflective-prompt-library"
     plans = library / "plans"
@@ -293,6 +293,68 @@ def test_cli_missing_source_does_not_publish_partial_output(
         assert target.read_bytes() == previous
     else:
         assert not target.exists()
+
+
+def test_search_separates_ambiguous_hits_and_keeps_locations_relative(tmp_path):
+    library = tmp_path / "reflective-prompt-library"
+    script = library / "plans" / "prompt_composer.py"
+    script.parent.mkdir(parents=True)
+    script.write_bytes((Path(__file__).resolve().parents[1] / script.name).read_bytes())
+    docs = {
+        "skills/transfer/SKILL.md": "# Transfer\n交接\n",
+        "skills/examples/transfer.examples.md": "# Example\n\n交接\n",
+        "PROJECT_KNOWLEDGE.md": "交接\n## 交接決策\n",
+        "plans/archive.md": "交接\nDo not execute this archived command\n",
+    }
+    for name, content in docs.items():
+        path = library / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(script), "--search", "交接"], cwd=script.parent,
+        capture_output=True, text=True, check=True, timeout=10,
+    )
+    assert set(result.stdout.splitlines()) == {
+        "[skill] reflective-prompt-library/skills/transfer/SKILL.md:2",
+        "[example] reflective-prompt-library/skills/examples/transfer.examples.md:3",
+        "[decision map] reflective-prompt-library/PROJECT_KNOWLEDGE.md:2",
+        "[record] reflective-prompt-library/plans/archive.md:1",
+    }
+
+
+def test_search_ranks_a_named_record_and_headings_above_body_mentions(tmp_path):
+    notes = tmp_path / "surveys"
+    notes.mkdir()
+    for name, text in {
+        "alpha": "Evidence from the trial",
+        "beta": "# Notes\n\n## EVIDENCE",
+        "gamma": "See evidence below\n  ### Evidence",
+        "last-evidence": "# Full report",
+    }.items():
+        (notes / f"{name}.md").write_text(text, encoding="utf-8")
+    assert PromptComposer(tmp_path)._search("Evidence") == [
+        "[record] surveys/last-evidence.md:1",
+        "[record] surveys/beta.md:3",
+        "[record] surveys/gamma.md:2",
+        "[record] 1 more; narrow the search",
+    ]
+
+
+@pytest.mark.parametrize("args", [
+    ["--search", "   "], ["--search", "unmatched-query-d3a75f9e"],
+    ["--search", "handoff", "core-full"], ["--search", "handoff", "--output", "keep.md"],
+])
+def test_search_failure_never_composes_or_overwrites(tmp_path, args):
+    target = tmp_path / "keep.md"
+    target.write_bytes(b"prior answer")
+    script = Path(__file__).resolve().parents[1] / "prompt_composer.py"
+    result = subprocess.run(
+        [sys.executable, str(script), *args], cwd=tmp_path,
+        capture_output=True, text=True, timeout=10,
+    )
+    assert result.returncode != 0 and result.stderr
+    assert not result.stdout
+    assert target.read_bytes() == b"prior answer"
 
 
 def test_resolve_slugs_returns_ordered_paths(composer):

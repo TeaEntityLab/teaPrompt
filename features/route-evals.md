@@ -1,11 +1,15 @@
 ---
 feature: route paraphrase evals
-source_commit: 15cd97c
-last_verified_at: 2026-12-03
+source_commit: 8d3fd19a34
+last_verified_at: 2026-12-16
 verification_status: passing
 ---
 
 # Route paraphrase evals
+
+Status covers the three seeded gates only. `source_commit` is the base for the
+2026-12-16 working-tree evaluation (evaluator SHA-256 prefix `bdb8cc3fe99d`).
+Both independent measurements below failed their policy checks.
 
 ## Entry points
 
@@ -33,6 +37,27 @@ python3 $P/route_paraphrase_eval.py $P/route-003-adversarial-eval.yaml
   review, contested and visible), `pack_vocab_implement_not_plan_trap` 0.53
   (single signal, uncontested). ROUTING_CONTRACT R13 moved review-led
   spec/plan inspection from 0.45 to 0.80.
+
+## Independent measurements (outside the seeded gates)
+
+```bash
+make route-holdout
+```
+
+This target prints both reports and ignores evaluator exits. Run either command
+directly for its status. Neither fixture is tuning material.
+
+```bash
+P=reflective-prompt-library/plans
+python3 $P/route_paraphrase_eval.py $P/route-004-independent-holdout-eval.yaml
+python3 $P/route_paraphrase_eval.py $P/route-005-paired-holdout-eval.yaml
+```
+
+Both returned **1** in the [recorded measurements](../reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#routing-consistency-tracking).
+For ROUTE-005, compare `summary.paired.matches` per language with
+`both_correct` and `same_route` over pairs. Agreement includes shared errors.
+Inspect the gate reasons separately from the score. Exit 2 indicates a fixture
+configuration error, not a routing score.
 
 ## Failure paths
 

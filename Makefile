@@ -20,11 +20,10 @@ validate:
 
 all: test validate
 
-# Report-only measurements outside `all`: ROUTE-004 is an independent holdout that must never be
-# tuned against (its floor is guarded in pytest); verify-installed inspects this machine's host
-# skill roots, which CI does not have.
+# Independent measurements, never tuning inputs. Report policy failures outside `all`.
 route-holdout:
 	-python3 $(PLANS)/route_paraphrase_eval.py $(PLANS)/route-004-independent-holdout-eval.yaml
+	-python3 $(PLANS)/route_paraphrase_eval.py $(PLANS)/route-005-paired-holdout-eval.yaml
 
 verify-installed:
 	python3 $(PLANS)/verify_installed_skills.py

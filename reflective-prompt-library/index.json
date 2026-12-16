@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-16T10:02:13.894766",
+  "generated_at": "2026-12-16T10:41:48.820441",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -13226,7 +13226,20 @@
           "checkpoint-packaging-decision-2026-10-11.md#three-pack-optimization-continuation-2026-10-24",
           "../../review/final-report.md#three-pack-disclosure-optimization-2026-10-24",
           "../skills/golden-benchmark-runner/SKILL.md",
+          "../skills/examples/reflective-handoff-retro.examples.md#resume-a-blocked-csv-change",
+          "../skills/reflective-implement/SKILL.md#verification",
+          "../skills/reflective-handoff-retro/SKILL.md#handoff-workflow",
+          "../FIELD_MANUAL.md",
+          "agent-engineering-five-source-survey-2026-10-30.md",
+          "deepseek-inference-recipe-survey-2026-10-27.md",
+          "agent-ecosystem-harness-survey-2026-10-11.md",
+          "dsbot-attention-survey-2026-11-20.md",
+          "agentflow-8.4.1-delta-survey-2026-09-30.md",
+          "../04-agent/runtime-trust-boundary.md#acceptance-criteria",
+          "../skills/examples/reflective-handoff-retro.examples.md#score-the-next-action",
+          "../skills/examples/reflective-implement.examples.md#example-1",
           "reliability-follow-through-2026-11-27.md#item-3-routing-measurement-repair",
+          "route-005-paired-holdout-eval.yaml",
           "ROUTING_CONTRACT.md#r8-holdout-before-tune",
           "governance-workflow-self-control-adoption-2026-09-14.md",
           "self-governance-dogfood-2026-09-24.md",
@@ -13319,6 +13332,10 @@
           "text": "Read-only CI check: validate definitions and compare the committed JSON."
         },
         {
+          "level": 3,
+          "text": "Task outcomes"
+        },
+        {
           "level": 2,
           "text": "Research Alignment"
         },
@@ -13329,6 +13346,10 @@
         {
           "level": 3,
           "text": "Routing Consistency Tracking"
+        },
+        {
+          "level": 4,
+          "text": "Paired language results"
         },
         {
           "level": 3,
@@ -13375,8 +13396,8 @@
           "text": "Conclusion"
         }
       ],
-      "line_count": 529,
-      "char_count": 33811
+      "line_count": 574,
+      "char_count": 40501
     },
     {
       "path": "reflective-prompt-library/plans/pi-warden-survey-2026-09-20.md",
@@ -15511,7 +15532,10 @@
       "dependencies": {
         "ref_file": [],
         "ref_snippet": [],
-        "markdown_links": []
+        "markdown_links": [
+          "route-005-paired-holdout-eval.yaml",
+          "QUALITY_GATES_SUMMARY.md#paired-language-results"
+        ]
       },
       "structure": [
         {
@@ -15607,8 +15631,8 @@
           "text": "Related Artifacts"
         }
       ],
-      "line_count": 186,
-      "char_count": 8954
+      "line_count": 191,
+      "char_count": 9362
     },
     {
       "path": "reflective-prompt-library/plans/superpowers-skill-libraries-comparison-survey-2026-11-25.md",

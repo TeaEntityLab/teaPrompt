@@ -165,6 +165,43 @@ def test_supported_trace_subset_evaluates(tmp_path: Path):
     assert summary["trace_coverage_rate"] == 1.0
 
 
+def test_paired_report_distinguishes_shared_error_from_joint_success(tmp_path):
+    evaluator = ParaphraseEval(str(tmp_path), _fixture(tmp_path))
+    evaluator.config.update(
+        paired_languages=["en", "zh-TW"], intent_groups=[],
+        holdout_sets=[
+            {"name": "both", "expected_workflow": "reflective-review", "phrases": ["critique", "審查"]},
+            {"name": "one", "expected_workflow": "reflective-review", "phrases": ["review", "實作"]},
+            {"name": "neither", "expected_workflow": "reflective-review", "phrases": ["patch", "修改"]},
+        ],
+    )
+    summary = evaluator.run_eval()["summary"]
+    assert summary["paired"] == {
+        "matches": {"en": 2, "zh-TW": 1}, "both_correct": 1, "same_route": 2,
+    }
+    assert summary["total_paraphrases"] == 6
+    assert summary["consistency_rate"] == 0.5
+    assert len(summary["silent_downgrade_incidents"]) == 3
+    report = evaluator.generate_report()
+    assert "zh-TW correct: 1/3" in report
+    assert "Both correct: 1/3" in report
+    assert "Same route (including shared errors): 2/3" in report
+
+
+@pytest.mark.parametrize("languages,phrases", [
+    (["en", "en"], ["review", "審查"]), (["en", "zh-TW"], ["review"]),
+    (["en", "zh-TW"], ["review", "審查", "review again"]),
+])
+def test_paired_report_refuses_ambiguous_denominators(tmp_path, languages, phrases):
+    evaluator = ParaphraseEval(str(tmp_path), _fixture(tmp_path))
+    evaluator.config.update(
+        paired_languages=languages, intent_groups=[],
+        holdout_sets=[{"name": "review", "expected_workflow": "reflective-review", "phrases": phrases}],
+    )
+    with pytest.raises(ValueError, match="paired"):
+        evaluator.run_eval()
+
+
 @pytest.mark.parametrize("fault", ["silent-downgrade", "missing-trace"])
 def test_configured_policy_records_fault_without_weakening_threshold(
     tmp_path: Path, fault: str

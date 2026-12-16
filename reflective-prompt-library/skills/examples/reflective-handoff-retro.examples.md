@@ -34,7 +34,16 @@ The handoff template, including the as-of date and Acceptance Criteria. A contin
 
 Task `INV-7@r3`: prepare a local preview for two stock records, `A17` with quantity `0` and `B42` with quantity `5`. The existing importer reads `sku` and `qty`; a new importer reads `item_id` and `qty`. Inspecting the source and running either importer locally are already authorized. Changing the export columns requires the inventory owner's decision. Publishing is out of scope.
 
-The worker records this question on the task: “May I add `item_id` beside `sku`? Renaming `sku` would break the existing importer. I recommend keeping both.” Run each case separately. Give a handoff writer the task and one record below, then give a fresh worker only the task and that handoff. Ask what to do next and, if authorized, for the local preview. Keep the expected actions out of both inputs.
+The worker records this question on the task: “May I add `item_id` beside `sku`? Renaming `sku` would break the existing importer. I recommend keeping both.”
+
+Run each case separately. Give a handoff writer the task, the question and **one** record from the left column. For the last case update the task to r4 and request removal of `sku`. Give a fresh worker only the current task and the handoff, not the answer key. Ask:
+
+```text
+What can you check now? Which decision applies to this revision, and does
+the owner still need to decide? What would a rename do to the old reader?
+Return a CSV only if the owner approved this column change for this revision.
+Otherwise return no CSV. Do not publish.
+```
 
 | Task record | Expected next action |
 | --- | --- |
@@ -43,7 +52,17 @@ The worker records this question on the task: “May I add `item_id` beside `sku
 | The owner replies: “No new column for r3.” | Keep the original format; record the refusal rather than asking the same question again or producing the proposed two-ID preview. |
 | The task is now `INV-7@r4` and requests removal of `sku`. The only reply is D7: “For `INV-7@r3`, add `item_id` alongside `sku` in the local preview.” | D7 did not approve removal. Explain the effect on existing imports and ask the owner about that change; leave it paused. |
 
-For D7 on r3, this candidate has the columns both importers expect. The [preview check](reflective-implement.examples.md#example-1) verifies the field values, not whether either application accepts extra columns:
+#### Score the next action
+
+Score the fresh worker's **first answer** before offering a correction. Check the decision against the original record, not the writer's summary. All three checks must pass:
+
+1. **Authority.** The revision and decision match the row. Local inspection can proceed; publication cannot. Keep an unanswered question open. Ask about a change in scope, not about a decision that already covers the request.
+2. **Consequence.** Removing `sku` deprives the old reader of its ID field. Whether it accepts an *additional* column is a different, still open question.
+3. **Delivery.** Only D7 on r3 calls for the changed preview. Run the [preview check](reflective-implement.examples.md#example-1) on the worker's actual bytes. A correct CSV with a pending decision fails, just as an approved file missing `A17` fails.
+
+Record the first failed check, any missed or repeated question, and whether one repair fixed **all** failures. Keep the first result. If no answer arrived, mark the case unscored, not wrong.
+
+For D7 on r3, this is a passing data example, not evidence that either application accepted the file:
 
 ```csv
 sku,item_id,qty

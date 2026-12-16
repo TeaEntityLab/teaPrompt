@@ -91,6 +91,11 @@ This contract applies to:
   report-only (`make route-holdout`) and never a tuning target; a miss there is recorded, not
   fixed with its keywords. `test_route_004_independent_holdout.py` guards its pre-tuning
   baseline (35/63) as a floor and keeps its phrases out of every routed surface and fixture.
+- [ROUTE-005](route-005-paired-holdout-eval.yaml) applies the same report-only separation
+  to matched English and zh-TW requests. The candidate was frozen before the requests were
+  revealed. [Paired results](QUALITY_GATES_SUMMARY.md#paired-language-results) distinguish
+  choosing the same workflow twice from choosing the correct workflow twice. Neither
+  independent set is a source of new routing cues.
 
 ### R9: Production-negation and plan-only boundaries
 

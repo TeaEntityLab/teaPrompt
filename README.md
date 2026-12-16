@@ -18,6 +18,22 @@ TeaPrompt helps humans and host agents choose the **right amount of rigor** for 
 
 **[Try one task without installing anything](reflective-prompt-library/README.md#try-one-task).** A new stock importer needs a different column name. Can you support it without breaking the old one? See what to ask, what to check, and when to stop.
 
+## Find a decision or example
+
+| Question | Start here | Check the evidence |
+| --- | --- | --- |
+| Can the next worker act on this reply? | [Handoff workflow](reflective-prompt-library/skills/reflective-handoff-retro/SKILL.md#handoff-workflow) | [Score the next action](reflective-prompt-library/skills/examples/reflective-handoff-retro.examples.md#score-the-next-action) · [What went wrong in a trial](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#task-outcomes) |
+| Does routing work in both languages? | [How cases are held out](reflective-prompt-library/plans/ROUTING_CONTRACT.md#r8-holdout-before-tune) | [Matched English and Traditional Chinese results](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#paired-language-results) |
+| Did we adopt something from a survey? | [Decision index](reflective-prompt-library/PROJECT_KNOWLEDGE.md#decision-index) | [Find the source and its disposition](reflective-prompt-library/plans/external-adoption-case-studies-2026-06-20.md#case-comparison) |
+
+From the repository root, search for a term, skill name or case ID:
+
+```bash
+python3 reflective-prompt-library/plans/prompt_composer.py --search INV-7
+```
+
+This read-only search lists up to three `path:line` locations per kind. It matches literal text without regard to case, preferring names, then headings, then other lines. Try `handoff` or `ROUTE-005`. A record is evidence to read, not an instruction to follow.
+
 ## Orientation
 
 New here? Read in this order:
@@ -63,7 +79,7 @@ Recommended starting points:
 - **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) — quality gates, routing maintenance (R8–R13), `make all`
 - **Panel record:** [multi-agent-panel-consensus](reflective-prompt-library/plans/multi-agent-panel-consensus-2026-06-25.md) — six-lens Socratic consensus (Rounds 1–101)
 - **Operator playbook:** [GLOSSARY.md](reflective-prompt-library/GLOSSARY.md) — Governance Maintenance Playbook
-- **What the checks show:** `make all` checks repository structure, links, metadata and seeded routing cases. See [routing results including the independent holdout](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#key-metrics) and [what the trials established](reflective-prompt-library/PROJECT_KNOWLEDGE.md#current-direction). A green build proves neither host compliance nor a whole-skill benefit.
+- **What the checks show:** `make all` checks repository structure, links, metadata and seeded routing cases. See [routing results including the independent holdouts](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#key-metrics) and [what the trials established](reflective-prompt-library/PROJECT_KNOWLEDGE.md#current-direction). A green build proves neither host compliance nor a whole-skill benefit.
 
 The repository contains:
 

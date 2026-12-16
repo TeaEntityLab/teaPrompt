@@ -11,12 +11,14 @@ Usage:
   python plans/prompt_composer.py --template engineering-task
   python plans/prompt_composer.py core-full --task "Build a CLI tool" --output composed.md
   python plans/prompt_composer.py --list-slugs
+  python plans/prompt_composer.py --search handoff
 """
 
 import argparse
 import json
 import re
 import sys
+from itertools import chain
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -248,6 +250,66 @@ class PromptComposer:
             sections.append(self._build_prompt_section(slug, path, i, low_token))
         return "".join(sections)
 
+    def _search(self, query: str) -> List[str]:
+        """Return reading locations, never composed content or executable instructions."""
+        needle = query.strip().casefold()
+        if not needle:
+            raise ValueError("Search needs a non-empty term")
+
+        # Search live Markdown: the slug index omits root guides, examples and
+        # standalone surveys, and its headings have no source line numbers.
+        lib = self.prompts_dir
+        paths = chain(
+            self.repo_root.glob("README*.md"), self.repo_root.glob("surveys/*.md"),
+            lib.glob("*.md"), lib.glob("skills/*.md"), lib.glob("skills/*/SKILL.md"),
+            lib.glob("skills/examples/*.examples.md"), lib.glob("plans/*.md"),
+            *(lib.glob(f"{category}/*.md") for category in CATEGORY_ORDER),
+        )
+        hits = {}
+        for path in paths:
+            if path.name.startswith(".") or not path.is_file() or not path.resolve().is_relative_to(self.repo_root):
+                continue
+            if path.name == "SKILL.md":
+                kind = "skill"
+            elif path.parent.name == "examples":
+                kind = "example"
+            elif path.parent.name in CATEGORY_ORDER:
+                kind = "prompt" if path.parent.name != "06-repo" else "repo"
+            elif path.name == "PROJECT_KNOWLEDGE.md":
+                kind = "decision map"
+            elif path.name == "ROUTING_CONTRACT.md":
+                kind = "routing contract"
+            elif path.name == "QUALITY_GATES_SUMMARY.md":
+                kind = "measurements"
+            elif path.parent.name in ("plans", "surveys"):
+                kind = "record"
+            else:
+                kind = "guide"
+
+            name = path.parent.name if kind == "skill" else path.stem
+            match = (0, 1) if needle in name.casefold() else None
+            if not match:
+                with path.open(encoding="utf-8") as source:
+                    for number, line in enumerate(source, 1):
+                        if needle not in line.casefold():
+                            continue
+                        if re.match(r"^ {0,3}#{1,6}[ \t]+", line):
+                            match = (1, number)
+                            break
+                        if not match:
+                            match = (2, number)
+            if match:
+                rank, number = match
+                hits.setdefault(kind, []).append((rank, path.relative_to(self.repo_root), number))
+
+        lines = []
+        for kind, matches in sorted(hits.items()):
+            for _, path, number in sorted(matches)[:3]:
+                lines.append(f"[{kind}] {path}:{number}")
+            if len(matches) > 3:
+                lines.append(f"[{kind}] {len(matches) - 3} more; narrow the search")
+        return lines
+
     def expand_template(self, template_name: str) -> List[str]:
         """Expand a named template into its slug list."""
         if template_name not in TEMPLATES:
@@ -269,6 +331,7 @@ def _parse_args() -> argparse.Namespace:
             "  %(prog)s --template engineering-task\n"
             "  %(prog)s core-full --task 'Build a CLI tool' --output composed.md\n"
             "  %(prog)s --list-slugs\n"
+            "  %(prog)s --search handoff\n"
         ),
     )
 
@@ -302,7 +365,18 @@ def _parse_args() -> argparse.Namespace:
         help="List all available slugs grouped by category and exit",
     )
 
-    return parser.parse_args()
+    parser.add_argument(
+        "--search",
+        metavar="TERM",
+        help="Find a literal term in library names or lines (read-only, up to three hits per kind)",
+    )
+    args = parser.parse_args()
+    if args.search is not None and (
+        args.slugs or args.template or args.task is not None or args.low_token
+        or args.output is not None or args.list_slugs
+    ):
+        parser.error("--search is a read-only mode; use it on its own")
+    return args
 
 
 def main():
@@ -310,6 +384,18 @@ def main():
     script_dir = Path(__file__).resolve().parent
     repo_root = script_dir.parent.parent
     composer = PromptComposer(repo_root)
+
+    if args.search is not None:
+        try:
+            matches = composer._search(args.search)
+        except (ValueError, OSError) as e:
+            print(f"Search error: {e}", file=sys.stderr)
+            return 1
+        if not matches:
+            print("No matches. Try a shorter term or a skill name.", file=sys.stderr)
+            return 1
+        print("\n".join(matches))
+        return 0
 
     if args.list_slugs:
         print(composer.list_slugs())
