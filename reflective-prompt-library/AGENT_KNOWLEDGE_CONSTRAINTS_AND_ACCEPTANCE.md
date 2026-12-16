@@ -82,6 +82,16 @@ Git branches, worktrees, and reflogs help with code-history recovery; they do no
 
 A frozen failure record such as the source's `IMPOSSIBLE.md` example can support a model-upgrade replay. Changing inputs, tools, or checks at the same time answers a different question. Retained success cases are needed to examine regressions; a collection of failures alone cannot establish that an upgrade caused none.
 
+### Worked reference: investigating a slow query
+
+In Matt Palmer's interview with Lauren Tan (uploaded 2026-12-11 UTC; auto-generated captions checked 2026-12-15), the [verification discussion](https://www.youtube.com/watch?v=7_kbBlaCQ9k&t=1944s) uses a drop in database latency from 100 ms to 10 ms as a hypothetical, not a benchmark. The [observability discussion](https://www.youtube.com/watch?v=7_kbBlaCQ9k&t=2859s) describes how an alert could trigger an investigation and an on-call engineer could review a proposed fix.
+
+**Illustrative case, not run.** A slow-query alert identifies a report to investigate. It grants no access to production data. In an approved test environment, an agent reproduces the slowdown with a small, de-identified dataset and a fixed workload.
+
+**Is the faster query correct?** Run the original and candidate queries under the same conditions. Compare latency distributions, error rates and resource use. Check both outputs against the expected rows and values derived independently from the report requirements. Reject a 10 ms query that returns only half the required rows, even if the original took 100 ms.
+
+**Can the fix ship?** If the candidate meets both the performance and correctness criteria, the reviewer gets the proposed change, reproduction steps, measurements and result comparison. Passing those checks supports acceptance of the fix. Deployment still requires separate authorization for that change and target environment.
+
 ## Evidence, portability, and retirement
 
 The source examples are not a local demonstration of this combined design. TeaPrompt's [X4b dispositions](plans/skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition) remain inconclusive and are not the proposed Lauren A/B/C trial. Curated-Skill and repository-context studies also test different interventions; neither settles whether all prose helps or hurts.
