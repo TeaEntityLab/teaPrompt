@@ -2,12 +2,10 @@
 """
 Small Benchmark Set for TeaPrompt
 
-24 golden tasks covering all nine frozen workflow skills.
-Compares baseline (no skill) vs skill-assisted performance.
-
-Manual execution only (Round 14 panel): CI runs validate_benchmark_fixture.py
-for shape checks (task count + 9/9 workflow coverage); LLM-assisted runs stay
-optional local experiments.
+Generate benchmark-tasks.json: 24 golden tasks covering all nine frozen workflow skills.
+This command prints the inventory and writes the fixture. It does not run tasks,
+call a model or compare results. CI uses validate_benchmark_fixture.py to check
+task shape and the committed JSON. Model comparisons are optional local experiments.
 
 Usage:
   python3 reflective-prompt-library/plans/benchmark_tasks.py
@@ -481,11 +479,8 @@ def main():
     
     print(f"💾 Benchmark definition saved to: {output_file}")
     print(f"\n✅ Benchmark set created with {len(benchmark.tasks)} golden tasks")
-    print("\nNext steps:")
-    print("1. Run tasks with TeaPrompt skills")
-    print("2. Run tasks without TeaPrompt skills (baseline)")
-    print("3. Compare results on acceptance criteria")
-    print("4. Measure time and quality differences")
+    print("Fixture only: no tasks executed or models called.")
+    print("Check from the repository root: python3 reflective-prompt-library/plans/validate_benchmark_fixture.py")
 
 
 if __name__ == "__main__":

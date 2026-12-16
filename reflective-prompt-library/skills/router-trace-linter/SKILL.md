@@ -1,6 +1,6 @@
 ---
 name: router-trace-linter
-description: Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5), and high-risk routes carrying Human Review (R4/R7). Outputs pass/fail plus a field-level diff.
+description: Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5/R7), and high-risk routes carrying Human Review (R4). Outputs pass/fail plus a field-level diff.
 license: MIT
 compatibility: Requires router route-trace artifacts conforming to the Router Output Contract; checks declaration completeness (fields, parseable confidence, downgrade rationale, high-risk Human Review) — cannot judge whether a deferral was justified.
 metadata:

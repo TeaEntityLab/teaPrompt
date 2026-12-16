@@ -1,8 +1,8 @@
 Language: English
 
-# TeaPrompt Field Manual — Earned Engineering Laws
+# TeaPrompt Field Manual — Engineering Lessons
 
-> **Scope:** A concise practitioner guide distilling TeaPrompt's empirically earned laws from [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md#durable-lessons) and the trust-boundary invariants in [04-agent/runtime-trust-boundary.md](04-agent/runtime-trust-boundary.md). This manual is informational; repository operating rules live in [06-repo/AGENTS.md](06-repo/AGENTS.md) and `skills/*/SKILL.md`.
+> **Scope:** These are [project lessons](PROJECT_KNOWLEDGE.md#durable-lessons) and [trust-boundary constraints](04-agent/runtime-trust-boundary.md), not universal laws. A local failure can rule out an approach without proving the alternative works for every host. Repository operating rules live in [06-repo/AGENTS.md](06-repo/AGENTS.md) and `skills/*/SKILL.md`.
 
 ---
 
@@ -21,7 +21,7 @@ Language: English
    - **Disconnect ≠ cancellation:** subscriber disconnect ends observation; cancellation requires an explicit authenticated command.
    - **Unknown ≠ safe failure:** dispatch without a durable outcome receipt is `OUTCOME_UNKNOWN`. Before retrying, revalidate authority and check receiver-enforced idempotency for the exact action or decisive query evidence of `NOT_STARTED`.
    - **Epoch fencing has reach limits:** fencing rejects stale commits at the checking authority; it cannot recall an already-accepted external sink request.  
-   *Source:* [04-agent/runtime-trust-boundary.md](04-agent/runtime-trust-boundary.md#2a-product--runtime-ownership-boundary) · [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md#lesson-runtime-execution-truth-is-not-product-acceptance)
+   *Source:* [Runtime trust boundary](04-agent/runtime-trust-boundary.md#acceptance-criteria) (ownership and recovery in prompt §§2a, 4a) · [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md#lesson-runtime-execution-truth-is-not-product-acceptance)
 
 ---
 
@@ -56,7 +56,7 @@ Language: English
    *Source:* [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md#lesson-a-verification-maps-value-is-regression-visibility-and-time-to-verify-not-correctness)
 
 10. **A router tune on a shared token needs adversarial shapes for every competing intent.**  
-    Seeded 100% fixtures measure only the phrases inside them, not semantic generalization. Always add failing adversarial shapes for *other* workflows before tuning, and never swap out failing probe phrases to manufacture green scores.  
+    A perfect score on seeded cases can coexist with a [failed independent holdout](plans/QUALITY_GATES_SUMMARY.md#routing-consistency-tracking). Before tuning, add fresh adversarial cases for the other workflows sharing a token. Record misses rather than replacing them with easier phrases. Never tune against ROUTE-004.
     *Source:* [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md#lesson-a-router-tune-on-a-shared-token-needs-adversarial-shapes-for-every-intent-that-shares-it) · [plans/ROUTING_CONTRACT.md](plans/ROUTING_CONTRACT.md)
 
 ---
@@ -64,5 +64,5 @@ Language: English
 ## 4. Minimalism & Adoption Discipline
 
 11. **Prefer existing lenses or source docs over new skills, and record "no change" outcomes.**  
-    Require concrete local gaps and cross-session recurrence before adding new durable workflow surfaces, separate *methodology coverage* from *operational completeness*, and record rejected/no-change evaluations so resolved hype cycles are not re-litigated.  
+    Distinguish a [narrow repair from a new workflow](plans/external-adoption-case-studies-2026-06-20.md#decision-rule-correction). A reproducible defect in an existing contract need not recur three times to warrant a fix. A new core skill needs recurrence evidence and approval. A survey is neither.
     *Source:* [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md#lesson-prefer-a-source-doc-or-supporting-lens-over-a-new-core-skill) · [Lesson: External-tool adoption](PROJECT_KNOWLEDGE.md#lesson-external-tool-adoption-is-mechanism-vs-product-local-gap-gated)

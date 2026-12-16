@@ -1,9 +1,12 @@
 """Tests for benchmark fixture validation."""
 
 import json
+import subprocess
 import sys
 from dataclasses import asdict
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -90,9 +93,33 @@ def test_benchmark_tasks_json_matches_benchmark_set():
     mismatches = _benchmark_fixture_mismatches(committed, expected)
     assert not mismatches, (
         f"{BENCHMARK_FIXTURE_PATH.name} is stale; regenerate with "
-        f"python3 reflective-prompt-library/plans/validate_benchmark_fixture.py:\n"
+        "python3 reflective-prompt-library/plans/benchmark_tasks.py:\n"
         + "\n".join(f"  - {detail}" for detail in mismatches)
     )
+
+
+@pytest.mark.parametrize("original", [None, b"{}", b"{", b"\xff"], ids=["missing", "stale", "truncated", "bad-encoding"])
+def test_fixture_repair_from_repo_root(tmp_path, original):
+    plans = Path("reflective-prompt-library/plans")
+    (tmp_path / plans).mkdir(parents=True)
+    generator = plans / "benchmark_tasks.py"
+    validator = plans / "validate_benchmark_fixture.py"
+    for script in (generator, validator):
+        (tmp_path / script).write_bytes((PLANS / script.name).read_bytes())
+    fixture = tmp_path / plans / BENCHMARK_FIXTURE_PATH.name
+    if original is not None:
+        fixture.write_bytes(original)
+
+    result = subprocess.run(
+        [sys.executable, validator], cwd=tmp_path, capture_output=True, text=True
+    )
+    assert result.returncode == 1
+    assert f"`python3 {generator.as_posix()}`" in result.stdout
+    assert (fixture.read_bytes() if fixture.exists() else None) == original
+
+    subprocess.run([sys.executable, generator], cwd=tmp_path, capture_output=True, check=True)
+    assert json.loads(fixture.read_text(encoding="utf-8")) == _expected_benchmark_fixture()
+    subprocess.run([sys.executable, validator], cwd=tmp_path, capture_output=True, check=True)
 
 
 def test_benchmark_set_meets_minimum_size():

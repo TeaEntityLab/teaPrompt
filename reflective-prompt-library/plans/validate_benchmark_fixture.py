@@ -87,19 +87,16 @@ def main() -> int:
         "total_tasks": len(benchmark.tasks),
         "tasks": [asdict(task) for task in benchmark.tasks],
     }
-    if not output_file.exists():
-        errors.append(
-            "benchmark-tasks.json missing — regenerate with "
-            "`python3 -c 'from benchmark_tasks import BenchmarkSet; "
-            "BenchmarkSet().save_benchmark(\"reflective-prompt-library/plans/benchmark-tasks.json\")'`"
-        )
-    else:
+    repair = "regenerate from the repository root with `python3 reflective-prompt-library/plans/benchmark_tasks.py`"
+    try:
         committed = json.loads(output_file.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        errors.append(f"{output_file.name} missing — {repair}")
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        errors.append(f"{output_file.name} is invalid ({exc}) — {repair}")
+    else:
         if committed != expected:
-            errors.append(
-                "benchmark-tasks.json is stale vs benchmark_tasks.py — "
-                "regenerate it; the validator does not rewrite committed artifacts"
-            )
+            errors.append(f"{output_file.name} is stale vs benchmark_tasks.py — {repair}")
 
     if errors:
         print(f"\n❌ {len(errors)} benchmark fixture violation(s):")

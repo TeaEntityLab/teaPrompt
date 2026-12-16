@@ -367,7 +367,8 @@ use a subject cue (`governance`, `panel`, `record`, `route-002`, etc.) to clear 
 ## Benchmark Fixture Gate / 基準任務固定欄位閘門
 
 Deterministic CI check on `benchmark_tasks.py` golden tasks (workflow mapping,
-acceptance criteria, minimum count). Does **not** run LLM benchmark executions.
+acceptance criteria, minimum count) and the committed `benchmark-tasks.json`.
+The generator writes the fixture; the validator only compares it. Neither runs a model.
 
 **Operational test:** `make validate` runs `validate_benchmark_fixture.py`; failures
 block merge; manual skill-vs-baseline runs stay optional.
@@ -470,12 +471,12 @@ Ongoing upkeep after panel close (Rounds 1–101). Not agent instructions — op
 1. Run `make all` from the repository root on every governance/routing change.
 2. Add holdout cases **before** tuning `route_paraphrase_eval.py` keyword rules; `validate_route_fixture.py` blocks accidental shrinkage.
 3. Watch non-blocking undocumented-decision warnings from `validate_project_knowledge.py`.
-4. Keep manual `benchmark_tasks.py` runs optional — fixture gate only in CI.
+4. Keep baseline-vs-skill comparisons optional and local. CI checks the fixture, not model performance.
 5. Reject a tenth **core** skill / full `SKILL.md` i18n unless its promotion gate is met; registered domain packs instead follow `06-repo/AGENTS.md` item 3 and never enter core routing by implication.
 6. When cheatsheet boundary quick cues change, update `BOUNDARY_QUICK_CUE_*` markers and probe snippets in `test_validate_route_fixture.py`; run `test_cheatsheet_boundary_quick_cues.py`.
 7. When holdout probe tuples change in `test_validate_route_fixture.py`, add zh-native cues in the zh-TW cheatsheet (verbatim English fixture phrases are no longer embedded there — see `ZH_NATIVE_EQUIVALENTS` in `test_cheatsheet_route003_parity.py`) and run `test_cheatsheet_*_parity.py` (e.g. `test_cheatsheet_dispatch_meta_parity.py`).
 8. Keep `CONTRIBUTING.md` Routing Maintenance aligned with `ROUTING_CONTRACT.md` R8–R13 when boundaries or cheatsheet parity steps change.
-9. When adding benchmark golden tasks, keep `test_benchmark_covers_all_nine_workflows` green and bump `MIN_TASK_COUNT` in `validate_benchmark_fixture.py` if the floor rises.
+9. When adding benchmark golden tasks, update `MIN_TASK_COUNT` in `validate_benchmark_fixture.py`, [regenerate the committed fixture](plans/QUALITY_GATES_SUMMARY.md#regenerate-the-benchmark-fixture) and keep `test_benchmark_covers_all_nine_workflows` green.
 10. When changing thinking-lens ↔ skill cross-links, update `SKILL_THINKING_SOURCES` and consumer lists in `01-thinking/` Purpose preambles; run `test_prompt_cross_links.py` (including reciprocal `THINKING_LENS_SKILL_CONSUMERS`).
 11. When changing Module Contract subsections on workflow skills, keep `Escalation:` present and run `test_skill_module_contract.py`.
 12. When adding or editing `01-thinking/` lenses, keep `## Human Review` in the preamble (routes to `reflective-risk`) and run `test_thinking_prompts_eval_harness.py`.

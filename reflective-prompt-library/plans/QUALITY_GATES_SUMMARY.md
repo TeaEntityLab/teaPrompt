@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document summarizes the Phase 1 quality gates implemented for TeaPrompt based on the research-backed engineering roadmap. The planned tooling and documentation tasks are implemented, and ROUTE-001 currently passes both the Phase-1 threshold and aspirational target on the expanded YAML-driven paraphrase set.
+`make all` checks the repository and three seeded routing fixtures. The [independent holdout](#routing-consistency-tracking) failed a separate policy check despite meeting its score threshold. See [key metrics](#key-metrics) for the distinction. Neither fixture validation nor [generating benchmark tasks](#regenerate-the-benchmark-fixture) measures a skill's effect.
 
 ## Completed Tasks
 
@@ -107,10 +107,8 @@ python3 reflective-prompt-library/plans/route_paraphrase_eval.py
 **File:** `reflective-prompt-library/plans/route-002-holdout-eval.yaml`
 
 **What it does:**
-- Adds an unseen holdout fixture separate from ROUTE-001 tuning cases
-- Reuses `route_paraphrase_eval.py` with an explicit config path
-- Measures whether boundary routing generalizes beyond the seeded examples
-- Keeps a lower Phase-1 bar and separate aspirational target to avoid over-claiming
+- Exercises a seeded regression set separate from ROUTE-001. These cases have informed router changes; they are not an untouched evaluation.
+- Reuses `route_paraphrase_eval.py` with an explicit config path and separate Phase-1 and aspirational thresholds.
 
 **Results:**
 - Tested 48 holdout groups with 138 paraphrases
@@ -127,7 +125,7 @@ python3 reflective-prompt-library/plans/route_paraphrase_eval.py reflective-prom
 
 ### 5. Lightweight Governance Metadata ✅
 
-**Files:** All 14 SKILL.md files (9 core + 5 domain packs)
+**Files:** All registered `SKILL.md` files (see the [registry](validate_skill_examples.py) and [key metrics](#key-metrics)). Earlier counts below describe dated checks.
 
 **What was added:**
 - `risk_level`: low/medium/high
@@ -138,8 +136,8 @@ python3 reflective-prompt-library/plans/route_paraphrase_eval.py reflective-prom
 Position: since the 2026-07-11 spec-conformance migration these four fields nest
 under the Agent Skills `metadata:` map (the spec's extension point; the reference
 validator `skills-ref` rejects them at top level — observed 0.1.1 failure on all
-11 skills pre-migration, 11/11 pass post-migration). The five domain packs also
-carry the spec `compatibility` field for host preconditions. *(Dated correction 2026-10-06: six domain packs — `headless-agent-cli-contract` was registered that day; the five-pack count is the historical statement.)*
+11 skills pre-migration, 11/11 pass post-migration). Registered domain packs also
+carry the spec `compatibility` field for host preconditions.
 
 Field semantics: `external_io: true` means the skill expects the agent to reach outside the repository by default (web, DeepWiki, external APIs) — local file edits are not external IO. `human_review_required: true` means review gates the skill's core flow by default; conditional body-level triggers (e.g. auth/production escalation inside `reflective-implement`) are escalations, not frontmatter defaults.
 
@@ -265,7 +263,7 @@ python3 reflective-prompt-library/plans/validate_governance.py
 
 **What it does:**
 - Validates golden-task shape in `benchmark_tasks.py` (workflow, criteria, uniqueness)
-- Compares the committed `benchmark-tasks.json` against `benchmark_tasks.py` and reports drift — it does not rewrite the artifact (regenerate with `BenchmarkSet.save_benchmark` in `benchmark_tasks.py`, the actual existing generator)
+- Compares the committed `benchmark-tasks.json` with the definitions. It reports drift without rewriting the file. To repair drift, [regenerate the fixture](#regenerate-the-benchmark-fixture) and review the changes.
 
 **Usage:**
 ```bash
@@ -277,8 +275,8 @@ python3 reflective-prompt-library/plans/validate_benchmark_fixture.py
 **File:** `reflective-prompt-library/plans/validate_skill_examples.py`
 
 **What it does:**
-- Ensures each of the nine core skills has `skills/examples/<skill>.examples.md`
-- Minimum content length gate (200 chars)
+- Checks every registered core skill and domain pack for a contract, companion `skills/examples/<skill>.examples.md` (at least 200 characters) and installed example pointer.
+- Checks registry counts and pack names on the required discovery surfaces. It does not run the examples or grade their answers.
 
 **Usage:**
 ```bash
@@ -330,8 +328,8 @@ python3 reflective-prompt-library/plans/validate_route_fixture.py
 **What it does:**
 - Defines 24 golden tasks for validation
 - Covers all nine frozen workflow skills
-- Balanced difficulty distribution (6 easy, 11 medium, 7 hard)
-- Diverse categories (15 different categories)
+- Difficulty distribution: 6 easy, 11 medium, 7 hard
+- 16 task categories
 - Clear acceptance criteria for each task
 - Expected workflow mapping
 
@@ -340,14 +338,17 @@ python3 reflective-prompt-library/plans/validate_route_fixture.py
 - Tasks cover: routing, implementation, planning, review, research, risk, handoff, debugging, refactoring, retrospective, runtime governance, scaffold provenance, SOP compiler planning, minimality, test planning, and workflow design
 - Output: `plans/benchmark-tasks.json`
 
-**Usage:**
-```bash
-# CI: fixture shape only
-python3 reflective-prompt-library/plans/validate_benchmark_fixture.py
+#### Regenerate the benchmark fixture
 
-# Manual (optional, LLM-cost): compare baseline vs skill-assisted runs
+```bash
+# From the repository root, only when the committed fixture needs rebuilding:
 python3 reflective-prompt-library/plans/benchmark_tasks.py
+
+# Read-only CI check: validate definitions and compare the committed JSON.
+python3 reflective-prompt-library/plans/validate_benchmark_fixture.py
 ```
+
+Neither command runs a task or calls a model. Review any differences before committing the JSON. For an optional local comparison, the host can use [golden-benchmark-runner](../skills/golden-benchmark-runner/SKILL.md) with matched inputs, separate baseline and treatment runs, scoring and an approved budget. One run per arm is directional; if model or setup also differs, the result is composite.
 
 ## Research Alignment
 
@@ -363,21 +364,31 @@ The implementation aligns with research findings:
 
 | Metric | Value | Status |
 |--------|-------|--------|
-| Files validated | 184 snapshot (2026-09-13) | ✅ 0 link/schema errors in latest observed run |
-| Links validated | 0 broken | ✅ Pass |
+| Link/schema check | 190 files (2026-09-16 snapshot) | 0 reported errors; local target existence does not validate heading fragments or external URLs |
 | Skills with governance | 19/19 | ✅ 9 core + 10 domain packs; metadata complete (`validate_governance.py`, checked 2026-11-26) |
-| Benchmark tasks | 24 | ✅ Ready |
+| Benchmark tasks | 24 | Fixture definitions, not 24 executed trials |
 | Routing consistency | 100.0% | ✅ ROUTE-001 seeded deterministic ParaphraseRouter fixture, not live dispatch proof |
 | Holdout routing consistency | 100.0% | ✅ ROUTE-002 (48 groups, 138 paraphrases), seeded holdout fixture |
 | Adversarial routing consistency | 100.0% | ✅ ROUTE-003 (32 groups, 108 paraphrases), seeded adversarial fixture |
+| Independent routing holdout | 35/63 (55.6%) | ROUTE-004 (2026-11-27): 10 evaluator-classified silent downgrades; **policy check failed** despite meeting the 55% score floor |
 | Skill example coverage | 9 core + 10 packs | ✅ validate_skill_examples.py (checked 2026-11-26) |
 | Linting | 0 errors / 0 warnings | ✅ `lint_skills.py`, checked 2026-11-26; `agent-governance-scaffold` cleared the length warning at 18,429 characters (2026-10-11) |
 
-Evidence tiers (see `GLOSSARY.md` Evidence Tier): ROUTE metrics above are regression-guard tier (seeded deterministic fixtures); panel consensus records are advisory/model-vote tier; external survey and maintainer benchmark numbers are non-load-bearing unless independently reproduced.
+Evidence tiers (see `GLOSSARY.md` Evidence Tier): ROUTE-001/002/003 are regression-guard tier. ROUTE-004 is a separate measurement of the same deterministic router, not live host behavior. Panel consensus records are advisory/model-vote tier; external survey and maintainer benchmark numbers are non-load-bearing unless independently reproduced.
 
 ### Routing Consistency Tracking
 
-The current routing consistency measurement is 100.0% on ROUTE-001 across 16 groups and 128 paraphrases. The eval fixture is now the single source of truth for thresholds, expected workflows, trace fields, and adversarial sets, while `route_paraphrase_eval.py` is responsible for loading the fixture and measuring the current router. This passes the Phase-1 threshold (>=70%) and aspirational target (>=95%) for the expanded seeded boundary set, including the minimality gate and the Test Plan, executable-test, and workflow-design boundaries. The ROUTING_CONTRACT.md keeps both bars explicit so future evals can distinguish minimum acceptance from aspirational quality.
+ROUTE-001 covers 16 groups and 128 paraphrases. Its seeded score clears the 70% Phase-1 threshold and 95% aspirational target. Each YAML fixture supplies its own thresholds and expected workflows. A passing score is necessary but not sufficient: trace coverage, silent downgrades and visibility of expected enhancements are separate checks.
+
+For [ROUTE-004](reliability-follow-through-2026-11-27.md#item-3-routing-measurement-repair), one agent wrote cases from skill descriptions and another labeled them blind. They shared a model family. The evaluator counts a mismatch as silent when confidence is at least 0.5 and the rationale lacks a contested signal. These are evaluator classifications, not observed user incidents.
+
+`make route-holdout` reports the result outside `make all` and ignores the evaluator's exit status. To see the actual exit code, run the evaluator directly from the repository root:
+
+```bash
+python3 reflective-prompt-library/plans/route_paraphrase_eval.py reflective-prompt-library/plans/route-004-independent-holdout-eval.yaml
+```
+
+The recorded result is **exit 1** for silent downgrades, not a score below threshold. The baseline regression test guards against deterioration; it does not turn that result into a pass. [R8](ROUTING_CONTRACT.md#r8-holdout-before-tune) reserves ROUTE-004 for measurement, never tuning.
 
 ### Critical Reflection
 
@@ -391,11 +402,11 @@ ROUTE-001 should not be interpreted as proof that routing is solved. The useful 
 - workflow research or review vs first-draft design
 - workflow formalization selection vs committing to a workflow
 
-The latest router improvement uses concept-level boundary rules for these cases instead of raw synonym accumulation. Future improvements should add unseen holdout cases or baseline-vs-skill evaluation before claiming general routing quality.
+A new routing claim needs fresh phrasing independent of tuning. A baseline-vs-skill comparison answers a different question: what changed in the task outcome?
 
 ### Holdout Tracking
 
-ROUTE-002 measures unseen phrasing separately from ROUTE-001. Round 7 (2026-06-25) added Traditional Chinese holdout groups with matching router intent keywords — fairness test without full `SKILL.md` translation. Round 65 expanded to 36 holdout groups; post-Round 68 maintenance added ROUTING_CONTRACT **R11** boundaries (102 ROUTE-002 phrases, 15 ROUTE-003 adversarial groups / 53 phrases including `implement_not_plan_trap`, `approved_spec_plan_not_implement_trap`, `dispatch_meta_skill_trap`, and `minimality_not_implement_trap`) at 100%. The 2026-07-06 post-goals review raised the floor to 40 ROUTE-002 groups / 114 ROUTE-002 phrases and 18 ROUTE-003 adversarial groups / 62 phrases; the 2026-07-11 survey-driven expansion raised it again to 42 ROUTE-002 groups / 118 ROUTE-002 phrases and 21 ROUTE-003 adversarial groups / 73 phrases (goal-mode, loop-script, skill-install, and completion-condition boundaries), covering promotion routing, runtime-trust side effects, scaffold provenance, dependency deletion, and zh-TW context-load deferral; the 2026-07-11 verifier-artifact expansion raised ROUTE-003 to 19 ROUTE-003 adversarial groups / 66 phrases (`verifier_artifact_not_runner_trap`, fixture added before the matching router boundary per holdout-before-tune). Treat this as a seeded holdout, not proof of broad semantic routing; add fresh cases before further router tuning.
+ROUTE-002 tracks seeded boundary cases separately from ROUTE-001. Round 7 (2026-06-25) added Traditional Chinese holdout groups with matching router intent keywords — fairness test without full `SKILL.md` translation. Round 65 expanded to 36 holdout groups; post-Round 68 maintenance added ROUTING_CONTRACT **R11** boundaries (102 ROUTE-002 phrases, 15 ROUTE-003 adversarial groups / 53 phrases including `implement_not_plan_trap`, `approved_spec_plan_not_implement_trap`, `dispatch_meta_skill_trap`, and `minimality_not_implement_trap`) at 100%. The 2026-07-06 post-goals review raised the floor to 40 ROUTE-002 groups / 114 ROUTE-002 phrases and 18 ROUTE-003 adversarial groups / 62 phrases; the 2026-07-11 survey-driven expansion raised it again to 42 ROUTE-002 groups / 118 ROUTE-002 phrases and 21 ROUTE-003 adversarial groups / 73 phrases (goal-mode, loop-script, skill-install, and completion-condition boundaries), covering promotion routing, runtime-trust side effects, scaffold provenance, dependency deletion, and zh-TW context-load deferral; the 2026-07-11 verifier-artifact expansion raised ROUTE-003 to 19 ROUTE-003 adversarial groups / 66 phrases (`verifier_artifact_not_runner_trap`, fixture added before the matching router boundary per holdout-before-tune). Treat this as a seeded holdout, not proof of broad semantic routing; add fresh cases before further router tuning.
 
 The 2026-07-11 P7/N12 collision expansion then raised the floor to
 44 ROUTE-002 groups / 124 ROUTE-002 phrases and
@@ -449,7 +460,7 @@ evals 100% ([record](self-governance-dogfood-2026-09-24.md)).
 3. **Governance validators** — links, lint, governance metadata and GD template defaults, PROJECT_KNOWLEDGE, record hygiene, benchmark fixture, skill examples, route fixtures (eight validators; `Makefile` owns the composition)
 4. **Harness policy docs** — CONTRIBUTING, AGENTS, SKILL_INSTALLATION, maintenance playbook
   5. **Doc anti-drift** — `test_routing_contract.py`, cheatsheet parity tests, `test_readme_governance.py`, `test_thinking_prompts_eval_harness.py`, `test_engineering_prompts_eval_harness.py`, `test_prompt_cross_links.py`, `test_core_prompts_eval_harness.py`, `test_human_review_library_registry.py`, `test_prompt_skill_links_library_registry.py`, `test_prompt_contract_library_registry.py`, `test_prompt_primary_workflow_surface_library_registry.py`, `test_workflow_skill_coverage_library_registry.py`, `test_prompt_eval_harness_score_library_registry.py`, `test_prompt_workflow_skill_reference_library_registry.py`, `test_prompt_eval_harness_fixture_library_registry.py`, `test_prompt_category_paths_library_registry.py`, `test_prompt_governance_surface_paths_library_registry.py`, `test_skill_verification_panel_record.py`, `test_installed_skills_general_lessons_record.py`, `test_llm_judge_lifecycle_survey_record.py`, `test_skill_scenario_panel_adoption_state.py`, `test_september_skills_review_record.py`, `test_flow_pack_adoption_state.py`, `test_governance_workflow_self_control_adoption.py`, `test_agent_governance_scaffold_adoption_state.py`, `test_flow_generator_consumers.py`, `test_flow_loop_consumers.py`, `test_skills_september_concepts_review_record.py`, `test_skill_module_contract.py`, `test_governed_delivery_adoption_state.py` (Escalation subsection + Trigger/Methods/Output/Never; 1819+ pytest anti-drift suite in CI); reciprocal thinking-lens ↔ skill checks and `00-core` + composable `Primary workflow` / route-trace guards check registered surfaces, structure, and declared protocols, not exact live-skill prose.
-6. **Reliability follow-through (2026-11-27)** — [record](reliability-follow-through-2026-11-27.md): ROUTE-002/003 floors permit growth; anti-leak checks keep all routing fixtures out of cheatsheets and skill files. Independent ROUTE-004 measured 35/63 (55.6%), with its untouched baseline guarded in pytest; `make route-holdout` reports it outside `all`. Pinned-install consumer tests exercise committed-byte installs, tamper/stale/live/dangling checks and failure preservation; `make verify-installed` inspects this host outside CI. Decision Index entries dated from 2026-11-01 are capped at 1,000 characters.
+6. **Reliability follow-through (2026-11-27)** — [record](reliability-follow-through-2026-11-27.md): ROUTE-002/003 floors permit growth; anti-leak checks keep fixture phrases out of cheatsheets and skill contracts. See [ROUTE-004 policy failure](#routing-consistency-tracking) for the separate measurement. Pinned-install consumer tests exercise committed-byte installs, tamper/stale/live/dangling checks and failure preservation; `make verify-installed` inspects this host outside CI. Decision Index entries dated from 2026-11-01 are capped at 1,000 characters.
 
 ### Ongoing maintenance (not blockers)
 
@@ -459,7 +470,7 @@ evals 100% ([record](self-governance-dogfood-2026-09-24.md)).
 
 ### Recurrence-gated (deferred by panel consensus)
 
-1. **Manual benchmark runs** — `benchmark_tasks.py`; not in CI (non-deterministic / LLM-cost)
+1. **Manual benchmark runs** — optional host-run comparisons, never CI. The fixture generator does not run a comparison.
 2. **Default minimality in implement** — needs three cross-session recurrences; signal scan active
 3. **Full SKILL.md i18n** — rejected; cheatsheet + glossary + router keywords suffice
 4. **Tenth core skill** — rejected without promotion gate evidence
@@ -478,15 +489,16 @@ See [panel Recurrence-Gated Backlog](multi-agent-panel-consensus-2026-06-25.md#r
 - `CONTRIBUTING.md`
 - `reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md`
 
-**Committed generated artifact:**
+**Committed generated artifacts:**
 - `reflective-prompt-library/index.json` (uses relative paths, safe to commit; regenerate with `python3 reflective-prompt-library/plans/generate_index.py` after editing any indexed file, not only after adding one; not run by `make validate` — staleness of the committed copy is enforced by `plans/tests/test_index_json_current.py` in `make test`)
+
+- `reflective-prompt-library/plans/benchmark-tasks.json` (generated task definitions, checked against `benchmark_tasks.py`)
 
 **Generated (gitignored run outputs):**
 - `reflective-prompt-library/plans/route-*-results.json` (test results)
-- `reflective-prompt-library/plans/benchmark-tasks.json` (test data)
 
-**Modified:**
-- All 9 SKILL.md files (governance metadata covered)
+**Modified in the original phase:**
+- All 9 core SKILL.md files (governance metadata covered)
 - `.gitignore` (added entries for generated test files)
 
 ## Validation Commands
@@ -505,7 +517,7 @@ make all
 
 ## Conclusion
 
-Phase 1 quality-gate tooling and documentation are **complete**. Routing consistency on seeded fixtures (ROUTE-001 tuning, ROUTE-002 holdout, ROUTE-003 adversarial) is at **100%** as of Round 68 (R11 approved-spec delivery + R12 boundary quick-cue maintenance, with R13 review-led inspection live per ROUTING_CONTRACT.md); treat this as regression protection, not proof of broad semantic routing. TeaPrompt has:
+The Phase 1 tools guard against regressions on specified cases. Passing ROUTE-001/002/003 does not resolve the [ROUTE-004 failure](#routing-consistency-tracking) or establish general semantic routing. TeaPrompt has:
 
 - ✅ Automated validation to prevent quality degradation
 - ✅ Machine-readable index for tool integration

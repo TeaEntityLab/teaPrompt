@@ -18,7 +18,7 @@ Doing the right thing > doing things right.
 
 TeaPrompt 幫助人類與宿主 agent 為任務選擇**恰當的嚴謹度**，記錄**決策理由**，並以**證據**驗證結果 —— 透過可組合的 prompt 層、九個核心 workflow skills 與可選的已註冊 domain packs 作為自然語言 harness policy，**不**自建 agent runtime。
 
-完整庫文件：[reflective-prompt-library/README.zh-TW.md](reflective-prompt-library/README.zh-TW.md)。
+**[免安裝，試做一個任務](reflective-prompt-library/README.zh-TW.md#試做一個任務)。** 新版庫存匯入程式要求不同的欄名，怎麼做才能讓舊版繼續使用？從這個例子看何時該問、怎麼驗收、哪一步必須先停下來。
 
 ## 導覽（Orientation）
 
@@ -37,6 +37,7 @@ TeaPrompt 幫助人類與宿主 agent 為任務選擇**恰當的嚴謹度**，�
 - **貢獻指南：** [CONTRIBUTING.md](CONTRIBUTING.md)（英文）— 品質閘門、路由維護、`make all`
 - **多視角共識紀錄：** [multi-agent-panel-consensus](reflective-prompt-library/plans/multi-agent-panel-consensus-2026-06-25.md)（六視角 Socratic 共識，Rounds 1–101）
 - **維護手冊：** [GLOSSARY.md](reflective-prompt-library/GLOSSARY.md) — Governance Maintenance Playbook
+- **驗證範圍：** `make all` 檢查儲存庫結構、連結、詮釋資料與既有分流案例。請對照[包含獨立保留集的分流結果](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#key-metrics)與[實驗紀錄](reflective-prompt-library/PROJECT_KNOWLEDGE.md#current-direction)。通過檢查不代表宿主照做，也不能證明整套 Skill 有效。
 
 此 repository 包含：
 
@@ -46,17 +47,13 @@ TeaPrompt 幫助人類與宿主 agent 為任務選擇**恰當的嚴謹度**，�
 - `reflective-prompt-library/SKILL_INSTALLATION.md`：Claude / Codex / Cursor / Antigravity / OpenCode 安裝說明（英文完整版；繁中精簡版見 `SKILL_INSTALLATION.zh-TW.md`）。
 - `reflective-prompt-library/METHODOLOGY_MAP.md`：方法論分類與嚴格度分級地圖（英文完整版；繁中精簡版見 `METHODOLOGY_MAP.zh-TW.md`）。
 - `reflective-prompt-library/LANGUAGE_POLICY.md`：語言政策（操作層英文 + 本地化 prompt source；繁中精簡版見 `LANGUAGE_POLICY.zh-TW.md`）。
-- `surveys/`：外部模型與工具的調查筆記，作為參考證據保存。
+- [調查目錄與採用決策](reflective-prompt-library/plans/external-adoption-case-studies-2026-06-20.md)在 `plans/`；[surveys/](surveys/) 另存參考筆記，不是操作規則。
 
 ## 快速開始
 
-先看主庫：
+處理自己的任務時，可[依情境選提示詞](reflective-prompt-library/README.md#use-case-selection)，把提示詞區塊貼進對話，再換成你的需求。目標還不明確時，先用[任務啟動提示詞](reflective-prompt-library/02-engineering/task-start.md)。
 
-```text
-reflective-prompt-library/README.md
-```
-
-或將整個 skill 目錄（請勿只複製單一 `SKILL.md`，部分 domain packs 內含相依的 `TEMPLATES.md` / `ARTIFACTS.md`）安裝到兼容目錄：
+也可以把整個 skill 目錄安裝到相容的路徑。不要只複製 `SKILL.md`，部分領域包還需要同目錄的 `TEMPLATES.md` 或 `ARTIFACTS.md`：
 
 ```text
 .claude/skills/<skill-name>/

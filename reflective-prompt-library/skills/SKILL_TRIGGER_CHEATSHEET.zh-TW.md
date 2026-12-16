@@ -16,8 +16,8 @@ Skill 契約語言：
 - 下面的觸發提示只是範例，不是必要措辭。
 - 相近意圖即使措辭不同，也應該獲得相近的分流結果。
 - 允許快速關鍵字分流，但不能因此對相近意圖靜默降低品質。
-- ROUTE-002 含繁中 holdout 片語，驗證分流公平性；完整 skill 契約仍以英文 `SKILL.md` 為準。
-- Strictness L1–L2 時可延後 `context_load: high` 的 skill（除非風險或明確需求）；延後項須寫入 route trace。
+- ROUTE-002 檢查既有繁中案例，不能證明所有說法都能公平分流。完整技能契約仍以英文 `SKILL.md` 為準。
+- 在嚴謹度 L1–L2，只有較輕量的流程仍符合意圖、風險限制、驗收標準與明確要求時，才可延後 `context_load: high` 的技能。在 `Enhancements Available` 逐項註明延後的技能與理由。
 
 若任務包含外部內容、工具輸出、entity-like records 或有副作用的行動，請把 `04-agent/runtime-trust-boundary.md` 作為所選 skill 的輔助檢查鏡頭。
 
@@ -155,6 +155,7 @@ Minimality 訊號掃描（skill 內建）：
 何時用：
 
 - 要 review code / plan / spec / AI output
+- 要審查既有計畫時，交付的是審查意見，不是新計畫（R13）。另擬計畫才走規劃；直接修改儲存庫則走實作。
 - 要找出風險、regression、缺漏測試與證據品質問題
 - 要檢查外部內容是否被當成資料而不是指令
 
@@ -213,6 +214,8 @@ Minimality 訊號掃描（skill 內建）：
 
 ## 快速順序
 
+先選嚴謹度。不確定時，按下列順序找出**一個主要工作流程**，再加上必要的檢查，不必逐項執行。
+
 1. `reflective-dispatch`
 2. `reflective-risk`（若有高風險或副作用權限訊號）
 3. `reflective-brief` / `reflective-spec-plan`
@@ -236,6 +239,6 @@ Minimality 訊號掃描（skill 內建）：
 - **以 headless 方式呼叫指定的 agent CLI** → `headless-agent-cli-contract` — 先做零成本清點探針，再產出各 provider 的呼叫配方（prompt 傳輸方式、權限旗標、輸出隔離、需剝除的 side-channel）；無非互動模式時輸出 `BLOCKED`；絕不自動核准擴權旗標。
 - **需要盲測評分的 with/without-skill 試驗** → `arm-blinded-eval-harness` — 去標籤抽取、封存 arm 對照表、洩漏檢查、捨棄呼叫分冊記帳。
 - **檢查 repo 的 REQ/AC 驗收面完整性** → `acceptance-join-validator` — 每個 ID 都對到鎖定的可執行檢查；純靜態，不執行。
-- **在 golden 任務集上跑 baseline-vs-skill 對照** → `golden-benchmark-runner` — 成對 arm、決定性評分、記錄干擾項；只給方向性結論。
-- **檢查 route trace 是否符合 Router Output Contract** → `router-trace-linter` — 欄位齊全、confidence 可解析、降級理由（R5）、高風險 Human Review（R4/R7）。
+- **在基準任務集上比較有無使用 Skill 的結果** → `golden-benchmark-runner` — 成對評分並記錄干擾因素。每組只跑一次，只能看方向（`directional`）；重複結果一致才能稱為穩定（`stable`）。若連模型或環境也不同，須標為混合效果（`composite`），不能單獨歸因於技能。
+- **檢查分流紀錄是否符合 Router Output Contract** → `router-trace-linter` — 欄位齊全、信心程度可解析、降級或延後有理由（R5/R7）、高風險需要人工審查（R4）。通過只代表紀錄符合要求，不代表選對流程。
 - **工作流程選擇／函式庫路由** → 仍是 `reflective-dispatch`；本節不取代九技能 Fast Routing Rule。

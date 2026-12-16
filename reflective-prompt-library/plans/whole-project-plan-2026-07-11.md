@@ -158,7 +158,8 @@ ROUTE-003 ≥32 groups / 108 phrases), then ROUTE-001/002/003 evals. Details:
 
 - Objective: keep evidence tiers honest (regression-guard vs advisory vs
   author-claimed).
-- Planned work: optional manual `benchmark_tasks.py` baseline-vs-skill runs;
+- Planned work: optional local baseline-vs-skill comparisons using the
+  [golden tasks](benchmark_tasks.py) as inputs, not as a runner;
   re-verify `[search-derived]` claims before reliance; N8 meta:product ratio is
   retired unless someone defines and guards a stable formula first.
 - Acceptance: no load-bearing claim cites an advisory-tier number without label.

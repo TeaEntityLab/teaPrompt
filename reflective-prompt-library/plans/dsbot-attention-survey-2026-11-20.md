@@ -46,7 +46,7 @@ Use a fixed inbox for repeatable work with a clear acceptance check. Keep routin
 
 **A local comparison, not a result:** alternate matched task batches between direct sessions and one assistant inbox. Keep model, worker limit, permissions and acceptance criteria the same. Count all attempts, including deferred, failed and discarded work. Track human minutes spent assigning, inspecting and repairing per accepted change, interruptions requiring action, time a blocker waits, and regressions or useful changes incorrectly discarded. Record perceived effort separately. Fewer open windows with longer blocker delays or more missed defects is not a win.
 
-TeaPrompt's [attention measurement guidance](agent-control-plane-comparison-survey-2026-11-04.md#measuring-attention-without-hiding-failure) and [external-effect boundary](../04-agent/runtime-trust-boundary.md#4a-external-effect-recovery-boundary) already cover the relevant decisions. `DSB-DOC1` is a reference case only: no worker quota, Skill, scheduler, dashboard or merge automation. Revisit efficacy with comparable DS Bot task data; revisit the action path with a card tied to an authorized operation and its actual GitHub result.
+TeaPrompt's [attention measurement guidance](agent-control-plane-comparison-survey-2026-11-04.md#measuring-attention-without-hiding-failure) and [external-effect boundary](../04-agent/runtime-trust-boundary.md#acceptance-criteria) (prompt §4a) already cover the relevant decisions. `DSB-DOC1` is a reference case only: no worker quota, Skill, scheduler, dashboard or merge automation. Revisit efficacy with comparable DS Bot task data; revisit the action path with a card tied to an authorized operation and its actual GitHub result.
 
 ## Evidence vs Inference
 

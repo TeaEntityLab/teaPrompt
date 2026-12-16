@@ -16,7 +16,7 @@ Doing the right thing > doing things right.
 
 TeaPrompt helps humans and host agents choose the **right amount of rigor** for a task, record **why** decisions were made, and verify outcomes with **evidence** — using composable prompt layers, [nine core workflow skills plus optional registered domain packs](reflective-prompt-library/skills/skill-map.md) as natural-language harness policy, **without** operating its own agent runtime.
 
-Full library docs: [reflective-prompt-library/README.md](reflective-prompt-library/README.md).
+**[Try one task without installing anything](reflective-prompt-library/README.md#try-one-task).** A new stock importer needs a different column name. Can you support it without breaking the old one? See what to ask, what to check, and when to stop.
 
 ## Orientation
 
@@ -24,7 +24,7 @@ New here? Read in this order:
 
 1. `README.md` — North Star: what TeaPrompt is and is not.
 2. [reflective-prompt-library/README.md](reflective-prompt-library/README.md) — the layers and how to compose them.
-3. [reflective-prompt-library/FIELD_MANUAL.md](reflective-prompt-library/FIELD_MANUAL.md) — 11 empirically earned engineering laws and trust-boundary invariants.
+3. [Field manual](reflective-prompt-library/FIELD_MANUAL.md) — engineering lessons, their evidence and limits.
 4. [reflective-prompt-library/skills/SKILL_TRIGGER_CHEATSHEET.md](reflective-prompt-library/skills/SKILL_TRIGGER_CHEATSHEET.md) — pick a workflow skill fast.
 5. [reflective-prompt-library/METHODOLOGY_MAP.md](reflective-prompt-library/METHODOLOGY_MAP.md) — the principles behind the layers.
 6. [reflective-prompt-library/SKILL_INSTALLATION.md](reflective-prompt-library/SKILL_INSTALLATION.md) — install the skills into your agent host.
@@ -33,11 +33,7 @@ Maintainers and governance operators start at [reflective-prompt-library/06-repo
 
 ## Quick Start
 
-Use the prompt library directly:
-
-```text
-reflective-prompt-library/README.md
-```
+For your own task, pick a [prompt by situation](reflective-prompt-library/README.md#use-case-selection). Copy its prompt block into your chat and replace the example inputs. If the goal is unclear, start with [Task Start](reflective-prompt-library/02-engineering/task-start.md).
 
 Or install a whole skill directory (never `SKILL.md` alone, since some domain packs ship sibling `TEMPLATES.md`/`ARTIFACTS.md` files) into a compatible skills root:
 
@@ -67,7 +63,7 @@ Recommended starting points:
 - **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) — quality gates, routing maintenance (R8–R13), `make all`
 - **Panel record:** [multi-agent-panel-consensus](reflective-prompt-library/plans/multi-agent-panel-consensus-2026-06-25.md) — six-lens Socratic consensus (Rounds 1–101)
 - **Operator playbook:** [GLOSSARY.md](reflective-prompt-library/GLOSSARY.md) — Governance Maintenance Playbook
-- **Empirical status:** `make all` checks repository structure, link integrity, metadata, and seeded routing guards — it does not prove host-agent compliance or whole-skill behavioral efficacy, which remains unproven/inconclusive across completed trials ([PROJECT_KNOWLEDGE.md](reflective-prompt-library/PROJECT_KNOWLEDGE.md#current-direction)).
+- **What the checks show:** `make all` checks repository structure, links, metadata and seeded routing cases. See [routing results including the independent holdout](reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md#key-metrics) and [what the trials established](reflective-prompt-library/PROJECT_KNOWLEDGE.md#current-direction). A green build proves neither host compliance nor a whole-skill benefit.
 
 The repository contains:
 
@@ -77,7 +73,7 @@ The repository contains:
 - `reflective-prompt-library/SKILL_INSTALLATION.md`: install instructions for Claude Code, Codex, Cursor, Antigravity CLI / IDE, and OpenCode.
 - `reflective-prompt-library/METHODOLOGY_MAP.md`: classification map for choosing the right strictness level.
 - `reflective-prompt-library/LANGUAGE_POLICY.md`: language policy for English operational docs and localized prompt sources.
-- `surveys/`: survey notes on external models and tools, kept as reference evidence.
+- [Survey catalogue and adoption decisions](reflective-prompt-library/plans/external-adoption-case-studies-2026-06-20.md) in `plans/`; [surveys/](surveys/) holds separate reference notes, not operating rules.
 
 ## Design Philosophy
 

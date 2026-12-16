@@ -74,7 +74,7 @@ themselves):
 | 2026-10-06 | `arm-blinded-eval-harness` | teaPrompt runtime-skills dry run | Paired-arm evaluation scaffold (blinded extraction, sealed map, leak assertion) | Adopted same-day: mechanics smoked in /tmp/proposal-smoke (label-stripped extraction, zero arm-token leaks); by-construction guarantees only, zero observed blinded production runs — disclosed. |
 | 2026-10-06 | `acceptance-join-validator` | teaPrompt runtime-skills dry run | REQ/AC→check join lint (dangling FAIL, orphan info, unrunnable FAIL) | Adopted same-day: mechanics smoked on synthetic repo (all three verdict classes fired); TeaPrompt self-run vacuous (zero REQ/AC ids) — disclosed. |
 | 2026-10-06 | `golden-benchmark-runner` | teaPrompt runtime-skills dry run | Baseline-vs-skill paired runner over benchmark_tasks corpus | Adopted same-day: cat-stub smoke proved arm alternation + ledger schema; comparative signal requires real model arms (manual-execution tier) — disclosed. |
-| 2026-10-06 | `router-trace-linter` | teaPrompt runtime-skills dry run | Router Output Contract lint (fields, confidence, R5 rationale, R4/R7 Human Review) | Adopted same-day: mechanics smoked (pass/downgrade-flag/missing-confidence fixtures all correct); declaration-completeness only, cannot judge deferral merit — disclosed. |
+| 2026-10-06 | `router-trace-linter` | teaPrompt runtime-skills dry run | Router Output Contract lint (fields, confidence, R5/R7 rationale, R4 Human Review) | Adopted same-day: mechanics smoked (pass/downgrade-flag/missing-confidence fixtures all correct); declaration-completeness only, cannot judge deferral merit — disclosed. |
 
 ## Template maintenance (not invocations)
 

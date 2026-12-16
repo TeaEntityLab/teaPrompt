@@ -980,7 +980,7 @@ class ParaphraseEval:
         return self.define_named_groups("adversarial_sets", "adversarial")
 
     def define_holdout_groups(self) -> List[IntentGroup]:
-        """Load unseen holdout cases from the ROUTE YAML fixture."""
+        """Load holdout cases; the fixture determines whether they informed tuning."""
         return self.define_named_groups("holdout_sets", "holdout")
 
     def has_required_trace(self, trace: Dict[str, Any]) -> bool:

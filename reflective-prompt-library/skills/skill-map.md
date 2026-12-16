@@ -4,7 +4,7 @@ This file maps the prompt library into a small skill/workflow set.
 
 ## Core Architecture
 
-Prompt is the entry point, Skill is the action, Context is the memory, Quality Gate is the reality check, and Human Review is the high-risk insurance.
+Choose [strictness](reflective-dispatch/SKILL.md#strictness-ladder) before a workflow. The list below is a menu, not a pipeline. A prompt can be enough; a skill describes a procedure, not a grant of permission. [Try a task](../README.md#try-one-task) to see where a decision changes the next step.
 
 The library contains many prompts, but the core routing layer intentionally stays
 bounded at nine registered workflow skills (including the reflective-minimality gate). Nine is the current cardinality, not an optimality claim. Frozen means gated, not never: a tenth core workflow skill requires recurrence evidence and explicit human approval.
@@ -34,7 +34,7 @@ The active core implementation of the workflow skills utilizes a highly compact,
 *   **Never**: Specific failure behaviors the skill must avoid.
 *   **Escalation**: When to route to another skill or require Human Review.
 
-*Example: [reflective-review/SKILL.md](reflective-review/SKILL.md#L20-L54).*
+*Example: [reflective-review module contract](reflective-review/SKILL.md#module-contract).*
 
 ### 2. Target Design Schema (9-Field Specification)
 For complex domain packs, external workflows, or future evolutions of the core library, the recommended standard specification is expanded to support thorough governance:
@@ -69,17 +69,11 @@ Routing fairness rule:
 
 ## Installation Notes
 
-For Claude Code project skills, copy each skill directory into:
-
-```text
-.claude/skills/<skill-name>/SKILL.md
-```
-
-For Codex/OpenCode-style local libraries, keep the current directory as source and copy/adapt only the skills you actually use.
+Install the whole skill directory, not just `SKILL.md`: some packages require `TEMPLATES.md` or `ARTIFACTS.md` alongside it. The [installation guide](../SKILL_INSTALLATION.md) covers host paths, optional examples and commit-pinned copies.
 
 ## Registered domain packs (not core routing)
 
-These are script-generation skills for host agent CLIs. They are not a tenth core workflow skill and are not selected by `reflective-dispatch` route rows; the host harness may invoke them directly. Registry and guards: `plans/validate_skill_examples.py` (`DOMAIN_PACK_SKILLS`), `plans/validate_governance.py`. Decision record: [flow-control pack panel](../plans/flow-control-pack-panel-record-2026-07-11.md).
+These optional packs produce scripts, contracts, verification maps, evaluation records or lint reports. They are not selected by `reflective-dispatch` route rows; the host invokes them directly. The [registry](../plans/validate_skill_examples.py) (`DOMAIN_PACK_SKILLS`) lists the current set. The original [flow-control decision](../plans/flow-control-pack-panel-record-2026-07-11.md) covers the two flow packs.
 
 | Pack skill | Use when | Route elsewhere when |
 | --- | --- | --- |
@@ -92,6 +86,6 @@ These are script-generation skills for host agent CLIs. They are not a tenth cor
 | `arm-blinded-eval-harness` | User wants a **with/without-skill pilot where the scorer must not see arm labels** — label-stripped candidate extraction, sealed arm map, pre-score leak assertion, discarded-invocation ledger | One-off comparison → run both arms manually; proven-composite claims at n=1 → `reflective-research` evidence-tiering |
 | `acceptance-join-validator` | User wants to **lint a repo's REQ/AC acceptance surface** — every ID resolves to a locked runnable check, duplicates/dangling/orphans flagged, static resolvability (never executes) | Repo has no REQ/AC surface → vacuous pass, don't run; executing the checks → host test runner |
 | `golden-benchmark-runner` | User wants a **baseline-vs-skill comparison over the golden task corpus** — paired arms, deterministic structural scoring, declared LLM-judge slot, confound-carrying ledger | Single-arm measurement → run the task directly; semantic-quality claims → `reflective-review` on outputs |
-| `router-trace-linter` | User wants to **check a router's route trace against the Router Output Contract** — field presence, parseable confidence, downgrade rationale (R5), high-risk Human Review (R4/R7) | Judging whether a deferral was *justified* → `reflective-review`; no trace artifact → run the router first |
+| `router-trace-linter` | User wants to **check a router's route trace against the Router Output Contract** — field presence, parseable confidence, downgrade/deferral rationale (R5/R7), high-risk Human Review (R4) | Judging whether a deferral was *justified* → `reflective-review`; no trace artifact → run the router first |
 
 Trigger fairness: words like "orchestration plan", "resumable workflow", "pipeline", "deliver", "autonomous", or "unattended" without explicit script/runner/loop or governed-end-to-end intent still follow the nine core routes per `plans/ROUTING_CONTRACT.md`.

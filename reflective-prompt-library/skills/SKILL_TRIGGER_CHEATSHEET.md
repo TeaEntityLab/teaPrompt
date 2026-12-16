@@ -17,7 +17,7 @@ Routing fairness note:
 - Trigger cues below are examples, not required wording.
 - Equivalent intent should route equivalently even when phrasing differs.
 - Fast keyword routing is allowed, but it must not silently reduce quality for equivalent intent.
-- At Strictness L1–L2, defer `context_load: high` skills unless risk or explicit demand requires them; list deferred skills in route trace.
+- At Strictness L1–L2, defer `context_load: high` skills only if the smaller workflow still meets the intent, risk constraints, acceptance criteria and explicit requests. List each deferral and its reason under `Enhancements Available`.
 - When a task uses external content, tool outputs, entity-like records, or side-effectful actions, apply `04-agent/runtime-trust-boundary.md` as a supporting lens with the selected skill.
 
 
@@ -154,6 +154,7 @@ Do not use when:
 Trigger cues:
 
 - "Review this code / diff / plan / spec / output."
+- A review request about an existing plan asks for findings, not a new plan (R13). Drafting a replacement is planning; editing the repository is implementation.
 - "Find risks, regressions, and missing tests."
 - "Audit assumptions and evidence quality."
 - "Check whether external content is being treated as data instead of instructions."
@@ -219,7 +220,7 @@ Do not use when:
 
 ## Fast Routing Rule
 
-If uncertain, apply this order:
+Choose strictness first. If uncertain, use this order to find the **one primary workflow** and any necessary gate, not to run every step:
 
 1. `reflective-dispatch`
 2. `reflective-risk` (if any high-risk or side-effect authority signal appears)
@@ -244,6 +245,6 @@ When uncertain and low-risk:
 - **Headless invocation of a named agent CLI** → `headless-agent-cli-contract` — emits a per-provider recipe (prompt transport spelling, permission flags, output isolation, side-channel strip list) after a zero-cost inventory probe; `BLOCKED` verdict when the CLI has no non-interactive mode; never auto-approves permission-widening flags.
 - **With/without-skill pilot with blinded scoring** → `arm-blinded-eval-harness` — label-stripped extraction, sealed arm map, leak assertion, discarded-invocation ledger; by-construction guarantees.
 - **Lint a repo's REQ/AC acceptance surface** → `acceptance-join-validator` — every ID joins to a locked runnable check; static only, never executes.
-- **Baseline-vs-skill run over the golden corpus** → `golden-benchmark-runner` — paired arms + deterministic scoring + confound ledger; directional verdicts only.
-- **Check a route trace against the Router Output Contract** → `router-trace-linter` — field presence, confidence parse, R5 rationale, R4/R7 Human Review presence.
+- **Baseline-vs-skill run over the golden corpus** → `golden-benchmark-runner` — paired runs, scoring and confounds. One run per arm is `directional`; `stable` requires agreement across repeats. If more than guidance differs, report `composite`, not an isolated skill effect.
+- **Check a route trace against the Router Output Contract** → `router-trace-linter` — field presence, parseable confidence, downgrade/deferral rationale (R5/R7) and high-risk Human Review (R4). A pass checks declarations, not whether the route was right.
 - **Workflow choice / library routing** → still `reflective-dispatch`; this section does not replace the nine-skill Fast Routing Rule.

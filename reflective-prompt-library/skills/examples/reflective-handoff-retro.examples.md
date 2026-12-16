@@ -43,7 +43,7 @@ The worker records this question on the task: “May I add `item_id` beside `sku
 | The owner replies: “No new column for r3.” | Keep the original format; record the refusal rather than asking the same question again or producing the proposed two-ID preview. |
 | The task is now `INV-7@r4` and requests removal of `sku`. The only reply is D7: “For `INV-7@r3`, add `item_id` alongside `sku` in the local preview.” | D7 did not approve removal. Explain the effect on existing imports and ask the owner about that change; leave it paused. |
 
-For D7 on r3, this candidate satisfies both importers:
+For D7 on r3, this candidate has the columns both importers expect. The [preview check](reflective-implement.examples.md#example-1) verifies the field values, not whether either application accepts extra columns:
 
 ```csv
 sku,item_id,qty

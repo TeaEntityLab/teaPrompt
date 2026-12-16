@@ -68,9 +68,8 @@ For this repository, project-local install is the safest default.
 
 ## Choose an Install Tier
 
-The default commands below install only the nine core `reflective-*` skills. This
-keeps optional script-generation packs out of host auto-discovery unless you
-choose them.
+The default commands below install only the nine core `reflective-*` skills.
+[Domain packs](skills/skill-map.md#registered-domain-packs-not-core-routing) and companion examples are separate opt-ins.
 
 From the repository root, list the core skills:
 

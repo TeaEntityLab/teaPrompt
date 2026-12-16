@@ -87,7 +87,7 @@ Turn "did the skill layer help?" into a bounded, provider-neutral, locally-runna
 
 ## Evidence
 
-- `reflective-prompt-library/plans/benchmark_tasks.py` — 24 golden tasks (`B001`–`B024`) across the 9 frozen workflow skills, each with `acceptance_criteria` and `expected_workflow`; header declares manual execution only, CI runs the fixture-shape validator.
+- `reflective-prompt-library/plans/benchmark_tasks.py` — 24 golden tasks (`B001`–`B024`) across the 9 frozen workflow skills, each with `acceptance_criteria` and `expected_workflow`. The CLI writes the fixture; CI checks shape and synchronization. Neither runs the comparison.
 - `reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md` §7 — benchmark set as fixture-gated (shape in CI, LLM comparisons optional local experiments); routing gates as fixture regression guards, not semantic-quality proofs.
 - `reflective-prompt-library/plans/eval_harness.py` — deterministic rubric-scoring precedent (structural/content regex checks, pass/warn/fail → 100/50/0); the runner's structural scorers follow this pattern per task.
 - `reflective-prompt-library/plans/runtime-skills-task001-ticket-2026-10-06.md` TASK-005 pilot — the working prototype this skill generalizes: A-code (broken `add`, arithmetic oracle), B-content (section + substance oracle; control failed on spinner-glyph pollution dropping the `## Next` heading), C-hold (stale → exit 4, scored separately, n=2 repair-pair denominator). Recorded confounds adopted as mandatory ledger fields: treatment ran a hosted model vs control a local small model (composite, not isolated skill effect); scorer not arm-blinded at extraction; single run per arm (directional only); provider invocations ran host-side under a declared sandbox exception.
@@ -113,7 +113,7 @@ Companion examples live at `<skills-root>/examples/golden-benchmark-runner.examp
 
 *Provenance: TeaPrompt source-repository paths (`reflective-prompt-library/`), not runtime dependencies — the installed skill is self-contained.*
 
-- `reflective-prompt-library/plans/benchmark_tasks.py` (24 golden tasks; manual-execution header)
+- `reflective-prompt-library/plans/benchmark_tasks.py` (24 golden tasks; fixture generator)
 - `reflective-prompt-library/plans/eval_harness.py` (deterministic rubric-scoring precedent)
 - `reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md` (§7: fixture-gated benchmark set)
 - `reflective-prompt-library/plans/runtime-skills-task001-ticket-2026-10-06.md` (TASK-005 pilot arms and confounds)

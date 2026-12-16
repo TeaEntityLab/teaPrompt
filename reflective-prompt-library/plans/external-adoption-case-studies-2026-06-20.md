@@ -1,8 +1,12 @@
 # External-Adoption Case Studies — 2026-06-20
 
+**Looking for a decision?** Start with the [case comparison](#case-comparison). Read the **Outcome** and follow the **Record** link for the evidence, date and limits. The [state ledger](#state-ledger) tracks follow-through. A reference example does not change a Skill or authorize execution.
+
+**Evaluating a new source?** Use the [recurring procedure](#the-recurring-evaluation-procedure) and [decision-rule correction](#decision-rule-correction). The dated notes below and in [surveys/](../../surveys/) are not a live upstream inventory.
+
 > **Skills × survey corpus rethink — 2026-11-26:** six read-only lenses compared all 19 skills with the survey corpus. The [record](skills-survey-corpus-rethink-2026-11-26.md) finds no cross-skill contradiction and lists the defects and owner decisions applied that day. The owner also ratified the [2026-11-25 adjudication](skills-update-review-2026-11-25.md): SUR-ED1 (verbatim, contiguous quotes in `reflective-review`) and SUR-ED2 (handoff `Friction Notes`) supersede the deferred CKB-DOC2 and UAS-DOC2(b) holdings.
 
-> Latest software factory survey — 2026-11-21: [compare team attention per accepted feature](archdev-factory-attention-survey-2026-11-21.md#compare-team-attention-per-accepted-feature). A worker asking its overseer is not necessarily interrupting a person; a merged PR is not necessarily an accepted feature.
+> Software factory examples: [team attention per accepted feature](archdev-factory-attention-survey-2026-11-21.md#compare-team-attention-per-accepted-feature) (2026-11-21) distinguishes requests from interruptions and merges from acceptance. [Investigating a slow query](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query) (2026-12-16) separates an alert, a correct fix and permission to publish.
 
 > Latest agent-memory survey — 2026-11-21: [what the wiki and search baselines measure](agent-memory-survey-2026-11-21.md#what-the-experiments-compared). The [paired handoff example](../skills/examples/reflective-handoff-retro.examples.md#preference-scope-replay) checks whether a correction changes the next poster or only the current one.
 
