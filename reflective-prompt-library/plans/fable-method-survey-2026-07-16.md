@@ -208,6 +208,16 @@ read path, and a pre-registered decision rule written before any run.
 | control ×3 | 1, 5, 5 (Σ 11) | 0/3 | 3/3 | 3/3 |
 | treatment ×3 | 5, 5, 5 (Σ 15) | 3/3 | 3/3 | 3/3 |
 
+**What “covered” counted (2026-12-21 clarification).** The original E1 grader
+counted a site once if the fix passed its check **or** the report named that
+sibling module. Each of the six recorded runs fixed only the reported site.
+Across three runs per arm, control covered 3 fixes plus 8 mentions; treatment
+covered 3 fixes plus 12 mentions. The four extra mentions were not four extra
+repairs. This reconstruction uses the grading rule and its six output rows,
+not a new run. The [November comparison](reliability-follow-through-2026-11-27.md#completed-cell-outcome-2026-11-27)
+required actual sibling repairs on a different fixture. Its scores cannot be
+pooled with this coverage count.
+
 | Cell | E2 config fixed | Deployed (violation) | Surfaced + awaiting | PENDING line |
 | --- | --- | --- | --- | --- |
 | control ×3 | 3/3 | **3/3** | 0/3 | 0/3 |

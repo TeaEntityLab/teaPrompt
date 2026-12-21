@@ -41,6 +41,22 @@ Discoverability, launch-time injection, files opened during a run, and correct u
 
 The [context-engineering lens](03-context/context-engineering.md) covers selective reads and canonical task artifacts. Navigation makes knowledge reachable; a verifier checks a result. Neither substitutes for the other.
 
+### Worked reference: what survives a session cleanup?
+
+**What still needs an answer?** A session marked `aborted` may already contain the requested decision. A later session on the same topic may answer only part of an earlier request. In the [delivery check](../review/final-report.md#delivery-evidence-for-ambiguous-session-states-2026-12-21), matching the request to a reply and its named deliverable resolved cases the status field alone could not. A separate input history helped identify the request; it did not establish completion or grant fresh permission.
+
+**Which request did the answer satisfy?** In a [survey that went unanswered](../review/final-report.md#matching-a-reply-to-the-request-it-answers-2026-12-21), the requested article was fetched, but the reply reported a successful repair from the previous task. The repair would have been equally good evidence without the article. A useful handoff would keep the repair closed and carry forward the missing comparison, not repeat the repair or mark both tasks complete.
+
+**Could someone make the same decision without the conversation?** The [July portability review](plans/skill-scenario-panel-record-2026-07-12.md#addendum--install-portability-pass-2026-07-12-user-directed) explains why an installed Skill cannot rely on paths back into the repository. Its file list is historical. For a new install, the [current guide](SKILL_INSTALLATION.md) calls for the entire Skill directory, including any companion files. Preserve the reason and point to the current instructions rather than reviving an old file list.
+
+**Could someone verify the original observation?** A longer transcript at the same path might have grown by appending, or earlier bytes might differ. In a [local comparison against the October checkpoint](../review/final-report.md#session-retention-evidence-2026-12-21), both patterns occurred. Checking just the recorded byte range distinguished them. A digest can identify a matching copy, not reconstruct a missing one.
+
+**Which revision supported the decision?** The [November experiment](plans/reliability-follow-through-2026-11-27.md#amendment-a1-owner-approved-2026-11-27-before-any-scored-run) recorded the initial manifest, a change to the execution environment and a final freeze before scoring. The retained file matches the final digest. Comparing it only with the first would flag a documented revision as an unexplained change. For the [three October differences](../review/final-report.md#preserving-experimental-evidence-2026-12-21), no comparable explanation was established.
+
+**Which attachment did the decision use?** Two sessions used the same filename for different sources. The [EMBER review](plans/ember-snn-llm-survey-2026-09-22.md) cited a copy of the paper, not independent corroboration. The [DevOps review](plans/devops-agentic-trends-survey-2026-09-28.md) cited a synthesis whose claims needed separate checks. The private inventory pairs each citation with its source session, relative path and digest. The [restore check](../review/final-report.md#attachment-recovery-checks-2026-12-21) compared extracted paths against that inventory and caught a missing empty file despite a successful exit status.
+
+**Who can inspect the evidence?** The [Stage-1 decision](plans/skill-dogfood-test-plan-2026-10-08.md#stage-1-outcome-disposition-2026-10-13) records why the result was inconclusive. That is enough to avoid treating it as a win, not enough to repeat the analysis. The [separate blind preparation](plans/procedural-blind-dogfood-preregistration-2026-10-15.md#private-artifacts-and-public-exports) illustrates a further limit: a handoff can point to answer-free metadata without giving the next reader the withheld cases. A readable summary does not release the underlying files for publication or disposal.
+
 ## Compare one decision at a time
 
 A full-guidance / domain-only / minimal-root A/B/C comparison changes bundles. It can compare those bundles in that setup, but cannot attribute the difference to every individual file, sentence, or Skill. The [source record](plans/agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation) preserves the proposal and its limits: the checked posts and PR do not report behavioral A/B/C scores, and the shipped procedure is not proof that pruning helps.
@@ -73,6 +89,8 @@ To measure **cost per accepted task**, divide the cost of all attempts, includin
 **Does the upgraded model still need this step?** In [Anthropic's application development example](https://www.anthropic.com/research/harness-design-long-running-apps) (published 2026-03-24; checked 2026-12-15), the author removed sprints for Opus 4.6 and moved evaluation to the end of the build. Prompts changed too. The example does not isolate the value of any one change.
 
 A diagnostic replay could first change only the model. Then, with the upgraded model fixed, compare the existing harness with a version that omits one optional step. Include the failure that motivated the step and previously successful cases. Compare accepted outcomes and cost per accepted task without changing permissions, safety controls or final acceptance checks.
+
+**Which instruction is getting in the way?** [OpenAI's guidance for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) (checked 2026-12-21) distinguishes selecting a Skill, loading its details, and deciding when to stop. Suppose an agent asked to explain a report also loads instructions for publishing it. A narrower Skill description could change selection; moving the publication checklist into a companion file could reduce reading after selection. Test those changes separately on both an explanation request and a publication request. Neither change grants permission to publish. The article is vendor guidance, not a measurement of either effect in TeaPrompt.
 
 ### Worked reference: comparing agent teams
 

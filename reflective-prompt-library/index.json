@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-16T14:51:59.284118",
+  "generated_at": "2026-12-21T14:45:32.087149",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -11402,7 +11402,9 @@
       "dependencies": {
         "ref_file": [],
         "ref_snippet": [],
-        "markdown_links": []
+        "markdown_links": [
+          "reliability-follow-through-2026-11-27.md#completed-cell-outcome-2026-11-27"
+        ]
       },
       "structure": [
         {
@@ -11498,8 +11500,8 @@
           "text": "Latest-version refresh — 2026-10-22"
         }
       ],
-      "line_count": 448,
-      "char_count": 30917
+      "line_count": 458,
+      "char_count": 31608
     },
     {
       "path": "reflective-prompt-library/plans/agent-governance-scaffold-panel-record-2026-07-18.md",
@@ -14038,6 +14040,7 @@
           "../GLOSSARY.md#adoption-guard-closure",
           "agentflow-8.4.1-delta-survey-2026-09-30.md",
           "rrsi-survey-2026-09-30.md",
+          "pstack-synthesis-survey-2026-09-22.md",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-916-delta--2026-11-04",
           "mgd-form-theory-survey-2026-10-02.md",
@@ -14254,7 +14257,7 @@
         }
       ],
       "line_count": 722,
-      "char_count": 178963
+      "char_count": 178905
     },
     {
       "path": "reflective-prompt-library/plans/pi-creators-stream-survey-2026-11-17.md",
