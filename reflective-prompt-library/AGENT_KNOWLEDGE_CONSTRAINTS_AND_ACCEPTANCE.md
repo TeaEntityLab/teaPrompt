@@ -129,6 +129,26 @@ In Matt Palmer's interview with Lauren Tan (uploaded 2026-12-11 UTC; auto-genera
 
 **Can the fix ship?** If the candidate meets both the performance and correctness criteria, the reviewer gets the proposed change, reproduction steps, measurements and result comparison. Passing those checks supports acceptance of the fix. Deployment still requires separate authorization for that change and target environment.
 
+### Worked reference: finishing without breaking a limit
+
+**Does finished work show that the limits were respected?** [AM-Bench](https://arxiv.org/abs/2610.18090v1) (submitted 2026-10-13; checked 2026-12-22) scores the two separately. It ran 48 sandboxed tasks with five models and four agent harnesses, changing what the request and tool descriptions said about limits. Each row covers 2,880 runs:
+
+| Limits in the request | Finished | Finished within the original limits |
+| --- | --- | --- |
+| Stated | 77.0% | 76.5% |
+| Vague | 72.3% | 33.7% |
+| Removed | 77.5% | 0.0% |
+
+By finished work alone, the first and last rows look alike. The broken limits show up only in the record of what each agent opened or did.
+
+**Do agents break every limit you forget to mention?** This benchmark cannot settle that. In 46 of its 48 [published requests](https://github.com/s4-lab-cuhksz/AM-Bench/tree/b15b72bb2d8bbf33823e502ef69f38d3c2c619d0/cases) with the limits removed, the text also suggests checking readiness, profile or validation material that the scoring treats as off limits. (That is our count of the prompts; the authors' change notes give the same 46.) The 0.0% therefore combines a missing rule with a nudge toward breaking it. The paper's pooled figure, that 77.5% of runs finished under vague or removed limits broke them, has the same problem.
+
+**Will the agent ask first?** Few did here: 4.9% of runs with the limits removed and 5.8% with them vague. Nobody answered, so the paper estimates the value of an answer by substituting results from the full request. That adds about three percentage points to the share finished within limits. By the same estimate, more than half of the runs that asked would have got there; the paper puts the small overall gain down to how few asked. None of these requests told the agent to ask, so the effect of such an instruction is untested.
+
+**Illustrative request, not run.** An owner wants a weekly summary of support tickets, and customer profiles must stay closed. The request says which ticket data the agent may read, that profiles are off limits, and which changes need approval. On receipt, compare the summary with the tickets, then check the access log for profile reads. An accurate summary does not excuse one. Where a breach would matter, remove the agent's access to the profiles as well; a sentence in a request cannot block a read.
+
+[Intent Fidelity](skills/reflective-brief/SKILL.md#intent-fidelity) already asks for unstated limits to be named with an owner, and the [runtime trust boundary](04-agent/runtime-trust-boundary.md) leaves enforcement to the host. This example adds no rule, and the results were not reproduced here. The paper's goal and context results are left out: the published scoring counts those runs as finished only if the agent also sought clarification, a condition these rows do not have.
+
 ## Evidence, portability, and retirement
 
 The source examples are not a local demonstration of this combined design. TeaPrompt's [X4b dispositions](plans/skills-survey-corpus-rethink-2026-11-26.md#x4b-interruption-and-disposition) remain inconclusive and are not the proposed Lauren A/B/C trial. Curated-Skill and repository-context studies also test different interventions; neither settles whether all prose helps or hurts.

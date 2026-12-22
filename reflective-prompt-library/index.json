@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-21T14:45:32.087149",
+  "generated_at": "2026-12-22T16:11:54.603802",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -9712,8 +9712,8 @@
           "text": "Evidence Actually Checked and Handoff"
         }
       ],
-      "line_count": 365,
-      "char_count": 73230
+      "line_count": 373,
+      "char_count": 75031
     },
     {
       "path": "reflective-prompt-library/plans/dogfood-learning-promotion-2026-10-09.md",
@@ -13866,6 +13866,7 @@
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
           "edu-agi-discourse-survey-2026-11-20.md",
           "model-generation-discourse-survey-2026-11-20.md",
           "grok-bot-automation-survey-2026-11-20.md",
@@ -14027,6 +14028,7 @@
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
           "anthropic-agent-scaling-survey-2026-12-16.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -14256,8 +14258,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 722,
-      "char_count": 178905
+      "line_count": 725,
+      "char_count": 180172
     },
     {
       "path": "reflective-prompt-library/plans/pi-creators-stream-survey-2026-11-17.md",

@@ -215,6 +215,14 @@ Checked 2026-11-04: the following author text was read through FxTwitter's struc
 
 Third-party interview transcriptions corroborate some passages at transcript grade only. The native YouTube reader still supplied no captions; the exact Peter Yang 39:33 passage, October 7 one-Bot post and some Galaxy/Maven/MTS details remain unresolved, not fabricated. A transcription's processing date is not proof of its broadcast date. The supplied “seven-day” guide has an empty §11.3 and only an observable six-day sequence; extraction loss remains possible. Its appendix already labels PR figures as author-reported and chapter 11 as the compiler's extension. Neither the PR count nor a reportedly exhaustive tweet collection establishes quality, net value or completeness.
 
+**Update, 2026-12-22: the 39:33 passage is now readable.** The [interview](https://www.youtube.com/watch?v=xZ5TEaleUdg&t=2374s) (uploaded 2026-09-27) has auto-generated captions, and Real Alpha publishes a [separate Whisper transcript](https://realalpha.app/s/build-trust-in-a-bot-by-turning-observed-runs-into-skills/) of the same segment (both checked 2026-12-22). Both support the supplied guide's four steps: watch the bot work, correct it, save the process as a skill, and set up a routine once one command does the job. Three details matter to anyone quoting it:
+
+- **Time:** 39:33 is where the question ends. The quoted words run from 40:02 to 41:04.
+- **Wording:** the guide's quotation ends “walk away and set up a routine.” Both transcripts have “walk away and say, ‘Okay, now you can just go off and automatically … set up a routine.’” The guide dropped those words without an ellipsis.
+- **Speaker:** the captions name nobody. Real Alpha credits Lauren Tan. The exchange points the same way: at 42:26 a guest calls the sequence “my flow” and asks Peng about his.
+
+At 41:55 she says trust can follow “once you've done it once or twice with the agent and you know that they can repeat that.” That is her working practice, not a measured threshold. The [limits on small success counts](#product-boundaries-and-methodological-qualifications) below still apply, and no `GB` disposition changes. The [publisher's transcript](https://github.com/petergyang/behind-the-craft-transcripts/blob/b3e48a3037bb41f2a40ac8e8c4076fed756ef480/transcripts/2026/174-we-built-grok-bot-here-are-our-14-best-bots-peng-zheng-lauren-tan.md) (checked 2026-12-22) rewords the passage, so it is not a source for exact wording. Nobody checked the audio by ear, and the other unresolved items above were not rechecked.
+
 #### Product boundaries and methodological qualifications
 
 Checked 2026-11-04: the [skills/routines guide](https://docs.x.ai/grok-bot/skills-routines-and-automations) calls a learned skill a **draft**, requiring decision rules, validation, failure handling and approval boundaries that one example may not reveal. It also names missing/stale-data handling and retesting after source changes.
