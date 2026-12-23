@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-22T16:11:54.603802",
+  "generated_at": "2026-12-23T12:23:22.546653",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -80,6 +80,7 @@
             "recent-changes-review-handoff-2026-10-07.md",
             "d025db7-publication-review-2026-10-02.md",
             "agentflow-8.4.1-delta-survey-2026-09-30.md",
+            "nvidia-noca-survey-2026-12-23.md",
             "astra-efficiency-rules-survey-2026-09-10.md",
             "handover-docs-survey-2026-09-23.md",
             "vllm-micro-agent-technical-brief-2026-06-30.md",
@@ -6017,6 +6018,65 @@
       ],
       "line_count": 712,
       "char_count": 72091
+    },
+    {
+      "path": "reflective-prompt-library/plans/nvidia-noca-survey-2026-12-23.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "nvidia-noca-survey-2026-12-23",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
+          "../skills/agent-governance-scaffold/SKILL.md#four-power-split",
+          "../04-agent/runtime-trust-boundary.md",
+          "../04-agent/runtime-trust-boundary.md",
+          "harness-four-survey-2026-11-13.md#optional-worked-reference--acceptance-needs-relevant-evidence",
+          "../skills/reflective-risk/SKILL.md#sink-inventory-and-unattended-envelope",
+          "../skills/agent-governance-scaffold/SKILL.md#verification",
+          "../skills/golden-benchmark-runner/SKILL.md#module-contract"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "NVIDIA NOCA survey (2026-12-23)"
+        },
+        {
+          "level": 2,
+          "text": "Evidence"
+        },
+        {
+          "level": 3,
+          "text": "The five controls"
+        },
+        {
+          "level": 3,
+          "text": "Two lessons that carry over"
+        },
+        {
+          "level": 3,
+          "text": "What the scores support"
+        },
+        {
+          "level": 2,
+          "text": "Local gap test"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability"
+        }
+      ],
+      "line_count": 75,
+      "char_count": 8919
     },
     {
       "path": "reflective-prompt-library/plans/astra-efficiency-rules-survey-2026-09-10.md",
@@ -13867,6 +13927,7 @@
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
           "edu-agi-discourse-survey-2026-11-20.md",
           "model-generation-discourse-survey-2026-11-20.md",
           "grok-bot-automation-survey-2026-11-20.md",
@@ -14029,6 +14090,8 @@
           "anthropic-agent-scaling-survey-2026-12-16.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
+          "nvidia-noca-survey-2026-12-23.md",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -14089,6 +14152,7 @@
           "agent-memory-survey-2026-11-21.md#candidate-adoption-ledger",
           "archdev-factory-attention-survey-2026-11-21.md#candidate-adoption-ledger",
           "anthropic-agent-scaling-survey-2026-12-16.md#candidate-adoption-ledger",
+          "nvidia-noca-survey-2026-12-23.md#candidate-adoption-ledger",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#firstmate-separate-project-prior-baseline-and-latest-identity",
           "agentic-sop-workflow-reflection-2026-06-13.md",
@@ -14258,8 +14322,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 725,
-      "char_count": 180172
+      "line_count": 727,
+      "char_count": 181465
     },
     {
       "path": "reflective-prompt-library/plans/pi-creators-stream-survey-2026-11-17.md",
@@ -21800,7 +21864,9 @@
       "dependencies": {
         "ref_file": [],
         "ref_snippet": [],
-        "markdown_links": []
+        "markdown_links": [
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-prior-judgment-and-decision-evidence"
+        ]
       },
       "structure": [
         {
@@ -21869,7 +21935,7 @@
         }
       ],
       "line_count": 107,
-      "char_count": 4057
+      "char_count": 4049
     },
     {
       "path": "reflective-prompt-library/04-agent/agent-scaffold-provenance.md",
@@ -26398,5 +26464,5 @@
       "char_count": 11339
     }
   ],
-  "total_files": 282
+  "total_files": 283
 }

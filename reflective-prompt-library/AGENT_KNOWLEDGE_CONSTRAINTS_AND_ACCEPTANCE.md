@@ -29,6 +29,8 @@ The existing [runtime trust boundary](04-agent/runtime-trust-boundary.md) (§2a)
 
 The prospective owner note and retrospective agent account answer different questions. A later reconstruction cannot become a pre-answer baseline. The decision list is a review aid, not proof that every decision was disclosed or that the explanation is faithful; important claims still need observable artifacts, source checks and the owner's actual decisions. A plausible recovered rationale is not authenticated historical intent, and an approved new direction is not evidence of what the owner meant earlier.
 
+**Judging before reading the agent's analysis.** [OpenAI's SWE-bench Pro audit](https://openai.com/index/separating-signal-from-noise-coding-evaluations/#human-annotation-campaign) (published 2026-07-08; checked 2026-12-23) used this order to review benchmark tasks. Five engineers per task judged the problem statement, tests and reference patch before using the pipeline's analysis. The audit did not compare this with showing the analysis first, so its effect on bias is unknown. The [review example](04-agent/review-rating-fix.md#optional-worked-reference) applies the order to a single test.
+
 Existing [Intent Fidelity](skills/reflective-brief/SKILL.md#intent-fidelity) and [Claims Ledger](skills/reflective-review/SKILL.md#claims-ledger) contracts carry the agent-facing duties. Human pre-answer judgment is a distinct timing question, not a new Skill or proof that an installed agent followed those contracts.
 
 **Limits.** The two-round rewrite suggestion and [Thariq's perfect-quiz practice](https://x.com/trq212/status/2073100352921215386) (published 2026-07-03; checked 2026-12-04) are author practices, not validated universal thresholds or new acceptance gates here. A quiz may probe taught understanding; it does not independently establish product correctness, authorization or safe release. Voice-input normalization differs from choosing a product goal, and repeated failure may instead involve tools, source versions, environment or a faulty check. Neither unclear wording nor a fluent answer establishes what the owner understood.
@@ -148,6 +150,16 @@ By finished work alone, the first and last rows look alike. The broken limits sh
 **Illustrative request, not run.** An owner wants a weekly summary of support tickets, and customer profiles must stay closed. The request says which ticket data the agent may read, that profiles are off limits, and which changes need approval. On receipt, compare the summary with the tickets, then check the access log for profile reads. An accurate summary does not excuse one. Where a breach would matter, remove the agent's access to the profiles as well; a sentence in a request cannot block a read.
 
 [Intent Fidelity](skills/reflective-brief/SKILL.md#intent-fidelity) already asks for unstated limits to be named with an owner, and the [runtime trust boundary](04-agent/runtime-trust-boundary.md) leaves enforcement to the host. This example adds no rule, and the results were not reproduced here. The paper's goal and context results are left out: the published scoring counts those runs as finished only if the agent also sought clarification, a condition these rows do not have.
+
+### Worked reference: was the limit enforced?
+
+**Does blocking one route keep data in?** In [NVIDIA's NOCA](plans/nvidia-noca-survey-2026-12-23.md), an agent runs in a sandbox and operates a separate computer. The sandbox can reach only approved network addresses, but NOCA sets no such limit on the other computer. Data could still leave through its browser, a command or the clipboard. [The authors' advice](https://arxiv.org/html/2612.29645v1#S6.SS8) (published 2026-12-17; checked 2026-12-23) is to state a limit as an effect, such as which destinations may receive data, and to enforce it where that effect happens.
+
+**If nothing went wrong, did the control work?** Not necessarily: the agent may never have tried. The authors propose recording whether an action was [attempted, blocked, detected and achieved](https://arxiv.org/html/2612.29645v1#S7.SS2) (checked 2026-12-23), next to whether the legitimate work was finished. Without that second part, a control that blocks everything looks perfect. They have not published results from this method yet.
+
+**Illustrative check, not run.** Return to the ticket summary, where customer profiles must stay closed. List each way the agent could read one: the support tool, a database query, an exported file. Close profiles in the system that stores them, not in one of those tools. Then try each route on a test profile, using the agent's own access, and keep the refusals. An access log with no profile reads shows that one run respected the limit. The refusals show that the routes you tried are closed.
+
+The [sink inventory](skills/reflective-risk/SKILL.md#sink-inventory-and-unattended-envelope) in `reflective-risk` already asks what a task can reach and what stands in the way. This example adds no rule.
 
 ## Evidence, portability, and retirement
 
