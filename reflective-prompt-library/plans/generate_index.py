@@ -59,8 +59,8 @@ class IndexGenerator:
                 "subcategories": {}
             }
         
-        # Process subdirectories
-        for item in directory.iterdir():
+        # Process subdirectories. Sorted: listing order differs between file systems.
+        for item in sorted(directory.iterdir()):
             if item.is_dir() and not item.name.startswith('.'):
                 subcategory = item.name
                 self.index["categories"][category]["subcategories"][subcategory] = {
@@ -69,7 +69,7 @@ class IndexGenerator:
                 }
                 
                 # Process markdown files in subdirectory
-                for md_file in item.glob("*.md"):
+                for md_file in sorted(item.glob("*.md")):
                     if md_file.name != "SKILL.md":  # Skills are processed separately
                         prompt_data = self.process_prompt_file(md_file, category, subcategory)
                         if prompt_data:
@@ -86,7 +86,7 @@ class IndexGenerator:
             }
         
         # Process skill subdirectories
-        for item in skills_dir.iterdir():
+        for item in sorted(skills_dir.iterdir()):
             if item.is_dir() and not item.name.startswith('.'):
                 skill_name = item.name
                 skill_file = item / "SKILL.md"
