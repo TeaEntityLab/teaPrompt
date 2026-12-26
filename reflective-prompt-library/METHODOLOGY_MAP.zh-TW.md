@@ -93,7 +93,7 @@ NLAH 論文（明確引用 `SKILL.md` 類型檔案作為直接靈感來源）提
 
 | # | Canonical Taxonomy | Source | Question Answered |
 | --- | --- | --- | --- |
-| 1 | Execution Mode Selection | `04-agent/agent-selection.md` | 這個任務應用 prompt、artifact、coding agent、workflow engine，還是 full agent system？ |
+| 1 | Execution Mode Selection | `04-agent/agent-selection.md` | 這個任務該維持人工、寫一般程式，還是用 prompt、artifact、coding agent、workflow engine 或 full agent system？ |
 | 2 | Formalization Level | `04-agent/sop-compiler.md` | 這個流程該自動化到什麼程度？ |
 | 3 | Strictness Level | `skills/reflective-dispatch/SKILL.md` | 這個任務需要多少 validation/review？ |
 

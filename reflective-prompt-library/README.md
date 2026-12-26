@@ -160,7 +160,7 @@ research
 | Something failed | [Local feedback](02-engineering/local-feedback.md) |
 | You need to switch sessions | [Context handoff](03-context/context-handoff.md) |
 | A task is complete and you want process learning | [Retrospective](04-agent/retro.md) |
-| You need to decide Prompt vs Agent vs Workflow | [Agent selection](04-agent/agent-selection.md) |
+| You need to decide whether work stays manual or needs a program, a prompt, a workflow or an agent | [Agent selection](04-agent/agent-selection.md) |
 | You need to convert a repeatable human SOP into an agent workflow | [SOP compiler](04-agent/sop-compiler.md) |
 | You need to classify memories, discussions, or repeated procedures into knowledge, prompt, skill, verifier, runtime, or no-change | [Artifact promotion](04-agent/artifact-promotion.md) |
 | You need to capture and replay an observed workflow before turning it into a skill, verifier, or runner | [Workflow acquisition](04-agent/workflow-acquisition.md) |

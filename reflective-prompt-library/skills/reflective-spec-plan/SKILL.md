@@ -158,6 +158,8 @@ Use this per-test template:
 
 Activate this mode when the requested deliverable is a workflow specification, orchestration plan, state model, resumable process design, or human-in-the-loop control flow, and the user is not asking for executable runtime code.
 
+When the workflow replaces work people already do, open the spec with three answers: what the current process costs (time, volume, error rate); whether the time saved and losses avoided outweigh building, checking and upkeep; and whether the data may be used this way (privacy, confidentiality, contract). Mark an unknown answer `TBD` with an owner. If the data may not be used, stop.
+
 Do not start by drawing a graph. First choose the lowest formalization level that can satisfy the required guarantees:
 
 - Formalization L0: prompt only,

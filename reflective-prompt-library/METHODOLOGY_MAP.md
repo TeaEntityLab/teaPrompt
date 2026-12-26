@@ -228,11 +228,11 @@ The repository defines three distinct classification taxonomies. Each answers a 
 
 | # | Canonical Taxonomy | Source | Question Answered | Levels |
 | --- | --- | --- | --- | --- |
-| 1 | Execution Mode Selection | `04-agent/agent-selection.md` | Which execution mode fits this task? | Prompt-only → Prompt+Artifact → Agentic Coding → Workflow Engine → Full Agent System |
+| 1 | Execution Mode Selection | `04-agent/agent-selection.md` | Which execution mode fits this task? | By hand, or an ordinary program with no model; otherwise Prompt-only → Prompt+Artifact → Agentic Coding → Workflow Engine → Full Agent System |
 | 2 | Formalization Level | `04-agent/sop-compiler.md` | How much of this process should be codified? | L0 (prompt-only) → L4 (runner with gates and hook) |
 | 3 | Strictness Level | `skills/reflective-dispatch/SKILL.md` | How much validation and review does this task require? | L1 (daily prompting) → L6 (strategy overlay) |
 
-Use Taxonomy 1 when deciding whether to use a prompt, an artifact, a coding agent, or a full workflow engine. Use Taxonomy 2 when designing the automation depth of a repeatable process. Use Taxonomy 3 when routing a task to the appropriate reflective workflow skill.
+Use Taxonomy 1 when deciding whether a task needs a model at all, and if so whether to use a prompt, an artifact, a coding agent, or a full workflow engine. Use Taxonomy 2 when designing the automation depth of a repeatable process. Use Taxonomy 3 when routing a task to the appropriate reflective workflow skill.
 
 ## What Should Be Combined
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-23T13:11:38.041963",
+  "generated_at": "2026-12-26T08:41:17.285518",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -125,6 +125,7 @@
             "agentic-knowledge-graph-survey-2026-11-20.md",
             "agentic-sop-workflow-reflection-2026-06-13.md",
             "agnix-agent-skills-hook-survey-2026-08-04.md",
+            "ai-adoption-framework-review-2026-12-26.md",
             "ai-assisted-team-throughput-review-2026-08-12.md",
             "ai-coworkers-survey-2026-11-16.md",
             "ai-engineer-jobs-survey-2026-11-17.md",
@@ -939,8 +940,8 @@
           "text": "15. Self-check"
         }
       ],
-      "line_count": 132,
-      "char_count": 2144
+      "line_count": 134,
+      "char_count": 2182
     },
     {
       "path": "reflective-prompt-library/01-thinking/counterargument.md",
@@ -2165,7 +2166,9 @@
       "dependencies": {
         "ref_file": [],
         "ref_snippet": [],
-        "markdown_links": []
+        "markdown_links": [
+          "../plans/ai-adoption-framework-review-2026-12-26.md"
+        ]
       },
       "structure": [
         {
@@ -2194,11 +2197,15 @@
         },
         {
           "level": 2,
+          "text": "Optional Worked Reference"
+        },
+        {
+          "level": 2,
           "text": "任務"
         }
       ],
-      "line_count": 76,
-      "char_count": 2091
+      "line_count": 104,
+      "char_count": 3469
     },
     {
       "path": "reflective-prompt-library/04-agent/artifact-promotion.md",
@@ -2705,7 +2712,7 @@
         }
       ],
       "line_count": 177,
-      "char_count": 7028
+      "char_count": 7096
     },
     {
       "path": "reflective-prompt-library/04-agent/workflow-acquisition.md",
@@ -7265,6 +7272,71 @@
       "char_count": 30775
     },
     {
+      "path": "reflective-prompt-library/plans/ai-adoption-framework-review-2026-12-26.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "ai-adoption-framework-review-2026-12-26",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "../04-agent/agent-selection.md",
+          "../skills/reflective-spec-plan/SKILL.md#workflow-design-mode",
+          "../04-agent/sop-compiler.md",
+          "../04-agent/agent-selection.md#optional-worked-reference",
+          "../skills/agent-governance-scaffold/SKILL.md#gate-20-thickness-is-a-function-of-risk-not-model-capability",
+          "../skills/reflective-spec-plan/SKILL.md#workflow-design-mode"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "AI adoption framework review (2026-12-26)"
+        },
+        {
+          "level": 2,
+          "text": "What changed here"
+        },
+        {
+          "level": 2,
+          "text": "What to change in the framework"
+        },
+        {
+          "level": 2,
+          "text": "Evidence"
+        },
+        {
+          "level": 3,
+          "text": "Tests of the selection prompt and the framework"
+        },
+        {
+          "level": 3,
+          "text": "Tests of the planning Skill"
+        },
+        {
+          "level": 3,
+          "text": "Sources"
+        },
+        {
+          "level": 3,
+          "text": "Limits"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability"
+        }
+      ],
+      "line_count": 107,
+      "char_count": 11136
+    },
+    {
       "path": "reflective-prompt-library/plans/ai-assisted-team-throughput-review-2026-08-12.md",
       "type": "prompt",
       "category": "prompt-library",
@@ -11027,6 +11099,7 @@
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
           "nvidia-noca-survey-2026-12-23.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
+          "ai-adoption-framework-review-2026-12-26.md",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -11088,6 +11161,7 @@
           "archdev-factory-attention-survey-2026-11-21.md#candidate-adoption-ledger",
           "anthropic-agent-scaling-survey-2026-12-16.md#candidate-adoption-ledger",
           "nvidia-noca-survey-2026-12-23.md#candidate-adoption-ledger",
+          "ai-adoption-framework-review-2026-12-26.md#candidate-adoption-ledger",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#firstmate-separate-project-prior-baseline-and-latest-identity",
           "agentic-sop-workflow-reflection-2026-06-13.md",
@@ -11257,8 +11331,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 727,
-      "char_count": 181465
+      "line_count": 729,
+      "char_count": 182308
     },
     {
       "path": "reflective-prompt-library/plans/fable-5-scaffold-provenance-reflection-2026-06-11.md",
@@ -26288,8 +26362,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 279,
-      "char_count": 16582
+      "line_count": 281,
+      "char_count": 16968
     },
     {
       "path": "reflective-prompt-library/skills/router-trace-linter/SKILL.md",
@@ -26464,5 +26538,5 @@
       "char_count": 7661
     }
   ],
-  "total_files": 283
+  "total_files": 284
 }

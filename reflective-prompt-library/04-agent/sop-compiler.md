@@ -9,7 +9,7 @@ Compile repeatable human know-how into a workflow specification. Primary workflo
 ## Scope
 
 - In scope: intake classification, formalization level selection, stage table, gate design, verification plan.
-- Out of scope: executable runner code (`reflective-implement`), deployment gating (`reflective-risk`).
+- Out of scope: whether to build it or use a model at all (`agent-selection.md`), executable runner code (`reflective-implement`), deployment gating (`reflective-risk`).
 
 ## Acceptance Criteria
 
@@ -57,7 +57,7 @@ toward this report.
   sending the report or updating inventory.
 
 
-```markdown
+````markdown
 You are a Human SOP Compiler. Your job is to convert human know-how into a workflow specification that can later become a skill pack, runner, gates, tests, or hooks if the task justifies that cost.
 
 ## Task
@@ -174,4 +174,4 @@ Return:
 7. Human approval boundaries.
 8. Minimal implementation plan.
 9. Non-goals and overengineering risks.
-```
+````

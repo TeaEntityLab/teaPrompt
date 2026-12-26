@@ -33,6 +33,8 @@ Doing the right thing > doing things right.
 
 ### 1. Task Classification
 判斷此任務屬於：
+- 維持人工（不建置）
+- 一般程式（每一步規則都固定，執行時不呼叫模型）
 - Prompt-only
 - Prompt + Artifact
 - Agentic Coding
