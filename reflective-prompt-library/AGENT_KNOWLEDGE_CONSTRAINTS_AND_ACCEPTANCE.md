@@ -84,6 +84,12 @@ For a candidate change, the existing [external-adoption local-gap test](04-agent
 
 For a model comparison, record and match three things separately: guaranteed CPU and memory, hard resource limits, and wall-clock timeouts. A run killed for exceeding its memory limit, a timed-out run and a completed wrong answer need different diagnoses.
 
+**Which model answered?** A service can [hand a request to an earlier model](plans/josh-strange-model-access-survey-2026-12-28.md#which-model-handled-a-request). Record the model requested and the one the service reports as answering. If the latter is missing, mark it unknown rather than copying the request.
+
+**Illustrative comparison.** Request model A for ten tasks. The service reports that A answered seven (six passed) and B answered two after fallback (both passed). The last answer passed, but the service did not identify the model.
+
+If only the quality of the answer matters, the service passed **9 of 10** tasks. Only **six** passes can be credited to A. Its **6 of 7** on confirmed tasks may exclude the hardest cases. To compare model versions, use the same tasks with confirmed identities in both runs. Report the unmatched cases separately and keep them in the service totals.
+
 **What got cheaper?** [Anthropic's MCP example](https://www.anthropic.com/research/code-execution-with-mcp) (published 2025-11-04; checked 2026-12-15) reports 150,000 to 2,000 tokens when loading only the tool definitions needed. That 98.7% reduction applies to tool loading. If definitions accounted for 10% of all task tokens and nothing else changed, total token use would fall by about 9.87% (illustration, not a measured bill).
 
 To measure **cost per accepted task**, divide the cost of all attempts, including failures and retries, by the number of distinct tasks accepted under the same criteria. Count model usage, execution and review on the same basis in both runs. If no task passes, report total spend and zero accepted tasks; the unit cost is undefined.

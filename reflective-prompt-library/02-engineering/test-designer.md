@@ -111,3 +111,47 @@ Start from a run that passes both checks. Inject one fault at a time:
 This fixture does not check input parity or rate-limit accounting. Shadowing
 live traffic or touching real billing requires separate Human Review before
 execution. A passing fixture does not authorize rollout.
+
+### Can matching exports both lose a reading?
+
+[Addy Osmani's CSV example](https://x.com/addyosmani/status/2136723307953262903)
+(tips 3 and 12; [article mirror](https://api.fxtwitter.com/addyosmani/status/2136723307953262903))
+asks for a faster export with unchanged output. The [reported comparison](https://pbs.twimg.com/media/HaVOE55aEAAN3ff.jpg)
+covers one dataset. In the [illustrative diff](https://pbs.twimg.com/media/HaSx9PobAAAAKEg.jpg),
+both versions keep only the first reading for a station name and minute.
+
+**Illustrative test:** Give two distinct stations the display name `Pier`.
+At `09:00` one reports height `1`, the other `2`. Try both input orders.
+
+- **Performance:** Time the original workload of 20,000 readings against the
+  stated target of under 100 ms, not the two-row example.
+- **Compatibility:** For each input order, compare the new CSV byte for byte
+  with the old one. Both versions can drop the second reading and still match.
+- **Correctness:** Suppose the report must retain both readings. Expect exactly
+  two data rows, one `09:00,Pier,1` and one `09:00,Pier,2`, in either order.
+  Two copies of the first row fail even though the row count is right.
+
+Keeping both readings only in the new version passes that last check but
+breaks compatibility. Ask the report owner which behavior is intended before
+changing it. The requirement to retain both is hypothetical.
+
+### Did the fix remove the race?
+
+Osmani's [weekly task example](https://pbs.twimg.com/media/HaVM9VpbwAAnilN.jpg)
+(tip 10) asks for a reproduced failure and 20 consecutive passes for a draft
+pull request. Suppose independent runs still fail 5% of the time. The chance
+that the next 20 all pass is `0.95^20`, about 35.8%. Record every attempt:
+retrying until a streak appears is not the same as running a fixed set of 20.
+
+**Illustrative test:** The latest search should win. Issue searches A then B.
+Start each case fresh, control the order of the replies and check the displayed
+result after all callbacks finish.
+
+| Reply order | Before the fix, if the last reply wins | Required after the fix |
+| --- | --- | --- |
+| A then B (control) | B | B |
+| B then A (trigger) | Stale A | B |
+
+If the original version does not show that contrast, this test has not
+reproduced the suspected race. Stale A after the fix disproves the repair
+even after a passing streak. Passing both orders leaves other schedules untested.

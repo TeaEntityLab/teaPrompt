@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-26T08:41:17.285518",
+  "generated_at": "2026-12-28T09:53:38.586715",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -204,6 +204,7 @@
             "installed-skills-general-lessons-2026-09-05.md",
             "jev-architecture-synthesis-survey-2026-09-19.md",
             "jev-diffusion-eval-survey-2026-09-19.md",
+            "josh-strange-model-access-survey-2026-12-28.md",
             "jspace-cognition-survey-2026-08-20.md",
             "karpathy-llm-usage-survey-2026-11-23.md",
             "knowie-project-knowledge-reflection-2026-06-17.md",
@@ -1710,10 +1711,18 @@
         {
           "level": 3,
           "text": "Shadow replay: verify parity and side effects separately"
+        },
+        {
+          "level": 3,
+          "text": "Can matching exports both lose a reading?"
+        },
+        {
+          "level": 3,
+          "text": "Did the fix remove the race?"
         }
       ],
-      "line_count": 113,
-      "char_count": 4453
+      "line_count": 157,
+      "char_count": 6870
     },
     {
       "path": "reflective-prompt-library/02-engineering/usage-first.md",
@@ -10931,6 +10940,7 @@
           "agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-prior-judgment-and-decision-evidence",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
+          "josh-strange-model-access-survey-2026-12-28.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
@@ -11100,6 +11110,10 @@
           "nvidia-noca-survey-2026-12-23.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
           "ai-adoption-framework-review-2026-12-26.md",
+          "../02-engineering/test-designer.md#can-matching-exports-both-lose-a-reading",
+          "../02-engineering/test-designer.md#did-the-fix-remove-the-race",
+          "josh-strange-model-access-survey-2026-12-28.md",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -11162,6 +11176,7 @@
           "anthropic-agent-scaling-survey-2026-12-16.md#candidate-adoption-ledger",
           "nvidia-noca-survey-2026-12-23.md#candidate-adoption-ledger",
           "ai-adoption-framework-review-2026-12-26.md#candidate-adoption-ledger",
+          "josh-strange-model-access-survey-2026-12-28.md#candidate-adoption-ledger",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#firstmate-separate-project-prior-baseline-and-latest-identity",
           "agentic-sop-workflow-reflection-2026-06-13.md",
@@ -11331,8 +11346,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 729,
-      "char_count": 182308
+      "line_count": 732,
+      "char_count": 183711
     },
     {
       "path": "reflective-prompt-library/plans/fable-5-scaffold-provenance-reflection-2026-06-11.md",
@@ -14194,6 +14209,67 @@
       ],
       "line_count": 121,
       "char_count": 17452
+    },
+    {
+      "path": "reflective-prompt-library/plans/josh-strange-model-access-survey-2026-12-28.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "josh-strange-model-access-survey-2026-12-28",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
+          "../04-agent/runtime-trust-boundary.md"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "Model access and attribution: Josh Strange survey (2026-12-28)"
+        },
+        {
+          "level": 2,
+          "text": "Evidence Actually Checked"
+        },
+        {
+          "level": 3,
+          "text": "Which model handled a request?"
+        },
+        {
+          "level": 3,
+          "text": "What else can limit access?"
+        },
+        {
+          "level": 2,
+          "text": "Panel Consensus"
+        },
+        {
+          "level": 3,
+          "text": "Required Wording Changes"
+        },
+        {
+          "level": 3,
+          "text": "Shared Findings"
+        },
+        {
+          "level": 3,
+          "text": "Disagreements / Residual Risks"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability"
+        }
+      ],
+      "line_count": 49,
+      "char_count": 6973
     },
     {
       "path": "reflective-prompt-library/plans/jspace-cognition-survey-2026-08-20.md",
@@ -26538,5 +26614,5 @@
       "char_count": 7661
     }
   ],
-  "total_files": 284
+  "total_files": 285
 }
