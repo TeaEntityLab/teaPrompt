@@ -155,3 +155,45 @@ result after all callbacks finish.
 If the original version does not show that contrast, this test has not
 reproduced the suspected race. Stale A after the fix disproves the repair
 even after a passing streak. Passing both orders leaves other schedules untested.
+
+### Did the fix break a similar request?
+
+In a [translation experiment](../plans/agent-work-and-evidence-survey-2026-12-28.md#which-translation-model-would-we-keep),
+the student that scored highest on Lao scored lowest on Thai. Which previously
+correct case would be easiest to break while improving the target?
+
+**Illustrative routing test:** Suppose a router sends all three requests to
+implementation. Before changing it, mark the last request as one that must
+keep working.
+
+| Request | Required work |
+| --- | --- |
+| “Write a test plan for CSV export. Don't change the code.” | Plan only |
+| “List the edge cases for the CSV test plan. No code.” | Plan only |
+| “Implement CSV export in this repo and run the approved test plan.” | Implement and test |
+
+Sending every mention of “test plan” to planning raises the score from 1/3
+to 2/3. Reject that change: it drops the requested implementation. Check
+each result against its expected work, then try fresh requests that were
+not used to choose the rule.
+
+### Did each copy return to its original path?
+
+A [Skill manager's restore test](../plans/agent-work-and-evidence-survey-2026-12-28.md#what-does-paos-restore)
+checks that directories are back. What if each used to contain a different
+version of the same script?
+
+**Illustrative restore test:** In a disposable tree, give `A/export` and
+`B/export` identical `SKILL.md` files but different `scripts/run.py` files.
+Make `C/export` a symbolic link to `../A/export`. Save both scripts' bytes
+by original path outside the tree. Consolidate the copies, then restore them.
+
+- **Layout:** A and B must again have real `export` directories. The link
+  at `C/export` must still point to `../A/export`. A copy in place of the
+  link fails even if every file reads the same.
+- **Content:** Compare each script with the bytes saved for its own path.
+  Copying A's script to both directories fails. Swapping the scripts also
+  fails, even though both originals are present.
+
+If the tool promises only to restore the layout, report that result separately.
+A backup that someone can retrieve by hand is not an automatic restore.

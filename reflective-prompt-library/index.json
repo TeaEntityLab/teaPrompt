@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-28T09:53:38.586715",
+  "generated_at": "2026-12-28T15:15:21.257563",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -116,6 +116,7 @@
             "agent-memory-survey-2026-11-21.md",
             "agent-tooling-research-2026-06-25.md",
             "agent-trust-pyramid-survey-2026-11-15.md",
+            "agent-work-and-evidence-survey-2026-12-28.md",
             "agent-workflows-plan.md",
             "agentflow-8.2-delta-survey-2026-09-13.md",
             "agentflow-8.3-delta-survey-2026-09-21.md",
@@ -1645,7 +1646,10 @@
       "dependencies": {
         "ref_file": [],
         "ref_snippet": [],
-        "markdown_links": []
+        "markdown_links": [
+          "../plans/agent-work-and-evidence-survey-2026-12-28.md#which-translation-model-would-we-keep",
+          "../plans/agent-work-and-evidence-survey-2026-12-28.md#what-does-paos-restore"
+        ]
       },
       "structure": [
         {
@@ -1719,10 +1723,18 @@
         {
           "level": 3,
           "text": "Did the fix remove the race?"
+        },
+        {
+          "level": 3,
+          "text": "Did the fix break a similar request?"
+        },
+        {
+          "level": 3,
+          "text": "Did each copy return to its original path?"
         }
       ],
-      "line_count": 157,
-      "char_count": 6870
+      "line_count": 199,
+      "char_count": 8994
     },
     {
       "path": "reflective-prompt-library/02-engineering/usage-first.md",
@@ -6115,6 +6127,66 @@
       ],
       "line_count": 153,
       "char_count": 25291
+    },
+    {
+      "path": "reflective-prompt-library/plans/agent-work-and-evidence-survey-2026-12-28.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "agent-work-and-evidence-survey-2026-12-28",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "../02-engineering/test-designer.md#did-the-fix-break-a-similar-request",
+          "../02-engineering/test-designer.md#did-each-copy-return-to-its-original-path",
+          "QUALITY_GATES_SUMMARY.md#paired-language-results",
+          "../02-engineering/test-designer.md#did-the-fix-break-a-similar-request",
+          "../SKILL_INSTALLATION.md#install-helpers",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
+          "../04-agent/runtime-trust-boundary.md",
+          "agent-trust-pyramid-survey-2026-11-15.md#follow-through-pruning-prose-without-losing-navigation",
+          "../skills/reflective-dispatch/SKILL.md#route"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "What did the improvement cost? Eleven posts and a look at PAOS (2026-12-28)"
+        },
+        {
+          "level": 2,
+          "text": "Evidence Actually Checked"
+        },
+        {
+          "level": 3,
+          "text": "Which translation model would we keep?"
+        },
+        {
+          "level": 3,
+          "text": "What does PAOS restore?"
+        },
+        {
+          "level": 3,
+          "text": "What grew by 17.2 times?"
+        },
+        {
+          "level": 2,
+          "text": "What the other nine posts add"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability"
+        }
+      ],
+      "line_count": 76,
+      "char_count": 12312
     },
     {
       "path": "reflective-prompt-library/plans/agent-workflows-plan.md",
@@ -10942,6 +11014,9 @@
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
           "josh-strange-model-access-survey-2026-12-28.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-teams",
+          "../02-engineering/test-designer.md#did-the-fix-break-a-similar-request",
+          "../02-engineering/test-designer.md#did-each-copy-return-to-its-original-path",
+          "agent-work-and-evidence-survey-2026-12-28.md#what-grew-by-172-times",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
@@ -11114,6 +11189,7 @@
           "../02-engineering/test-designer.md#did-the-fix-remove-the-race",
           "josh-strange-model-access-survey-2026-12-28.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
+          "agent-work-and-evidence-survey-2026-12-28.md",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -11177,6 +11253,7 @@
           "nvidia-noca-survey-2026-12-23.md#candidate-adoption-ledger",
           "ai-adoption-framework-review-2026-12-26.md#candidate-adoption-ledger",
           "josh-strange-model-access-survey-2026-12-28.md#candidate-adoption-ledger",
+          "agent-work-and-evidence-survey-2026-12-28.md#candidate-adoption-ledger",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#firstmate-separate-project-prior-baseline-and-latest-identity",
           "agentic-sop-workflow-reflection-2026-06-13.md",
@@ -11346,8 +11423,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 732,
-      "char_count": 183711
+      "line_count": 736,
+      "char_count": 184766
     },
     {
       "path": "reflective-prompt-library/plans/fable-5-scaffold-provenance-reflection-2026-06-11.md",
@@ -26614,5 +26691,5 @@
       "char_count": 7661
     }
   ],
-  "total_files": 285
+  "total_files": 286
 }
