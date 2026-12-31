@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-28T15:15:21.257563",
+  "generated_at": "2026-12-31T11:40:32.698954",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -230,6 +230,7 @@
             "multi-agent-panel-consensus-2026-06-25.md",
             "multi-agent-patterns-survey-2026-11-20.md",
             "nimble-survey-2026-09-19.md",
+            "noodle-survey-2026-12-31.md",
             "nvidia-noca-survey-2026-12-23.md",
             "official-cookbooks-survey-2026-11-24.md",
             "oh-my-openagent-survey-2026-10-01.md",
@@ -1648,7 +1649,8 @@
         "ref_snippet": [],
         "markdown_links": [
           "../plans/agent-work-and-evidence-survey-2026-12-28.md#which-translation-model-would-we-keep",
-          "../plans/agent-work-and-evidence-survey-2026-12-28.md#what-does-paos-restore"
+          "../plans/agent-work-and-evidence-survey-2026-12-28.md#what-does-paos-restore",
+          "../plans/noodle-survey-2026-12-31.md#which-version-consults-the-rule"
         ]
       },
       "structure": [
@@ -1731,10 +1733,14 @@
         {
           "level": 3,
           "text": "Did each copy return to its original path?"
+        },
+        {
+          "level": 3,
+          "text": "Did the merge wait for approval?"
         }
       ],
-      "line_count": 199,
-      "char_count": 8994
+      "line_count": 223,
+      "char_count": 10356
     },
     {
       "path": "reflective-prompt-library/02-engineering/usage-first.md",
@@ -11017,6 +11023,8 @@
           "../02-engineering/test-designer.md#did-the-fix-break-a-similar-request",
           "../02-engineering/test-designer.md#did-each-copy-return-to-its-original-path",
           "agent-work-and-evidence-survey-2026-12-28.md#what-grew-by-172-times",
+          "../02-engineering/test-designer.md#did-the-merge-wait-for-approval",
+          "noodle-survey-2026-12-31.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
@@ -11190,6 +11198,7 @@
           "josh-strange-model-access-survey-2026-12-28.md",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
           "agent-work-and-evidence-survey-2026-12-28.md",
+          "noodle-survey-2026-12-31.md",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -11254,6 +11263,7 @@
           "ai-adoption-framework-review-2026-12-26.md#candidate-adoption-ledger",
           "josh-strange-model-access-survey-2026-12-28.md#candidate-adoption-ledger",
           "agent-work-and-evidence-survey-2026-12-28.md#candidate-adoption-ledger",
+          "noodle-survey-2026-12-31.md#candidate-adoption-ledger",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#firstmate-separate-project-prior-baseline-and-latest-identity",
           "agentic-sop-workflow-reflection-2026-06-13.md",
@@ -11423,8 +11433,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 736,
-      "char_count": 184766
+      "line_count": 740,
+      "char_count": 185582
     },
     {
       "path": "reflective-prompt-library/plans/fable-5-scaffold-provenance-reflection-2026-06-11.md",
@@ -17622,6 +17632,84 @@
       ],
       "line_count": 150,
       "char_count": 26826
+    },
+    {
+      "path": "reflective-prompt-library/plans/noodle-survey-2026-12-31.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "noodle-survey-2026-12-31",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "../02-engineering/test-designer.md#did-the-merge-wait-for-approval",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
+          "../02-engineering/test-designer.md#shadow-replay-verify-parity-and-side-effects-separately",
+          "../skills/flow-loop-harness/SKILL.md#loop-anatomy",
+          "../02-engineering/test-designer.md#did-the-merge-wait-for-approval",
+          "../skills/reflective-spec-plan/SKILL.md",
+          "../skills/governed-delivery/SKILL.md"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "Did the merge wait for approval? A Noodle survey (2026-12-31)"
+        },
+        {
+          "level": 2,
+          "text": "Evidence Actually Checked"
+        },
+        {
+          "level": 3,
+          "text": "Which version consults the rule?"
+        },
+        {
+          "level": 3,
+          "text": "What does zero merges tell us?"
+        },
+        {
+          "level": 3,
+          "text": "Could a later test prevent this merge?"
+        },
+        {
+          "level": 3,
+          "text": "What did the scheduler actually propose?"
+        },
+        {
+          "level": 3,
+          "text": "Can an empty decision wake the scheduler again?"
+        },
+        {
+          "level": 2,
+          "text": "Panel Consensus"
+        },
+        {
+          "level": 3,
+          "text": "Required Wording Changes"
+        },
+        {
+          "level": 3,
+          "text": "Shared Findings"
+        },
+        {
+          "level": 3,
+          "text": "Disagreements / Residual Risks"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability"
+        }
+      ],
+      "line_count": 102,
+      "char_count": 15092
     },
     {
       "path": "reflective-prompt-library/plans/nvidia-noca-survey-2026-12-23.md",
@@ -26691,5 +26779,5 @@
       "char_count": 7661
     }
   ],
-  "total_files": 286
+  "total_files": 287
 }

@@ -197,3 +197,27 @@ by original path outside the tree. Consolidate the copies, then restore them.
 
 If the tool promises only to restore the layout, report that result separately.
 A backup that someone can retrieve by hand is not an automatic restore.
+
+### Did the merge wait for approval?
+
+Two [Noodle revisions](../plans/noodle-survey-2026-12-31.md#which-version-consults-the-rule)
+have the same approval rule and unit test. Only one of the two completion
+paths consults the rule. Would your test catch the difference?
+
+**Illustrative Git test, not a Noodle run:** Start each run with a disposable
+branch at `B`. Commit `C` changes one file directly on top of `B`. Allow
+only fast-forwards, with no other writers. Record requests to merge
+(including queued ones) and every update to the branch. At each checkpoint,
+let runnable work finish within a fixed deadline. A timeout fails.
+
+| Case | Expected branch history since `B` | What else must be true? |
+| --- | --- | --- |
+| Automatic, with `C` | One update to `C` | Work finishes without review. |
+| Supervised, with `C` | No updates | No merge requested. `C` awaits approval, not conflict resolution. |
+| Approve `C` in that same run | One update to `C`, after approval | Review clears and work finishes. |
+| Automatic, no change | No updates | No merge requested. Work finishes without review. |
+
+Repeat the supervised run without the caller's check but leave the rule
+intact. An early merge must fail the test even if it is later undone.
+In a separate run, substitute a different commit with identical files:
+approval for `C` must not let that commit land.

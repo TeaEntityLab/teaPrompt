@@ -26,6 +26,8 @@
 
 > Regression tests (2026-12-28): [a higher score can hide a broken request](../02-engineering/test-designer.md#did-the-fix-break-a-similar-request) and [restored directories can contain the wrong scripts](../02-engineering/test-designer.md#did-each-copy-return-to-its-original-path). The [survey](agent-work-and-evidence-survey-2026-12-28.md#what-grew-by-172-times) also separates extra computation from task failures in a multi-agent study.
 
+> Merge approval (2026-12-31): [did the same change wait and then land?](../02-engineering/test-designer.md#did-the-merge-wait-for-approval) The [Noodle survey](noodle-survey-2026-12-31.md) shows how an approval rule can go unused and asks whether a later test can still prevent a merge.
+
 > Latest observability reference — 2026-12-16: [investigating a slow query](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query). `LTF-DOC1` illustrates why a faster query that drops required rows fails acceptance, and why a passing fix still needs release authorization.
 
 > Task limits: [finishing without breaking a limit](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit) (`AMU-DOC1`, 2026-12-22). In AM-Bench, agents finished about as often with the limits removed as with them stated, but never within those limits. The example also explains why its figures are not a violation rate for limits someone forgot to state. [Was the limit enforced?](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced) (`NOC-DOC1`, 2026-12-23) uses NVIDIA's NOCA to show why closing one route, or seeing no violation, does not prove that a control works.
@@ -231,6 +233,7 @@ own promotion gate (≥3 cross-session recurrences); the individual tools did no
 | 2026-12-28 | [Addy Osmani on larger coding tasks](https://x.com/addyosmani/status/2136723307953262903) | Article via mirror and linked illustrations, tips 3, 10 and 12 (checked 2026-12-28) | Two exports can share a defect; a flaky test can pass repeatedly without a fix | Two optional test-design examples only, not a benchmark or a required rerun count | [Matching exports](../02-engineering/test-designer.md#can-matching-exports-both-lose-a-reading) and [a controlled race](../02-engineering/test-designer.md#did-the-fix-remove-the-race) |
 | 2026-12-28 | Josh Strange on access to frontier models | Article, provider terms, access programs, system card and user reports (checked 2026-12-28) | A service result can be credited to the wrong model after fallback | JSL-DOC1 adopts one comparison example, not a switching rule | [Survey](josh-strange-model-access-survey-2026-12-28.md) and [worked comparison](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs) |
 | 2026-12-28 | Together AI on translation, Kobin on PAOS and nine related posts | Article tables, training recipe, PAOS v0.1.0 source and test assertions, scaling paper v3 (checked 2026-12-28) | A single score or directory check can miss a regression | AWE-DOC1 and AWE-DOC2 add two optional test-design examples | [What did the improvement cost?](agent-work-and-evidence-survey-2026-12-28.md) |
+| 2026-12-31 | poteto/noodle | Tag `eaa1d5c` and main `82d2921`, both labeled `v0.1.5`; source and test assertions (checked 2026-12-31) | No worked example followed the same change through approval | NDL-DOC1 adds one optional test-design example | [Did the merge wait for approval?](noodle-survey-2026-12-31.md) |
 
 ## The Recurring Evaluation Procedure
 
@@ -607,6 +610,7 @@ No method repair is evidence that any 3XA, JS, or CR trigger fired.
 | AI adoption framework (2026-12-26) | Adopted in part | [AFR-DOC1 and AFR-SK1](ai-adoption-framework-review-2026-12-26.md#candidate-adoption-ledger): tested on invented requests only; no real project and no measured saving. |
 | Model access and attribution (2026-12-28) | Reference only | [JSL-DOC1](josh-strange-model-access-survey-2026-12-28.md#candidate-adoption-ledger): documented fallback, not an observed model switch or a finding of market harm. |
 | Translation and Skill recovery (2026-12-28) | Reference only | [AWE-DOC1 and AWE-DOC2](agent-work-and-evidence-survey-2026-12-28.md#candidate-adoption-ledger): no retraining, PAOS installation or routing change. |
+| Noodle merge approval (2026-12-31) | Reference only | [NDL-DOC1](noodle-survey-2026-12-31.md#candidate-adoption-ledger): scheduling and proposal checks stay in the survey. No Noodle execution or integration. |
 
 ## Known-reference project refresh — 2026-10-22
 
