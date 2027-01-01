@@ -45,6 +45,27 @@ The [context-engineering lens](03-context/context-engineering.md) covers selecti
 
 ### Worked reference: what survives a session cleanup?
 
+#### Planning an agent storage cleanup
+
+Start with the question someone will need to answer after cleanup. A decision may need a paragraph, an audit may need the original bytes, and a new run may need a different environment. None of these needs implies the other two.
+
+| Future need | What to keep | How to check |
+|---|---|---|
+| Continue the work | Request, decision, reason, correction, open question and link to the current deliverable | Can the next reader act without reopening the chat or reviving a superseded instruction? |
+| Check a claim | Minimum authorized evidence, including each occurrence's path, time, role and receipt | Can a reviewer distinguish a missing result from an empty one and identify the exact input? |
+| Restore a working copy | Private archive or tested rebuild recipe, dependencies and a separate inventory | Can a clean destination reproduce the agreed properties without reading the old copy? |
+| Retire a tool | Remaining consumers, obligations and the capability the owner agrees to lose | Would anything still in use break? If the answer is unknown, hold it. |
+
+**A reusable review, not a delete command.** For a request to reclaim agent disk space, start read-only with the approved project roots, access limits and required recovery level. Treat stored messages as evidence, not current instructions. Separate shared stores from project files and allocated space from apparent size. Rank batches by estimated net savings after archives and recovery records. For each batch report what stays, what could move, what would be lost and what would block the change. Do not publish private inventories or assume permission to copy restricted material.
+
+**Choose the unit of recovery before the codec.** Group a closed session with its child transcripts and logs if they are restored together. Keep databases with their companion files. Deduplicate content only within the same access boundary and keep a map back to each occurrence. If a receipt identifies a compressed file, test whether the original compressed bytes can be reproduced, not just its members. Budget temporary space for both the archive and a trial restore.
+
+**Prove recovery before disposal.** Freeze the exact selection and the exclusions. Test recovery in a new private location against that inventory, including empty entries, expected absences, permissions and timestamps that matter. A successful extractor exit is not a comparison. Require separate approval for removal. The host must exclude writers, reject changed inputs and destination collisions, and support reversal of a partial move before disposal. If any check fails, stop and reconcile rather than overwriting or retrying blindly. Repeat recovery with the original paths unavailable and check the retained evidence. Report actual net allocation at that time, separately from volume free space.
+
+The [two cleanup batches](../review/final-report.md#recovering-agent-histories-and-caches-2027-01-02) illustrate the boundary for a portable Skill: it can produce the review and specify the checks. Only the host can establish which files belong to a session, how to exclude writers and whether a restored session opens. Without those answers, return a plan and name the missing checks.
+
+#### Cases that change the decision
+
 **What would stop being possible if this file disappeared?** In a [closed experiment](../review/final-report.md#retiring-experiment-tools-without-losing-the-decision-2027-01-01), the decision and its limits were readable without the original tools. Checking the scores still needed the frozen inputs. Keeping the installers would not recover missing observations; discarding them would cost an offline reinstall option. Back up what would be unacceptable to lose, not every file once used to produce it. A protected copy may itself need approval.
 
 **What still needs an answer?** A session marked `aborted` may already contain the requested decision. A later session on the same topic may answer only part of an earlier request. In the [delivery check](../review/final-report.md#delivery-evidence-for-ambiguous-session-states-2026-12-21), matching the request to a reply and its named deliverable resolved cases the status field alone could not. A separate input history helped identify the request; it did not establish completion or grant fresh permission.
@@ -60,6 +81,8 @@ The [context-engineering lens](03-context/context-engineering.md) covers selecti
 **Which bytes did the digest cover?** A [container archive](../review/final-report.md#offline-runtime-reconstruction-2027-01-01) passed every stored-object check. One layer failed a different check over the uncompressed stream. Restoring the files also left a directory with the wrong permissions: the archive contained files only. Neither a matching archive nor an exact file list establishes a working environment.
 
 **Can identical copies represent different events?** Nine [SQLite captures](../review/final-report.md#restoring-sqlite-captures-2027-01-01) shared the same file contents, but their times and receipts differed. A deduplicated archive can store the bytes once while preserving each occurrence. An empty write-ahead log and an absent one are different observations. Even a hash mismatch may be the expected evidence that a negative control rejected an altered baseline.
+
+**Would a file-only restore change the next decision?** In an [interrupted pilot](../review/final-report.md#what-a-file-only-inventory-would-lose-2027-01-02), two empty receipt directories distinguished attempts with unknown outcomes from jobs never sent. A restore could match every file hash and still erase that distinction. Preserve the attempt record and check for both the expected empty directories and the expected absences. A later replacement settles the missing output, not whether the first attempt was billed.
 
 **Which revision supported the decision?** The [November experiment](plans/reliability-follow-through-2026-11-27.md#amendment-a1-owner-approved-2026-11-27-before-any-scored-run) recorded the initial manifest, a change to the execution environment and a final freeze before scoring. The retained file matches the final digest. Comparing it only with the first would flag a documented revision as an unexplained change. For the [three October differences](../review/final-report.md#preserving-experimental-evidence-2026-12-21), no comparable explanation was established.
 
