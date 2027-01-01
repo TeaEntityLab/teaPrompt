@@ -297,7 +297,7 @@ def main(argv):
             hold_hits.append("evidence %s command must be a nonempty string list" % key)
         if not _nonempty_str(row.get("principal")):
             hold_hits.append("evidence %s principal must name the executor/actual checked role" % key)
-        if row.get("exit_code") != 0 or isinstance(row.get("exit_code"), bool):
+        if type(row.get("exit_code")) is not int or row.get("exit_code") != 0:
             hold_hits.append("evidence %s needs exit_code 0 for the complete host probe" % key)
         artifacts = row.get("artifacts")
         if not isinstance(artifacts, list) or not artifacts:

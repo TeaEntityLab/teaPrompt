@@ -1,8 +1,8 @@
 ---
 name: arm-blinded-eval-harness
-description: Use when running a with/without-skill pilot on paired repair fixtures and the scorer must not see arm labels. It emits a paired-arm evaluation scaffold — fixture cloning, alternated arm order, treatment-only artifact exclusion, label-stripped candidate extraction into a blinded dir, deterministic scorer invocation, and a discarded-invocation ledger kept separate from the denominator. By-construction guarantees only; zero observed blinded runs yet.
+description: Use when running a with/without-skill pilot on paired repair fixtures and the scorer must not see arm labels. It emits a paired-arm evaluation scaffold — fixture cloning, alternated arm order, treatment-only artifact exclusion, label-stripped candidate extraction into a blinded dir, deterministic scorer invocation, and a discarded-invocation ledger kept separate from the denominator. For corpus-level baseline-vs-skill runs, use golden-benchmark-runner.
 license: MIT
-compatibility: Requires paired repair fixtures and a deterministic scorer; by-construction guarantees only — zero observed blinded runs yet.
+compatibility: Requires paired repair fixtures, a deterministic scorer and host-enforced scorer isolation. Blinding guarantees are by construction only.
 metadata:
   risk_level: medium
   human_review_required: true
@@ -35,7 +35,7 @@ This pack fixes confound 1 by construction (blinded extraction directory plus a 
 ### Inputs
 
 - Predeclared fixture seeds + per-fixture candidate file names + deterministic oracle commands (ticket-owned, immutable during the run).
-- Same configured model/CLI/profile and equal call/time/cost caps for both arms.
+- Same requested and service-reported answering model/CLI/profile (record answering model as `unknown` when omitted; never copy the requested model, and treat fallback mismatches across arms as `composite`) plus equal call/time/cost caps (and matched guaranteed vs hard CPU/memory limits for compute- or container-bound tasks) for both arms.
 - Named artifact owner and named accepter for the pilot outcome.
 
 ### Methods
@@ -62,7 +62,7 @@ This pack fixes confound 1 by construction (blinded extraction directory plus a 
 - Never merge the hold fixture into the repair-pair denominator — it is reported separately (expected `stale` exit 4, zero dispatch).
 - Never present arms that ran different models/CLIs/profiles as a skill-effect comparison — that output is composite; record it as a pilot defect.
 - Never claim alternated order cancels order effects — report order as observed sequence; two pairs cannot separate order effects from fixture-order interaction.
-- Never present by-construction path-shape assertions as observed blinding evidence — every run note carries the zero-observed-runs disclosure until a real pilot lands.
+- Never present by-construction path checks as observed blinding evidence. Disclose the limits of this run, not a verdict on earlier pilots.
 - Never launder candidate content — content that names its arm is out of scope for the harness; the ticket must forbid arm-identifying content in candidates.
 - Never let a run note attribute a score difference to the treatment without a named noise-floor basis (repeated-baseline spread, or an explicit single-run caveat) and without ruling out noise, grader error, harness failure, and task impossibility.
 - Never cite a score used to select a winner as a reportable final gain — selection and final measurements are separate populations; a final claim needs an untouched final evaluation.
@@ -90,7 +90,7 @@ This pack fixes confound 1 by construction (blinded extraction directory plus a 
 - Scorer launch failure or timeout → exit 4; preserve completed rows and the execution-error receipt, halt further scoring, and never interpret incomplete scoring as product failure.
 - Seed hash mismatch between clones (caller-side clone check) → exit 4 (clones not identical); do not score.
 - Discarded invocation missing raw receipt → run note incomplete; do not score.
-- A score difference is attributed to treatment with `noise_floor_basis` missing or `failure_categorization` unresolved → measurement misreport; do not score, repair the run note.
+- A score difference is attributed to treatment with `noise_floor_basis` missing or `failure_categorization` unresolved → measurement misreport; do not report or attribute a treatment delta; repair the run note.
 
 ### Verification
 
@@ -111,12 +111,13 @@ applying.
 
 ## Honest Limits
 
-- **Disclosure (required in every run note):** the emitted harness guarantees are by-construction only — path-shape assertions plus a scorer argv confined to `blinded/` plus a seed-shuffled private scoring schedule. Zero observed blinded runs exist yet; the first real pilot is the first evidence, and its receipts may reveal leaks this scaffold does not catch (e.g. candidate *content* that names its arm — content laundering is out of scope; the ticket must forbid arm-identifying content in candidates).
+- **Disclosure (required in every run note):** by-construction blinding only — checked paths and scorer arguments, plus a private shuffled scoring schedule. Verify scorer isolation and candidate content separately.
+- **Use is not efficacy.** WGS-X4b (2026-11-26) was one text-only diagnostic cohort completed in two stages, not independent replications. A separate repair evaluation (2026-11-27) scored five complete blinded pairs. Both arms passed 0/5 on the primary endpoint: the preregistered `floor`, not evidence of benefit, harm or equivalence.
 - **Scorer isolation is a host precondition, not a scaffold guarantee:** argv lint refuses declared-shape leaks (arm labels, arm dirs, config/metadata paths, outside-`blinded/` files) before dispatch, but it cannot seal filesystem access — an oracle running with a permissive cwd can still open the sealed map, arm dirs, or the network. The run note records this precondition; a containment claim needs host sandbox evidence.
 - Same-model requirement is a stop gate, not a repair: if the arms ran different models (as in the 2026-10-06 pilot: `devin swe-2-max` vs `ollama qwen2.5-coder:1.5b`), the output is a composite reading, and this harness refuses to present it as a skill effect.
 - One pass per arm per pair unless the ticket predeclares repeats: directional single-case evidence only. Alternated order is reported, not claimed canceled — two pairs cannot separate order effects from fixture-order interaction.
 - A single ordinal guess is evidence of nothing in either direction: one failed or successful ordinal-only prediction is not blinding proof — the guarantee is the order-independent scoring schedule, verified by the swapped-order run, not by any predictor's hit rate.
-- Provider invocations in the pilot ran host-side; a sandboxed *model* worker has zero containment evidence.
+- The October 2026 pilot ran providers host-side. November model-worker restrictions varied by job; they do not establish scorer isolation.
 - Discarded-invocation re-runs cost budget: each re-run decrements the ticket's declared invocation cap. Ledger entries without raw receipts invalidate the run note.
 
 ## Demotion Triggers
@@ -132,6 +133,8 @@ Companion examples live in the installed `<skills-root>/examples/arm-blinded-eva
 
 *Provenance: TeaPrompt source-repository paths (`reflective-prompt-library/`), not runtime dependencies — the installed skill is self-contained.*
 
-- `reflective-prompt-library/plans/proposals/arm-blinded-eval-harness-proposal.md` (historical admission record; the live scaffold is in `TEMPLATES.md`)
-- `reflective-prompt-library/plans/runtime-skills-task001-ticket-2026-10-06.md` (TASK-005 confounds, receipts, invocation cap)
-- `reflective-prompt-library/plans/runtime-skills-workflow-spec-2026-10-06.md` (TASK-005 row: per-pair repair outcome, alternated order, blinded deterministic scorer)
+- `plans/proposals/arm-blinded-eval-harness-proposal.md` (historical admission record; the live scaffold is in `TEMPLATES.md`)
+- `plans/runtime-skills-task001-ticket-2026-10-06.md` (TASK-005 confounds, receipts, invocation cap)
+- `plans/runtime-skills-workflow-spec-2026-10-06.md` (TASK-005 row: per-pair repair outcome, alternated order, blinded deterministic scorer)
+- `plans/wgs-x4b-noop-hunt-plan-2026-11-26.md` (text-only cohort and continuation)
+- `plans/reliability-follow-through-2026-11-27.md` (RFT-1 repair pairs and decision rule)

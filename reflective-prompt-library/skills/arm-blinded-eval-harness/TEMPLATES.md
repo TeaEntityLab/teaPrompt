@@ -13,7 +13,7 @@ Portable sibling to `SKILL.md` in this directory; this file carries the moved sc
 
 ```python
 #!/usr/bin/env python3
-"""Paired-arm blinded eval scaffold. By-construction blinding only; no observed runs yet.
+"""Paired-arm blinded eval scaffold. Blinding by construction only.
 Usage: run_blinded_eval.py <config.json>  (see CONFIG below)
 config: {pairs: [{id, candidates: [relpaths], oracle: [argv...]}],
           arms: ["control", "treatment"], order: {pair: [arm...]},
@@ -333,7 +333,7 @@ def main(cfg_path: str) -> int:
                 "noise_floor_basis": cfg.get("noise_floor_basis") or "missing",
                 "failure_categorization": cfg.get("failure_categorization") or "unresolved",
                 "selection_vs_final": cfg.get("selection_vs_final") or "not-a-final-claim",
-                "disclosure": "by-construction blinding only; zero observed blinded runs yet"}
+                "disclosure": "By-construction blinding only; verify scorer isolation and candidate content separately."}
         if scorer_error:
             note["scorer_error"] = scorer_error
         note_output.write(json.dumps(note, indent=2))

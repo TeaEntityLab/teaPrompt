@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-01T11:13:54.081028",
+  "generated_at": "2027-01-01T14:52:31.401187",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -281,6 +281,7 @@
             "skill-verification-panel-2026-09-05.md",
             "skill-workflow-research-synthesis.md",
             "skills-and-spec-systems-research-2026-06-25.md",
+            "skills-multi-role-review-2027-01-01.md",
             "skills-runtime-legitimacy-panel-record-2026-07-06.md",
             "skills-september-concepts-review-2026-09-16.md",
             "skills-surface-plan-2026-07-11.md",
@@ -21740,6 +21741,72 @@
       "char_count": 13140
     },
     {
+      "path": "reflective-prompt-library/plans/skills-multi-role-review-2027-01-01.md",
+      "type": "prompt",
+      "category": "prompt-library",
+      "subcategory": "plans",
+      "name": "skills-multi-role-review-2027-01-01",
+      "description": "",
+      "frontmatter": {},
+      "dependencies": {
+        "ref_file": [],
+        "ref_snippet": [],
+        "markdown_links": [
+          "ai-adoption-framework-review-2026-12-26.md",
+          "wgs-x4b-noop-hunt-plan-2026-11-26.md",
+          "reliability-follow-through-2026-11-27.md",
+          "noodle-survey-2026-12-31.md",
+          "agent-work-and-evidence-survey-2026-12-28.md",
+          "agentflow-8.4.1-delta-survey-2026-09-30.md",
+          "nvidia-noca-survey-2026-12-23.md",
+          "../GLOSSARY.md#ledger-status-families",
+          "agent-trust-pyramid-survey-2026-11-15.md",
+          "checkpoint-2026-10-11-outcome.md#p6-outcome",
+          "agent-flow-control-research-2026-07-11.md#demotion-triggers",
+          "agent-governance-scaffold-adoption-2026-07-17.md#demotion-triggers",
+          "skills-survey-corpus-rethink-2026-11-26.md",
+          "josh-strange-model-access-survey-2026-12-28.md",
+          "llm-likert-ssr-survey-2026-11-29.md"
+        ]
+      },
+      "structure": [
+        {
+          "level": 1,
+          "text": "Multi-Role Evidence-Based Socratic Skills Review (2027-01-01)"
+        },
+        {
+          "level": 2,
+          "text": "Scope & Authorization"
+        },
+        {
+          "level": 2,
+          "text": "Evidence vs Inference"
+        },
+        {
+          "level": 2,
+          "text": "Multi-Role Socratic Adjudication"
+        },
+        {
+          "level": 3,
+          "text": "Adopted In-Place Repairs"
+        },
+        {
+          "level": 3,
+          "text": "Deliberately Rejected or Deferred"
+        },
+        {
+          "level": 2,
+          "text": "Candidate Adoption Ledger"
+        },
+        {
+          "level": 2,
+          "text": "Falsifiability"
+        }
+      ],
+      "line_count": 90,
+      "char_count": 13049
+    },
+    {
       "path": "reflective-prompt-library/plans/skills-runtime-legitimacy-panel-record-2026-07-06.md",
       "type": "prompt",
       "category": "prompt-library",
@@ -24645,8 +24712,8 @@
           "text": "Domain packs (host-invoked; not core routing)"
         }
       ],
-      "line_count": 250,
-      "char_count": 14151
+      "line_count": 251,
+      "char_count": 14442
     },
     {
       "path": "reflective-prompt-library/skills/SKILL_TRIGGER_CHEATSHEET.zh-TW.md",
@@ -24717,8 +24784,8 @@
           "text": "領域包（host 直接呼叫；不屬於核心路由）"
         }
       ],
-      "line_count": 244,
-      "char_count": 7849
+      "line_count": 242,
+      "char_count": 8001
     },
     {
       "path": "reflective-prompt-library/skills/skill-map.md",
@@ -24775,7 +24842,7 @@
         }
       ],
       "line_count": 91,
-      "char_count": 8989
+      "char_count": 9160
     }
   ],
   "skills": [
@@ -24785,11 +24852,11 @@
       "category": "skills",
       "subcategory": "acceptance-join-validator",
       "name": "acceptance-join-validator",
-      "description": "Lint a repo's acceptance surface — every REQ/AC ID in VERIFY.md/features must resolve to a locked runnable acceptance check; duplicates and dangling IDs flagged, every check command verified statically runnable.",
+      "description": "Lint a repo's acceptance surface — every REQ/AC ID in VERIFY.md/features must resolve to a locked runnable acceptance check; duplicates and dangling IDs flagged, every check command verified statically runnable. Static resolvability only; never executes checks.",
       "license": "MIT",
       "frontmatter": {
         "name": "acceptance-join-validator",
-        "description": "Lint a repo's acceptance surface — every REQ/AC ID in VERIFY.md/features must resolve to a locked runnable acceptance check; duplicates and dangling IDs flagged, every check command verified statically runnable.",
+        "description": "Lint a repo's acceptance surface — every REQ/AC ID in VERIFY.md/features must resolve to a locked runnable acceptance check; duplicates and dangling IDs flagged, every check command verified statically runnable. Static resolvability only; never executes checks.",
         "license": "MIT",
         "compatibility": "Requires a repo exposing a REQ/AC acceptance surface (VERIFY.md/features/ or acceptance.yaml); static resolvability checks only — never executes the checks it lists.",
         "metadata": "",
@@ -24804,10 +24871,10 @@
         "markdown_links": []
       },
       "prompt_sources": [
-        "reflective-prompt-library/plans/agent-execution-assurance-taxonomy-survey-2026-09-30.md",
-        "reflective-prompt-library/plans/3xa-harness-survey-2026-08-20.md",
-        "reflective-prompt-library/plans/runtime-skills-task001-ticket-2026-10-06.md",
-        "reflective-prompt-library/skills/verification-map-generator/SKILL.md"
+        "plans/agent-execution-assurance-taxonomy-survey-2026-09-30.md",
+        "plans/3xa-harness-survey-2026-08-20.md",
+        "plans/runtime-skills-task001-ticket-2026-10-06.md",
+        "skills/verification-map-generator/SKILL.md"
       ],
       "structure": [
         {
@@ -24872,7 +24939,7 @@
         }
       ],
       "line_count": 103,
-      "char_count": 12430
+      "char_count": 12473
     },
     {
       "path": "reflective-prompt-library/skills/agent-governance-scaffold/SKILL.md",
@@ -24880,11 +24947,11 @@
       "category": "skills",
       "subcategory": "agent-governance-scaffold",
       "name": "agent-governance-scaffold",
-      "description": "Use when an external-effect agent needs governance scaffolding that separates proposal, authorization, effect, and acceptance authority with capability tokens, broker receipts, lease-keyed budgets, approval gates, constitutional paths, and adversarial checks. It emits static host-run contract templates; it does not enforce them. For runnable flow or loop scripts use flow-control-generator or flow-loop-harness.",
+      "description": "Use when an external-effect agent needs governance scaffolding that separates proposal, authorization, effect, and acceptance authority with capability tokens, broker receipts, lease-keyed budgets, approval gates, constitutional paths, and adversarial checks. It emits static host-run contract templates; it does not enforce them. For end-to-end delivery lifecycles use governed-delivery; for runnable flow or loop scripts use flow-control-generator or flow-loop-harness.",
       "license": "MIT",
       "frontmatter": {
         "name": "agent-governance-scaffold",
-        "description": "Use when an external-effect agent needs governance scaffolding that separates proposal, authorization, effect, and acceptance authority with capability tokens, broker receipts, lease-keyed budgets, approval gates, constitutional paths, and adversarial checks. It emits static host-run contract templates; it does not enforce them. For runnable flow or loop scripts use flow-control-generator or flow-loop-harness.",
+        "description": "Use when an external-effect agent needs governance scaffolding that separates proposal, authorization, effect, and acceptance authority with capability tokens, broker receipts, lease-keyed budgets, approval gates, constitutional paths, and adversarial checks. It emits static host-run contract templates; it does not enforce them. For end-to-end delivery lifecycles use governed-delivery; for runnable flow or loop scripts use flow-control-generator or flow-loop-harness.",
         "license": "MIT",
         "compatibility": "Emits static governance scaffolding (Markdown contracts, typed YAML/JSON contract templates, and a bash run-interface stub) for a POSIX host with bash 3.2+ and a headless agent CLI; the host owns the effect broker, policy engine, verifiers, and approval gates — TeaPrompt runs none of them.",
         "metadata": "",
@@ -24953,7 +25020,7 @@
         }
       ],
       "line_count": 166,
-      "char_count": 18429
+      "char_count": 18460
     },
     {
       "path": "reflective-prompt-library/skills/arm-blinded-eval-harness/SKILL.md",
@@ -24961,13 +25028,13 @@
       "category": "skills",
       "subcategory": "arm-blinded-eval-harness",
       "name": "arm-blinded-eval-harness",
-      "description": "Use when running a with/without-skill pilot on paired repair fixtures and the scorer must not see arm labels. It emits a paired-arm evaluation scaffold — fixture cloning, alternated arm order, treatment-only artifact exclusion, label-stripped candidate extraction into a blinded dir, deterministic scorer invocation, and a discarded-invocation ledger kept separate from the denominator. By-construction guarantees only; zero observed blinded runs yet.",
+      "description": "Use when running a with/without-skill pilot on paired repair fixtures and the scorer must not see arm labels. It emits a paired-arm evaluation scaffold — fixture cloning, alternated arm order, treatment-only artifact exclusion, label-stripped candidate extraction into a blinded dir, deterministic scorer invocation, and a discarded-invocation ledger kept separate from the denominator. For corpus-level baseline-vs-skill runs, use golden-benchmark-runner.",
       "license": "MIT",
       "frontmatter": {
         "name": "arm-blinded-eval-harness",
-        "description": "Use when running a with/without-skill pilot on paired repair fixtures and the scorer must not see arm labels. It emits a paired-arm evaluation scaffold — fixture cloning, alternated arm order, treatment-only artifact exclusion, label-stripped candidate extraction into a blinded dir, deterministic scorer invocation, and a discarded-invocation ledger kept separate from the denominator. By-construction guarantees only; zero observed blinded runs yet.",
+        "description": "Use when running a with/without-skill pilot on paired repair fixtures and the scorer must not see arm labels. It emits a paired-arm evaluation scaffold — fixture cloning, alternated arm order, treatment-only artifact exclusion, label-stripped candidate extraction into a blinded dir, deterministic scorer invocation, and a discarded-invocation ledger kept separate from the denominator. For corpus-level baseline-vs-skill runs, use golden-benchmark-runner.",
         "license": "MIT",
-        "compatibility": "Requires paired repair fixtures and a deterministic scorer; by-construction guarantees only — zero observed blinded runs yet.",
+        "compatibility": "Requires paired repair fixtures, a deterministic scorer and host-enforced scorer isolation. Blinding guarantees are by construction only.",
         "metadata": "",
         "risk_level": "medium",
         "human_review_required": "true",
@@ -24980,9 +25047,11 @@
         "markdown_links": []
       },
       "prompt_sources": [
-        "reflective-prompt-library/plans/proposals/arm-blinded-eval-harness-proposal.md",
-        "reflective-prompt-library/plans/runtime-skills-task001-ticket-2026-10-06.md",
-        "reflective-prompt-library/plans/runtime-skills-workflow-spec-2026-10-06.md"
+        "plans/proposals/arm-blinded-eval-harness-proposal.md",
+        "plans/runtime-skills-task001-ticket-2026-10-06.md",
+        "plans/runtime-skills-workflow-spec-2026-10-06.md",
+        "plans/wgs-x4b-noop-hunt-plan-2026-11-26.md",
+        "plans/reliability-follow-through-2026-11-27.md"
       ],
       "structure": [
         {
@@ -25050,8 +25119,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 137,
-      "char_count": 16694
+      "line_count": 140,
+      "char_count": 17146
     },
     {
       "path": "reflective-prompt-library/skills/flow-control-generator/SKILL.md",
@@ -25059,11 +25128,11 @@
       "category": "skills",
       "subcategory": "flow-control-generator",
       "name": "flow-control-generator",
-      "description": "Use when a task needs an executable flow-control script that coordinates agent steps — sequential pipelines, parallel fan-out/fan-in, conditional routing, or orchestrator-worker delegation — over a host agent CLI or SDK. It classifies the task shape, picks the smallest topology, and writes a deterministic script with state files, verification gates, and budgets. For iterate-until-done loops, use flow-loop-harness.",
+      "description": "Use when a task needs an executable flow-control script that coordinates agent steps — sequential pipelines, parallel fan-out/fan-in, conditional routing, DAGs, or orchestrator-worker delegation — over a host agent CLI or SDK. It classifies the task shape, picks the smallest topology, and writes a deterministic script with state files, verification gates, and budgets. For iterate-until-done loops, use flow-loop-harness.",
       "license": "MIT",
       "frontmatter": {
         "name": "flow-control-generator",
-        "description": "Use when a task needs an executable flow-control script that coordinates agent steps — sequential pipelines, parallel fan-out/fan-in, conditional routing, or orchestrator-worker delegation — over a host agent CLI or SDK. It classifies the task shape, picks the smallest topology, and writes a deterministic script with state files, verification gates, and budgets. For iterate-until-done loops, use flow-loop-harness.",
+        "description": "Use when a task needs an executable flow-control script that coordinates agent steps — sequential pipelines, parallel fan-out/fan-in, conditional routing, DAGs, or orchestrator-worker delegation — over a host agent CLI or SDK. It classifies the task shape, picks the smallest topology, and writes a deterministic script with state files, verification gates, and budgets. For iterate-until-done loops, use flow-loop-harness.",
         "license": "MIT",
         "compatibility": "Requires a POSIX host with bash 3.2+ (Python 3.9+ for the Python templates — no union annotations or post-3.9 stdlib) and a headless host agent CLI; generated scripts run on the host, not in TeaPrompt.",
         "metadata": "",
@@ -25132,8 +25201,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 147,
-      "char_count": 15647
+      "line_count": 149,
+      "char_count": 16090
     },
     {
       "path": "reflective-prompt-library/skills/flow-loop-harness/SKILL.md",
@@ -25141,11 +25210,11 @@
       "category": "skills",
       "subcategory": "flow-loop-harness",
       "name": "flow-loop-harness",
-      "description": "Use when an agent must iterate until a condition is verified — fix-until-tests-pass, writer-critic refinement, backlog burn-down, ralph-style loops — over a host agent CLI in headless mode. It writes loop scripts whose stop conditions are external deterministic verifiers.",
+      "description": "Use when an agent must iterate until a condition is verified — fix-until-tests-pass, writer-critic refinement, backlog burn-down, ralph-style loops — over a host agent CLI in headless mode. It writes loop scripts whose stop conditions are external deterministic verifiers. For fixed one-pass flows or DAGs, use flow-control-generator.",
       "license": "MIT",
       "frontmatter": {
         "name": "flow-loop-harness",
-        "description": "Use when an agent must iterate until a condition is verified — fix-until-tests-pass, writer-critic refinement, backlog burn-down, ralph-style loops — over a host agent CLI in headless mode. It writes loop scripts whose stop conditions are external deterministic verifiers.",
+        "description": "Use when an agent must iterate until a condition is verified — fix-until-tests-pass, writer-critic refinement, backlog burn-down, ralph-style loops — over a host agent CLI in headless mode. It writes loop scripts whose stop conditions are external deterministic verifiers. For fixed one-pass flows or DAGs, use flow-control-generator.",
         "license": "MIT",
         "compatibility": "Requires a POSIX host with bash 3.2+ and a headless host agent CLI; git enables progress detection; unattended or side-effectful loop runs stay human-gated.",
         "metadata": "",
@@ -25215,8 +25284,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 132,
-      "char_count": 11339
+      "line_count": 133,
+      "char_count": 11924
     },
     {
       "path": "reflective-prompt-library/skills/golden-benchmark-runner/SKILL.md",
@@ -25224,11 +25293,11 @@
       "category": "skills",
       "subcategory": "golden-benchmark-runner",
       "name": "golden-benchmark-runner",
-      "description": "Use to run a baseline-vs-skill comparison over the golden benchmark tasks — each task runs twice (bare prompt vs prompt+skill layer) with deterministic structural scoring, an optional declared-but-not-required LLM-judge slot, and a results ledger carrying per-task deltas plus confound notes.",
+      "description": "Use to run a baseline-vs-skill comparison over the golden benchmark tasks — each task runs twice (bare prompt vs prompt+skill layer) with deterministic structural scoring, an optional declared-but-not-required LLM-judge slot, and a results ledger carrying per-task deltas plus confound notes. For label-stripped blinded scorer extraction, pair with arm-blinded-eval-harness.",
       "license": "MIT",
       "frontmatter": {
         "name": "golden-benchmark-runner",
-        "description": "Use to run a baseline-vs-skill comparison over the golden benchmark tasks — each task runs twice (bare prompt vs prompt+skill layer) with deterministic structural scoring, an optional declared-but-not-required LLM-judge slot, and a results ledger carrying per-task deltas plus confound notes.",
+        "description": "Use to run a baseline-vs-skill comparison over the golden benchmark tasks — each task runs twice (bare prompt vs prompt+skill layer) with deterministic structural scoring, an optional declared-but-not-required LLM-judge slot, and a results ledger carrying per-task deltas plus confound notes. For label-stripped blinded scorer extraction, pair with arm-blinded-eval-harness.",
         "license": "MIT",
         "compatibility": "Requires plans/benchmark_tasks.py corpus (or equivalent task set) and an AGENT_CMD runner; verdicts are directional/stable/composite vocabulary — never proves-at-n=1.",
         "metadata": "",
@@ -25243,8 +25312,8 @@
         "markdown_links": []
       },
       "prompt_sources": [
-        "reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md",
-        "reflective-prompt-library/plans/runtime-skills-task001-ticket-2026-10-06.md"
+        "plans/QUALITY_GATES_SUMMARY.md",
+        "plans/runtime-skills-task001-ticket-2026-10-06.md"
       ],
       "structure": [
         {
@@ -25312,8 +25381,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 120,
-      "char_count": 14157
+      "line_count": 124,
+      "char_count": 15547
     },
     {
       "path": "reflective-prompt-library/skills/governed-delivery/SKILL.md",
@@ -25419,7 +25488,7 @@
         }
       ],
       "line_count": 173,
-      "char_count": 17869
+      "char_count": 18060
     },
     {
       "path": "reflective-prompt-library/skills/headless-agent-cli-contract/SKILL.md",
@@ -25514,7 +25583,7 @@
         }
       ],
       "line_count": 109,
-      "char_count": 10725
+      "char_count": 11376
     },
     {
       "path": "reflective-prompt-library/skills/reflective-brief/SKILL.md",
@@ -25636,8 +25705,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 122,
-      "char_count": 5197
+      "line_count": 120,
+      "char_count": 5139
     },
     {
       "path": "reflective-prompt-library/skills/reflective-dispatch/SKILL.md",
@@ -25667,7 +25736,10 @@
         "04-agent/agent-selection.md",
         "04-agent/runtime-trust-boundary.md",
         "01-thinking/socratic-reviewer.md",
-        "02-engineering/task-start.md"
+        "02-engineering/task-start.md",
+        "04-agent/artifact-promotion.md",
+        "04-agent/workflow-acquisition.md",
+        "04-agent/external-adoption-review.md"
       ],
       "structure": [
         {
@@ -25715,8 +25787,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 182,
-      "char_count": 12634
+      "line_count": 185,
+      "char_count": 12758
     },
     {
       "path": "reflective-prompt-library/skills/reflective-handoff-retro/SKILL.md",
@@ -25917,7 +25989,7 @@
         }
       ],
       "line_count": 179,
-      "char_count": 9248
+      "char_count": 9736
     },
     {
       "path": "reflective-prompt-library/skills/reflective-implement/SKILL.md",
@@ -26086,7 +26158,7 @@
         }
       ],
       "line_count": 210,
-      "char_count": 14212
+      "char_count": 14400
     },
     {
       "path": "reflective-prompt-library/skills/reflective-minimality/SKILL.md",
@@ -26115,7 +26187,9 @@
         "01-thinking/counterargument.md",
         "02-engineering/code-reviewer.md",
         "04-agent/runtime-trust-boundary.md",
-        "02-engineering/implementation-agent.md"
+        "02-engineering/implementation-agent.md",
+        "04-agent/artifact-promotion.md",
+        "04-agent/external-adoption-review.md"
       ],
       "structure": [
         {
@@ -26155,8 +26229,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 147,
-      "char_count": 7790
+      "line_count": 150,
+      "char_count": 8091
     },
     {
       "path": "reflective-prompt-library/skills/reflective-research/SKILL.md",
@@ -26189,7 +26263,8 @@
         "04-agent/runtime-trust-boundary.md",
         "04-agent/agent-scaffold-provenance.md",
         "01-thinking/socratic-reviewer.md",
-        "01-thinking/critical-thinking-check.md"
+        "01-thinking/critical-thinking-check.md",
+        "04-agent/external-adoption-review.md"
       ],
       "structure": [
         {
@@ -26289,8 +26364,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 207,
-      "char_count": 13815
+      "line_count": 208,
+      "char_count": 14012
     },
     {
       "path": "reflective-prompt-library/skills/reflective-review/SKILL.md",
@@ -26298,11 +26373,11 @@
       "category": "skills",
       "subcategory": "reflective-review",
       "name": "reflective-review",
-      "description": "Use this to review code, diffs, specs, plans, AI outputs, articles, or decisions.",
+      "description": "Use this to review code, diffs, specs, plans, AI outputs, articles, or decisions for correctness, evidence quality, and trust boundaries without editing files. For production, security, or irreversible risk gating, route to reflective-risk.",
       "license": "MIT",
       "frontmatter": {
         "name": "reflective-review",
-        "description": "Use this to review code, diffs, specs, plans, AI outputs, articles, or decisions.",
+        "description": "Use this to review code, diffs, specs, plans, AI outputs, articles, or decisions for correctness, evidence quality, and trust boundaries without editing files. For production, security, or irreversible risk gating, route to reflective-risk.",
         "license": "MIT",
         "metadata": "",
         "risk_level": "low",
@@ -26410,7 +26485,7 @@
         }
       ],
       "line_count": 198,
-      "char_count": 12283
+      "char_count": 12574
     },
     {
       "path": "reflective-prompt-library/skills/reflective-risk/SKILL.md",
@@ -26439,7 +26514,8 @@
         "05-domain/high-risk.md",
         "02-engineering/local-feedback.md",
         "01-thinking/critical-thinking-check.md",
-        "04-agent/runtime-trust-boundary.md"
+        "04-agent/runtime-trust-boundary.md",
+        "04-agent/external-adoption-review.md"
       ],
       "structure": [
         {
@@ -26559,8 +26635,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 147,
-      "char_count": 7954
+      "line_count": 148,
+      "char_count": 8355
     },
     {
       "path": "reflective-prompt-library/skills/reflective-spec-plan/SKILL.md",
@@ -26662,8 +26738,8 @@
           "text": "Prompt Sources"
         }
       ],
-      "line_count": 281,
-      "char_count": 16968
+      "line_count": 282,
+      "char_count": 17215
     },
     {
       "path": "reflective-prompt-library/skills/router-trace-linter/SKILL.md",
@@ -26671,11 +26747,11 @@
       "category": "skills",
       "subcategory": "router-trace-linter",
       "name": "router-trace-linter",
-      "description": "Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5/R7), and high-risk routes carrying Human Review (R4). Outputs pass/fail plus a field-level diff.",
+      "description": "Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5/R7), and high-risk routes carrying Human Review (R4). Outputs pass/fail plus a field-level diff. Checks contract completeness only, not semantic route quality.",
       "license": "MIT",
       "frontmatter": {
         "name": "router-trace-linter",
-        "description": "Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5/R7), and high-risk routes carrying Human Review (R4). Outputs pass/fail plus a field-level diff.",
+        "description": "Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5/R7), and high-risk routes carrying Human Review (R4). Outputs pass/fail plus a field-level diff. Checks contract completeness only, not semantic route quality.",
         "license": "MIT",
         "compatibility": "Requires router route-trace artifacts conforming to the Router Output Contract; checks declaration completeness (fields, parseable confidence, downgrade rationale, high-risk Human Review) — cannot judge whether a deferral was justified.",
         "metadata": "",
@@ -26692,8 +26768,8 @@
         ]
       },
       "prompt_sources": [
-        "reflective-prompt-library/plans/ROUTING_CONTRACT.md",
-        "reflective-prompt-library/skills/examples/reflective-dispatch.examples.md"
+        "plans/ROUTING_CONTRACT.md",
+        "skills/examples/reflective-dispatch.examples.md"
       ],
       "structure": [
         {
@@ -26762,7 +26838,7 @@
         }
       ],
       "line_count": 113,
-      "char_count": 16683
+      "char_count": 16676
     },
     {
       "path": "reflective-prompt-library/skills/verification-map-generator/SKILL.md",
@@ -26770,11 +26846,11 @@
       "category": "skills",
       "subcategory": "verification-map-generator",
       "name": "verification-map-generator",
-      "description": "Use when a product repository needs an agent-drivable verification surface — a VERIFY.md control doc, a features/ map routing feature areas to drive commands, and optionally a locked acceptance spec — so a fresh agent can verify the product, classify failures (product regression / doc drift / spec-oracle error / harness failure), and keep the map event-driven. Proven on HTTP servers (curl surface) and libraries (test-suite surface) across JS, Go, and Rust.",
+      "description": "Use when a product repository needs an agent-drivable verification surface — a VERIFY.md control doc, a features/ map routing feature areas to drive commands, and optionally a locked acceptance spec — so a fresh agent can verify the product, classify failures (product regression / doc drift / spec-oracle error / harness failure), and keep the map event-driven. Proven on HTTP servers (curl surface) and libraries (test-suite surface) across JS, Go, and Rust. For REQ/AC requirement-to-check linting, use acceptance-join-validator.",
       "license": "MIT",
       "frontmatter": {
         "name": "verification-map-generator",
-        "description": "Use when a product repository needs an agent-drivable verification surface — a VERIFY.md control doc, a features/ map routing feature areas to drive commands, and optionally a locked acceptance spec — so a fresh agent can verify the product, classify failures (product regression / doc drift / spec-oracle error / harness failure), and keep the map event-driven. Proven on HTTP servers (curl surface) and libraries (test-suite surface) across JS, Go, and Rust.",
+        "description": "Use when a product repository needs an agent-drivable verification surface — a VERIFY.md control doc, a features/ map routing feature areas to drive commands, and optionally a locked acceptance spec — so a fresh agent can verify the product, classify failures (product regression / doc drift / spec-oracle error / harness failure), and keep the map event-driven. Proven on HTTP servers (curl surface) and libraries (test-suite surface) across JS, Go, and Rust. For REQ/AC requirement-to-check linting, use acceptance-join-validator.",
         "license": "MIT",
         "compatibility": "Requires a product repo with an executable check surface (test suite, HTTP routes, CLI). Generated docs live in the product repo, not TeaPrompt.",
         "metadata": "",
@@ -26835,8 +26911,8 @@
         }
       ],
       "line_count": 100,
-      "char_count": 7661
+      "char_count": 7755
     }
   ],
-  "total_files": 287
+  "total_files": 288
 }

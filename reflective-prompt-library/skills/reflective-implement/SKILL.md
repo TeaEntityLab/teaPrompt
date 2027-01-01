@@ -108,7 +108,7 @@ Multi-step implementation fails when progress lives only in the transcript: crit
 |---|---|---|
 | acceptance criterion, file, or check | `pending` / `done` / `verified` / `failed` / `stale` | test output, diff, observation |
 
-- Mark an item `verified` only after the relevant check was run and its output read.
+- Mark an item `done` when edited (not yet proven), and `verified` only after the relevant check was run and its output read.
 - Open constraints and deferred decisions belong in the ledger, not only in prose.
 - The Final Report's `Acceptance Criteria Status` must be derivable from the ledger alone.
 - When the spec, an acceptance criterion, or a constraint changes mid-task, mark every dependent ledger item `stale`, re-plan only the affected slice, and re-verify; never absorb the change as an informal note.
@@ -121,7 +121,7 @@ Work from a task packet — spec version, State Ledger, oracle manifest, relevan
 
 ### Sufficiency Gate
 
-Stop editing when every acceptance criterion is `verified` and no `failed` item remains. Do not keep "improving" past that point, and do not report done before it.
+Stop editing when every acceptance criterion is `verified` and no `failed` or `stale` item remains. Do not keep "improving" past that point, and do not report done before it.
 
 ### Budget Rule
 
@@ -142,7 +142,7 @@ Run the checks that prove the claim:
 
 If verification fails, fix and rerun. If a check cannot run, report why.
 
-Read the exit status and the actual output: a log line that says success while the process failed, or a run that skipped the relevant tests, is not a pass. Every edit after the last verification run, including cosmetic cleanup or formatting, reopens verification; the reported result is the run against the final state of the change.
+Read the exit status and the actual output: a log line that says success while the process failed, a run that skipped the relevant tests, or an exit-0 restore, archive, or stop hook that hit a cap, dropped files, or matched directory layout without verifying per-path content, is not a pass. Every edit after the last verification run, including cosmetic cleanup or formatting, reopens verification; the reported result is the run against the final state of the change.
 
 When a check fails, classify the failure's owning surface before repairing — four classes need four different repairs, and fixing the easiest one hides the real one: **product regression** (the product's behavior changed for the worse — report; never edit the map, spec, or test to match), **doc/map drift** (the documentation no longer matches a healthy product — update the doc), **spec/oracle error** (the acceptance spec or oracle itself is wrong — oracles are read-only; stop and propose an oracle change for Human Review), **harness failure** (the driver, launch, environment, or an external dependency broke — report the check as could-not-run and repair or escalate the harness; never satisfy it by editing the product).
 

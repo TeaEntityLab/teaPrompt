@@ -46,3 +46,26 @@ Human Review: required before production action
 Next Action: create dry-run and rollback gate
 ```
 
+## Example 3 — L1 Fast Path
+
+Input:
+
+```text
+Quick question: should our README badge say "MIT" or "MIT License"? Just recommend one; no edits or deep lookup needed.
+```
+
+Expected output shape:
+
+```markdown
+Mode: routing
+Strictness: L1
+Goal: recommend short badge wording with no state change
+Assumptions: repository license is already MIT and no repo edit is requested
+Workflow: prompt-only
+Route Confidence: high
+Enhancements Enabled: none
+Enhancements Available: reflective-research (deferred: high context_load; single low-risk wording question needs no external lookup)
+Human Review: not required
+Next Action: answer directly with the recommended badge label and brief reason
+```
+

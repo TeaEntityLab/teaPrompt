@@ -1,6 +1,6 @@
 ---
 name: flow-control-generator
-description: Use when a task needs an executable flow-control script that coordinates agent steps — sequential pipelines, parallel fan-out/fan-in, conditional routing, or orchestrator-worker delegation — over a host agent CLI or SDK. It classifies the task shape, picks the smallest topology, and writes a deterministic script with state files, verification gates, and budgets. For iterate-until-done loops, use flow-loop-harness.
+description: Use when a task needs an executable flow-control script that coordinates agent steps — sequential pipelines, parallel fan-out/fan-in, conditional routing, DAGs, or orchestrator-worker delegation — over a host agent CLI or SDK. It classifies the task shape, picks the smallest topology, and writes a deterministic script with state files, verification gates, and budgets. For iterate-until-done loops, use flow-loop-harness.
 license: MIT
 compatibility: Requires a POSIX host with bash 3.2+ (Python 3.9+ for the Python templates — no union annotations or post-3.9 stdlib) and a headless host agent CLI; generated scripts run on the host, not in TeaPrompt.
 metadata:
@@ -66,6 +66,7 @@ Pick the smallest topology that fits. Composition is allowed; justify each layer
 | Independent subtasks, results merged once | Parallel fan-out/fan-in |
 | Input classes need different handling | Conditional router |
 | Subtasks unknown until a planner sees the task | Orchestrator-workers |
+| Fixed dependency graph with parallel branches | DAG executor |
 | Quality must converge over rounds | Loop → `flow-loop-harness` |
 
 If no row fits, the task is probably a single agent call; say so.
@@ -81,7 +82,7 @@ Every generated script must contain, in order:
 5. Budget: cap concurrency and total steps; per-call timeout/cost caps where supported. When a stage is itself a loop or retries, the composition's worst case is the product of the caps: declare one total budget (steps or wall-clock) that every level decrements, and have the outer script pass its remaining budget to the inner one. Stock macOS has no `timeout`; a bash timeout wrapper is host-provided.
 6. Permissions: record least-privilege host flags in `AGENT_CMD`; review them and host write-exclusions before unattended use. Defaults are attended examples, not approval. macOS seatbelt specifics observed 2026-10-06: profiles must use canonical paths (`/tmp` is a symlink to `/private/tmp` — deny rules on `/tmp/...` do not match); `deny default` without a `file-read*` grant aborts `bash` at launch (SIGABRT), so worker *read* scope is effectively unscoped — declare confidentiality-not-claimed or use a non-shell worker; a write allowlist covering a parent dir subsumes everything under it (scope scratch grants to a sibling dir).
 7. Logs: `STATE/flow.log` records step start/end and gate results; workdir is the reviewed task root.
-8. Exits: bash `set -euo pipefail` or Python exceptions; failed gates exit nonzero and retain partial state. Selected-preflight missing/non-executable/nonzero and topology configuration failures (including empty `AGENT_CMD` and a `FAIL_SIGS` path inside worker-writable `STATE`) exit 4; a refused identical-redispatch hold exits 3 and is never quorum-tolerable; partial-failure quorums never swallow exit 3 or 4. Exits 3/4 are driver-reserved: a worker that itself exits 3/4 is remapped to branch-failure 5 at `run_agent` (logged `worker gate=5 agent-exit=<raw>`); the raw code stays in `flow.log`, the `FAIL_SIGS` line and the `<out>.failed-<raw>` receipt, and never surfaces as a driver hold.
+8. Exits: bash `set -euo pipefail` or Python exceptions; failed gates exit nonzero and retain partial state. Selected-preflight missing/non-executable/nonzero and topology configuration failures (including empty `AGENT_CMD` and a `FAIL_SIGS` path inside worker-writable `STATE`) exit 4; a refused identical-redispatch hold exits 3 and is never quorum-tolerable; partial-failure quorums never swallow exit 3 or 4. Exits 3/4 are driver-reserved: in the bash templates, a worker that itself exits 3/4 is remapped to branch-failure 5 at `run_agent` (logged `worker gate=5 agent-exit=<raw>`), with the raw code preserved in `flow.log`, the `FAIL_SIGS` line, and the `<out>.failed-<raw>` receipt; in the Python templates, any nonzero worker exit raises `RuntimeError` (exiting 1 in Orchestrator or 2 via DAG failure) so raw 3/4 never surfaces as a driver hold.
 
 Repeated-failure discipline (observed 2026-10-06 dry run): on agent failure, record a failure signature (e.g. hash of the prompt/task identity plus error class) in a driver-owned path outside the worker's write allowlist (`STATE/` counts only if the worker cannot write it) and check it before dispatch; a re-dispatched identical signature escalates (exit nonzero / hold) instead of retrying identically, while a distinct signature may proceed within budget. A bare `exit` on failure alone leaves identical-retry as the default behavior — record it, don't assume it. Observed defect 2026-10-06: `fail-signatures.jsonl` under worker-writable `STATE/` let the sandboxed worker truncate or forge it, silently defeating the refusal.
 Concrete signature mechanics in every shipped template: `FAIL_SIGS` names a driver-owned file outside the worker write allowlist (default `fail-signatures.jsonl` beside the resolved state dir — a sibling of `STATE`, writable only where the host says so; setting it inside worker-writable `STATE/` silently re-creates the 2026-10-06 forgery defect and is rejected as configuration). On agent failure the driver appends a line holding the prompt-identity signature (`cksum` of the prompt file in bash, `sha256` in Python), the raw exit code, and the error class; before every dispatch the driver refuses an identical stored signature (exit 3, logged `refuse-identical-retry`) unless `RETRY_REASON` names the changed strategy or corrected input — `RETRY_REASON` is stamped on that dispatch's record, must differ from a previous one to re-authorize the same signature, and never rewrites or deletes earlier receipts. Raw failed-run outputs (`<out>.failed-<exit>`) and log lines stay on disk as receipts.
@@ -128,7 +129,8 @@ Promoting a generated flow into a durable artifact needs fail-closed Acquisition
 
 ## Demotion Triggers
 
-- Generated scripts are disposable: regenerate on host CLI, task shape or gate changes; pack-level demotion triggers (zero recurrence, host absorption) live in `plans/agent-flow-control-research-2026-07-11.md`.
+- Regenerate disposable scripts on host CLI, task shape or gate changes. Zero invocations after three months or repeated stub dry-run failures retire both flow packs; if the host enforces all templates natively, demote the loop pack first (`plans/agent-flow-control-research-2026-07-11.md`).
+- Missing invocation evidence stays `unknown`. The 2027-01-11 P6 review concerns merging the flow packs, not automatic retirement.
 
 ## Examples
 

@@ -1,6 +1,6 @@
 ---
 name: router-trace-linter
-description: Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5/R7), and high-risk routes carrying Human Review (R4). Outputs pass/fail plus a field-level diff.
+description: Use when a router emits a route trace and you need to check it against the Router Output Contract before accepting the route — required fields present, confidence parseable, downgrade/defer claims carrying explicit rationale (R5/R7), and high-risk routes carrying Human Review (R4). Outputs pass/fail plus a field-level diff. Checks contract completeness only, not semantic route quality.
 license: MIT
 compatibility: Requires router route-trace artifacts conforming to the Router Output Contract; checks declaration completeness (fields, parseable confidence, downgrade rationale, high-risk Human Review) — cannot judge whether a deferral was justified.
 metadata:
@@ -92,7 +92,7 @@ Emit [`lint_route_trace.py`](TEMPLATES.md#template-lint_route_tracepy-python-std
 - Confidence is uncalibrated by design: `high` from a chat model is self-report with no calibration evidence. The linter checks comparability only.
 - High-risk keyword list is heuristic English-first (`production|auth|billing|…`); non-English or novel hazard phrasing can miss the review check. Misses are linter gaps, not route approvals — the underlying R4 duty still binds the router.
 - Alias mode (machine six-field form) warns instead of failing on absent `Mode`, `Strictness`, and `Next Action`. It still fails closed on a bad confidence value, a deferral without a rationale sentence, or a high-risk signal with no `Human Review`. A gate that needs strictness recorded should require the full ten-field form.
-- Recurrence evidence is still thin: at registration the linter had zero observed misroute catches. Record real failing traces caught pre-release, plus a no-false-positive run over the existing `reflective-dispatch.examples.md` traces, before treating early passes as established practice.
+- Recurrence evidence is still thin: at registration the linter had zero observed misroute catches. The no-false-positive check over `reflective-dispatch.examples.md` is now CI-verified (`test_router_trace_linter_scaffold.py`), while `< 2` real failing traces caught before release remains the open residual for 2027-01-11.
 
 ## Demotion Triggers
 
@@ -107,7 +107,7 @@ Companion examples live at `<skills-root>/examples/router-trace-linter.examples.
 
 *Provenance: TeaPrompt source-repository paths (`reflective-prompt-library/`), not runtime dependencies — the installed skill is self-contained.*
 
-- `reflective-prompt-library/plans/ROUTING_CONTRACT.md` (§Router Output Contract ten-field shape; R4/R5/R7 duties)
-- `reflective-prompt-library/plans/route-001-paraphrase-eval.yaml` (`trace_required_fields` + eval rules `low_confidence_visibility`, `enhancement_visibility`, `no_silent_downgrade`)
-- `reflective-prompt-library/plans/validate_route_fixture.py` (`REQUIRED_TRACE_FIELDS`, `REQUIRED_EVAL_RULES`)
-- `reflective-prompt-library/skills/examples/reflective-dispatch.examples.md` (confidence vocabulary as emitted; no-false-positive corpus)
+- `plans/ROUTING_CONTRACT.md` (§Router Output Contract ten-field shape; R4/R5/R7 duties)
+- `plans/route-001-paraphrase-eval.yaml` (`trace_required_fields` + eval rules `low_confidence_visibility`, `enhancement_visibility`, `no_silent_downgrade`)
+- `plans/validate_route_fixture.py` (`REQUIRED_TRACE_FIELDS`, `REQUIRED_EVAL_RULES`)
+- `skills/examples/reflective-dispatch.examples.md` (confidence vocabulary as emitted; no-false-positive corpus)

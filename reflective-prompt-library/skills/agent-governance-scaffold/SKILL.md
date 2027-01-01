@@ -1,6 +1,6 @@
 ---
 name: agent-governance-scaffold
-description: Use when an external-effect agent needs governance scaffolding that separates proposal, authorization, effect, and acceptance authority with capability tokens, broker receipts, lease-keyed budgets, approval gates, constitutional paths, and adversarial checks. It emits static host-run contract templates; it does not enforce them. For runnable flow or loop scripts use flow-control-generator or flow-loop-harness.
+description: Use when an external-effect agent needs governance scaffolding that separates proposal, authorization, effect, and acceptance authority with capability tokens, broker receipts, lease-keyed budgets, approval gates, constitutional paths, and adversarial checks. It emits static host-run contract templates; it does not enforce them. For end-to-end delivery lifecycles use governed-delivery; for runnable flow or loop scripts use flow-control-generator or flow-loop-harness.
 license: MIT
 compatibility: Emits static governance scaffolding (Markdown contracts, typed YAML/JSON contract templates, and a bash run-interface stub) for a POSIX host with bash 3.2+ and a headless agent CLI; the host owns the effect broker, policy engine, verifiers, and approval gates — TeaPrompt runs none of them.
 metadata:
@@ -148,7 +148,7 @@ Promotion to a durable, enforced governance system is an Acquisition-ladder step
 ## Demotion Triggers
 
 - Emitted scaffolds are disposable contracts: when the host broker, policy engine, or effect model changes, regenerate from the Artifact Set rather than patching a drifted copy.
-- Pack-level demotion (zero recurrence after the next checkpoint, or a host that ships an equivalent enforced four-power governance surface absorbing the artifact set) → fold this skill back into a reference section of `plans/agent-governance-four-power-concepts-2026-07-17.md` and retire the pack. Check the demotion triggers in `plans/agent-governance-scaffold-adoption-2026-07-17.md` before investing in this skill's outputs.
+- If the recurrence and size review finds the pack unused or still oversized without an adopted shrink, or a host absorbs the artifact set into an equivalent enforced four-power governance surface, fold it into `plans/agent-governance-four-power-concepts-2026-07-17.md` and retire it. Missing invocation evidence stays `unknown`, not zero. See `plans/agent-governance-scaffold-adoption-2026-07-17.md`.
 
 ## Examples
 

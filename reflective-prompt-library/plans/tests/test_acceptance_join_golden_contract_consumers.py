@@ -51,21 +51,27 @@ def test_join_examples_contrast_double_definition_with_clean_mentions():
 
 
 
+def _ledger_rows(examples: str) -> list[dict]:
+    return [json.loads(line) for line in re.findall(r"^\{.*\}$", examples, re.M)]
+
+
 def test_golden_examples_carry_required_ledger_evidence_fields():
-    """F13: every canonical JSONL row has completion, reason, scorer id+rev."""
-    examples = _read(GOLDEN_EXAMPLES)
-    rows = [
-        json.loads(line)
-        for line in re.findall(r"^\{.*\}$", examples, re.M)
-    ]
+    """F13: consume every ledger row, including unscored arms."""
+    rows = _ledger_rows(_read(GOLDEN_EXAMPLES))
     assert len(rows) >= 3, "need completed pair rows plus a censored row"
     for row in rows:
         for field in (
             "task_id", "arm", "candidate_sha256", "score",
-            "completion", "status_reason",
-            "scorer_executable", "scorer_revision",
+            "requested_model", "answering_model", "agent", "agent_version",
+            "completion", "status_reason", "judge_backed", "arm_order", "observed_at",
+            "scorer_executable", "scorer_revision", "semantic_scorer_person", "caps",
         ):
             assert field in row, (field, row.get("task_id"), row.get("arm"))
+        assert row["requested_model"] and row["answering_model"]
+        caps = row["caps"]
+        assert caps["timeout_s"] > 0
+        for resource in ("cpu_cores", "memory_mib"):
+            assert 0 < caps["guaranteed"][resource] <= caps["hard"][resource]
         assert row["completion"] in {"completed", "censored", "incomplete"}
         assert row["status_reason"], (row["task_id"], row["arm"])
         assert row["scorer_executable"] and row["scorer_revision"]
@@ -78,7 +84,47 @@ def test_golden_examples_carry_required_ledger_evidence_fields():
     for row in completed:
         assert isinstance(row["score"], int), (row["task_id"], row["arm"])
     # The semantic scorer stays a separately named role on structural rows.
-    assert all("semantic_scorer_person" in row for row in rows)
+    assert all(row["semantic_scorer_person"] is None for row in rows if not row["judge_backed"])
+
+
+def test_golden_service_deltas_do_not_credit_fallback_or_unidentified_answers():
+    """Reconcile the worked report with the service receipts, not the CLI's model flag."""
+    example = _read(GOLDEN_EXAMPLES).split("## Example 2", 1)[0]
+    pairs = {}
+    for row in _ledger_rows(example):
+        pair = pairs.setdefault(row["task_id"], {})
+        assert row["arm"] not in pair
+        pair[row["arm"]] = row
+
+    expected = {}
+    cases = set()
+    for task, pair in pairs.items():
+        assert pair.keys() == {"C", "T"}
+        control, treatment = pair["C"], pair["T"]
+        assert control["caps"] == treatment["caps"]
+        if any(row["score"] is None for row in pair.values()):
+            cases.add("unscored")
+            continue
+        delta = treatment["score"] - control["score"]
+        requested = {row["requested_model"] for row in pair.values()}
+        answered = {row["answering_model"] for row in pair.values()}
+        assert requested == {"model-a"}
+        if "unknown" in answered:
+            cases.add("unknown")
+        elif answered != requested:
+            cases.add("fallback")
+        else:
+            cases.add("confirmed")
+        expected[task] = (f"{delta:+d}", f"{delta:+d}" if answered == requested else "—")
+
+    reported = {}
+    for line in example.splitlines():
+        if line.startswith("| B"):
+            task, service, confirmed, _ = (cell.strip() for cell in line.split("|")[1:-1])
+            assert task not in reported
+            reported[task] = (service, confirmed)
+    assert cases == {"confirmed", "fallback", "unknown", "unscored"}
+    assert reported == expected
 
 
 def test_golden_contract_names_null_means_unscored_not_zero():

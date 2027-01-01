@@ -1,6 +1,6 @@
 ---
 name: golden-benchmark-runner
-description: Use to run a baseline-vs-skill comparison over the golden benchmark tasks — each task runs twice (bare prompt vs prompt+skill layer) with deterministic structural scoring, an optional declared-but-not-required LLM-judge slot, and a results ledger carrying per-task deltas plus confound notes.
+description: Use to run a baseline-vs-skill comparison over the golden benchmark tasks — each task runs twice (bare prompt vs prompt+skill layer) with deterministic structural scoring, an optional declared-but-not-required LLM-judge slot, and a results ledger carrying per-task deltas plus confound notes. For label-stripped blinded scorer extraction, pair with arm-blinded-eval-harness.
 license: MIT
 compatibility: Requires plans/benchmark_tasks.py corpus (or equivalent task set) and an AGENT_CMD runner; verdicts are directional/stable/composite vocabulary — never proves-at-n=1.
 metadata:
@@ -29,12 +29,12 @@ Turn "did the skill layer help?" into a bounded, provider-neutral, locally-runna
 
 1. Task subset (default: all 24; verification self-run: 2 tasks).
 2. `AGENT_CMD` template + prompt-passing convention; `JUDGE_CMD` + rubric (optional).
-3. Caps envelope: per-invocation timeout, max tasks, total spend; named approver.
+3. Caps envelope: per-invocation timeout, max tasks, total spend, and (for compute- or container-bound tasks) matched guaranteed vs hard CPU/memory limits; named approver.
 4. Scorer scripts for selected tasks (stdlib-only, deterministic).
 
 ### Methods
 
-1. **Task source reuse.** Import `BenchmarkSet` from `plans/benchmark_tasks.py` (24 golden tasks across 9 skills) — never duplicate the task list. The CI fixture-shape validator (`plans/validate_benchmark_fixture.py`) stays the CI gate; this runner is local-only and never runs in CI.
+1. **Task source reuse.** Import `BenchmarkSet` from `plans/benchmark_tasks.py` (24 golden tasks across 9 skills) in a TeaPrompt checkout (or import the host's canonical task corpus when installed standalone) — never duplicate the task list. The CI fixture-shape validator (`plans/validate_benchmark_fixture.py`) stays the CI gate; this runner is local-only and never runs in CI.
 2. **Paired arms.** For each selected task, run arm C (control: bare prompt) and arm T (treatment: prompt + skill layer) against the same frozen fixture snapshot. Declare the exact treatment artifact and revision/hash, full text versus named excerpt, delivery slot, and composition rule in the run report; fix that rule and any task-to-skill mapping before the run. Control omits only that declared layer; all other setup stays matched. Alternate arm order per task (A: control-first; B: treatment-first), fresh contexts per invocation.
 3. **Provider-neutral transport.** The agent under test is a shell template from `AGENT_CMD` (env), with a declared prompt-passing convention (`{prompt_file}` placeholder; stdin vs argv spelled out per provider). Bounded caps: per-invocation timeout, max task count, total spend envelope; human run/cost approval precedes any metered invocation.
 4. **Deterministic structural scoring first.** Per-task scorer registry (`task id → scorer script`, e.g. arithmetic assertions like fixture `A-code/oracle.py`, required-section + substance checks like fixture `B-content/oracle.py`). Respect task-declared value types at the final scoring consumer, not just admission: an integer oracle rejects booleans and floats even when numeric equality holds. Functional correctness of executable candidates needs independently protected host-oracle results bound to the candidate hash and scorer executable/revision; candidate-authored `ok`, expected answers or error text are not that evidence. Tasks with no scorer get a generic structural heuristic (acceptance-criteria heading/keyword presence, after `plans/eval_harness.py` rubric style) and are marked `structural-heuristic-only`.
@@ -45,12 +45,13 @@ Turn "did the skill layer help?" into a bounded, provider-neutral, locally-runna
 
 ### Output
 
-- Results ledger (JSONL, one row per task-arm): task id, arm, agent identity + version, candidate hash, score (`null` when unscored — censored, incomplete, or oracle-side error — never a zero-score loss), `completion` (`completed` | `censored` | `incomplete`) plus `status_reason` (`scorer-verdict`, `cap-exhausted`, `oracle-error`, `hold-no-dispatch`, …), scorer executable path plus `scorer_revision` content hash (the pinned deterministic oracle; `semantic_scorer_person` is a separately named human role and stays `null` on structural rows), judge-backing flag, arm order, observed_at, caps envelope. Plus allocated/completed/censored pair totals, a per-task delta table for complete scorable pairs only, the declared treatment construction, and a confound block on every reported effect.
+- Results ledger (JSONL, one row per task-arm): task id, arm, `requested_model` + service-reported `answering_model` (`unknown` when omitted; never copy the request), agent identity + version, candidate hash, score (`null` when unscored — censored, incomplete, or oracle-side error — never a zero-score loss), `completion` (`completed` | `censored` | `incomplete`) plus `status_reason` (`scorer-verdict`, `cap-exhausted`, `oom-or-resource-limit`, `oracle-error`, `hold-no-dispatch`, …), scorer executable path plus `scorer_revision` content hash (the pinned deterministic oracle; `semantic_scorer_person` is a separately named human role and stays `null` on structural rows), judge-backing flag, arm order, observed_at, caps envelope (guaranteed vs hard CPU/memory limits separate from wall-clock timeout; when reporting cost, compute `cost per accepted task` across all attempts, retries, and review — undefined when zero tasks are accepted).
+- Report allocated, completed and censored/incomplete pair totals. Show service deltas for complete scorable pairs only. For the requested-model comparison, both arms must request the same model and both receipts must confirm it. Keep fallback and unidentified answers in service results, not in confirmed pairs. Include treatment construction and confounds with every reported effect.
 - Verdict vocabulary: `directional` (single run per arm), `stable` (repeated runs agree), `composite` (arms differ in more than guidance — see confounds). No `proves` language at n=1.
 
 ### Never
 
-- Never duplicate the benchmark task list — import it from `plans/benchmark_tasks.py`.
+- Never duplicate the benchmark task list — import it from `plans/benchmark_tasks.py` in a TeaPrompt checkout (or the host's canonical task corpus when installed standalone).
 - Never run this runner in CI, and never present it as a CI gate or leaderboard; it is local-only.
 - Never report a composite measurement (arms differing in model, setup, or extraction) as an isolated skill effect — relabel `composite` or re-run with matched arms.
 - Never claim `proves`, and never claim stability from a single run per arm — one run per arm is `directional` only.
@@ -62,6 +63,8 @@ Turn "did the skill layer help?" into a bounded, provider-neutral, locally-runna
 - Never treat the `cat`-stub self-run as evidence of model utility — it verifies harness mechanics only.
 - Never report a delta inside the declared noise floor as improvement — within-noise is not a demonstrated effect.
 - Never cite a selection-validation score as a reportable final gain — selection and final measurements are separate populations; a final claim needs untouched final data.
+- Never credit a model for a pass when the service fell back to a different model or omitted answering-model identity — separate service totals from confirmed-model-matched pairs.
+- Never treat a higher aggregate score or pass rate as net improvement when per-case false passes rise or previously passing / sibling cases regress; inspect per-case regressions alongside the total.
 
 ### Escalation
 
@@ -99,6 +102,7 @@ Turn "did the skill layer help?" into a bounded, provider-neutral, locally-runna
 - Structural scorers check form and frozen assertions, not semantic quality; the LLM-judge slot is declared but unvalidated, and same-model judging is one epistemic channel, not independent verification.
 - The `cat`-stub self-run verifies harness mechanics only; it says nothing about model utility.
 - Research-category tasks (e.g. `B005`) have no deterministic oracle; they are `judge-backed` or excluded, never structurally scored.
+- Forcing the skill into arm T measures post-selection execution, not automatic skill selection; bundle-level deltas cannot attribute effects to individual clauses, and routine-task averages never justify retiring rarely triggered safety controls.
 
 ## Demotion Triggers
 
@@ -113,8 +117,8 @@ Companion examples live at `<skills-root>/examples/golden-benchmark-runner.examp
 
 *Provenance: TeaPrompt source-repository paths (`reflective-prompt-library/`), not runtime dependencies — the installed skill is self-contained.*
 
-- `reflective-prompt-library/plans/benchmark_tasks.py` (24 golden tasks; fixture generator)
-- `reflective-prompt-library/plans/eval_harness.py` (deterministic rubric-scoring precedent)
-- `reflective-prompt-library/plans/QUALITY_GATES_SUMMARY.md` (§7: fixture-gated benchmark set)
-- `reflective-prompt-library/plans/runtime-skills-task001-ticket-2026-10-06.md` (TASK-005 pilot arms and confounds)
-- `reflective-prompt-library/plans/validate_benchmark_fixture.py` (CI fixture-shape gate this runner never replaces)
+- `plans/benchmark_tasks.py` (24 golden tasks; fixture generator)
+- `plans/eval_harness.py` (deterministic rubric-scoring precedent)
+- `plans/QUALITY_GATES_SUMMARY.md` (§7: fixture-gated benchmark set)
+- `plans/runtime-skills-task001-ticket-2026-10-06.md` (TASK-005 pilot arms and confounds)
+- `plans/validate_benchmark_fixture.py` (CI fixture-shape gate this runner never replaces)

@@ -33,6 +33,7 @@ Skill 契約語言：
 - **重複性且有客觀判定** → 主 workflow + `verifier/test` artifact（Acquisition L3）— 除非需要 prompt 做不到的保證，才升級到 runner。
 - **文件修訂不是審查** → `reflective-implement` — 依驗收標準修訂 repo 內文件或內容；僅評論仍走 `reflective-review`。
 - **原型／spike（標準邊做邊浮現）** → 先 `reflective-brief` — 把 spike 定義成可證偽的問題加上 timebox，再以可拋棄產物標記走 `reflective-implement`；方向穩定後才進 `reflective-spec-plan`。
+- **既有計畫／規格審查（R13）** → `reflective-review` — 以審查動詞針對既有 spec、plan、PRD 或 roadmap 的請求走審查；撰寫、落地實作、目錄查詢、最小化詞彙與正式環境／安全風險仍維持各自路由。
 
 ## `reflective-dispatch`
 
@@ -104,8 +105,9 @@ L1 快速路徑：
 
 ## `reflective-implement`
 
-觸發提示：
+何時用：
 
+- 要實作、除錯、重構並驗證
 - 「在 repo 實作這個變更。」
 - 「實作已核准 spec 到 repository。」
 - 「把已核准的規格寫進 repo。」
@@ -118,10 +120,6 @@ L1 快速路徑：
 - 「持續修到 test/auth 的每個測試都通過。」
 - 「寫一個 bash 迴圈，重跑 agent 直到 verifier 通過。」
 - 「一直改到整包測試都變綠。」
-
-何時用：
-
-- 要實作、除錯、重構並驗證
 
 Minimality 訊號掃描（skill 內建）：
 
@@ -231,13 +229,13 @@ Minimality 訊號掃描（skill 內建）：
 
 ## 領域包（host 直接呼叫；不屬於核心路由）
 
-- **可執行的一次性流程腳本** → `flow-control-generator` — 串接、pipeline、fan-out、把 agent CLI 步驟編排成腳本；純工作流程設計（不產腳本）仍走 `reflective-spec-plan`。
+- **可執行的一次性流程腳本** → `flow-control-generator` — 串接、pipeline、fan-out、DAG、把 agent CLI 步驟編排成腳本；純工作流程設計（不產腳本）仍走 `reflective-spec-plan`。
 - **可執行的迴圈腳本** → `flow-loop-harness` — loop until、ralph、fix-until-green 搭配外部驗證器；若要的是主要工作流程上的 repo 內 `verifier/test` 產物，走上方的 Acquisition L3 速查。
 - **為會產生外部效果的 agent 產生治理骨架** → `agent-governance-scaffold` — 分離提案／授權／效果／驗收四權、capability token、broker 收據、以租約為鍵的效果預算、憲法路徑；產出 host 執行的契約，本身不強制執行；高風險工件仍走 `reflective-risk`。
 - **在治理之下端到端交付（軟體工廠／AI 原生 SDLC）** → `governed-delivery` — 自主或無人值守的交付執行，含閘門序列、oracle 清單、任務封包、失敗特徵退出、去相關驗證、證據帳本與具名驗收；產出 host 執行的交付契約組，本身不強制執行；副作用仍先走 `reflective-risk`。
 - **為產品 repo 產生 agent 可驅動的驗證介面** → `verification-map-generator` — 在產品 repo 內產出 VERIFY.md + features/ 地圖 + 可選的鎖定驗收規格，讓全新 agent 能驗證並分類失敗（產品回歸／文件漂移／規格或 oracle 錯誤／harness 故障）；不是迴圈腳本（`flow-loop-harness`）也不是無碼測試計畫（`reflective-spec-plan`）。
 - **以 headless 方式呼叫指定的 agent CLI** → `headless-agent-cli-contract` — 先做零成本清點探針，再產出各 provider 的呼叫配方（prompt 傳輸方式、權限旗標、輸出隔離、需剝除的 side-channel）；無非互動模式時輸出 `BLOCKED`；絕不自動核准擴權旗標。
-- **需要盲測評分的 with/without-skill 試驗** → `arm-blinded-eval-harness` — 去標籤抽取、封存 arm 對照表、洩漏檢查、捨棄呼叫分冊記帳。
+- **需要盲測評分的 with/without-skill 試驗** → `arm-blinded-eval-harness` — 去除組別標籤、封存組別對照表、檢查洩漏、另記捨棄的呼叫。僅保證建構時的盲評設計；評分環境是否隔離、內容是否透露組別，須另行驗證。
 - **檢查 repo 的 REQ/AC 驗收面完整性** → `acceptance-join-validator` — 每個 ID 都對到鎖定的可執行檢查；純靜態，不執行。
 - **在基準任務集上比較有無使用 Skill 的結果** → `golden-benchmark-runner` — 成對評分並記錄干擾因素。每組只跑一次，只能看方向（`directional`）；重複結果一致才能稱為穩定（`stable`）。若連模型或環境也不同，須標為混合效果（`composite`），不能單獨歸因於技能。
 - **檢查分流紀錄是否符合 Router Output Contract** → `router-trace-linter` — 欄位齊全、信心程度可解析、降級或延後有理由（R5/R7）、高風險需要人工審查（R4）。通過只代表紀錄符合要求，不代表選對流程。

@@ -311,6 +311,16 @@ def test_boolean_exit_code_is_not_zero(monkeypatch, tmp_path: Path):
     assert first == "hold"
 
 
+def test_float_zero_exit_code_is_not_int_zero(monkeypatch, tmp_path: Path):
+    _workspace(monkeypatch, tmp_path)
+    checker = _write_checker(tmp_path)
+    required = ["sink_isolation"]
+    rows = [_evidence_row(tmp_path, "sink_isolation", exit_code=0.0)]
+    proc, first = _run(checker, _note(tmp_path, required, rows=rows), _binding(tmp_path, required), tmp_path)
+    assert proc.returncode == 4
+    assert first == "hold"
+
+
 def test_impossible_proof_label_is_hold(monkeypatch, tmp_path: Path):
     _workspace(monkeypatch, tmp_path)
     checker = _write_checker(tmp_path)

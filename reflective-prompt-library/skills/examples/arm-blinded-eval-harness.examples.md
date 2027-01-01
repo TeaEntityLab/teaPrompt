@@ -2,8 +2,9 @@
 
 Companion examples for the domain-pack skill. These show expected output
 shapes — blinded-dir layout, private scoring schedule, boundary refusals,
-ledger separation — not proof that a blinded pilot has run. By-construction
-guarantees only; zero observed blinded runs yet.
+ledger separation — not proof of scorer isolation or a skill effect. For the
+November 2026 text-only cohort and separate five-pair repair evaluation, see
+the skill's Honest Limits. A `floor` result still counts as observed use.
 
 ## Example 1 — Blinded extraction layout with private scoring schedule
 
@@ -163,7 +164,7 @@ Expected output shape (`results/run-note.json` fragment):
   "noise_floor_basis": "single-run caveat: no score difference claimed in this note",
   "failure_categorization": "no treatment attribution in this note",
   "selection_vs_final": "not-a-final-claim",
-  "disclosure": "by-construction blinding only; zero observed blinded runs yet"
+  "disclosure": "By-construction blinding only; verify scorer isolation and candidate content separately."
 }
 ```
 

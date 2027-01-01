@@ -111,8 +111,6 @@ Companion examples live in the installed `<skills-root>/examples/reflective-brie
 
 ## Prompt Sources
 
-Use these library prompts for exact wording when needed:
-
 *Provenance: TeaPrompt source-repository paths (`reflective-prompt-library/`), not runtime dependencies — the installed skill is self-contained.*
 
 - `00-core/core-short.md`

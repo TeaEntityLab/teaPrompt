@@ -32,6 +32,7 @@ Boundary quick cues (ROUTE-002 holdout + ROUTE-003 adversarial):
 - **Recurring deterministic check** → primary workflow + `verifier/test` artifact (Acquisition L3) — do not jump to a runner unless a prompt-impossible guarantee is required.
 - **Doc edit not review** → `reflective-implement` — revising repository documents or content against acceptance criteria; critique-only stays `reflective-review`.
 - **Prototype/spike (criteria emerge by building)** → `reflective-brief` first — frame the spike as a falsifiable question plus a timebox, then `reflective-implement` with a disposable-artifact label; full `reflective-spec-plan` waits until the direction sticks.
+- **Existing-plan review (R13)** → `reflective-review` — a review verb opening on an existing spec, plan, PRD, or roadmap routes to review of that artifact; authoring, repository delivery, catalog questions, minimality vocabulary, and production/security hazards keep their own routes.
 
 ## `reflective-dispatch`
 
@@ -237,7 +238,7 @@ When uncertain and low-risk:
 
 ## Domain packs (host-invoked; not core routing)
 
-- **Runnable one-pass flow script** → `flow-control-generator` — chain, pipeline, fan-out, orchestrate agent CLI steps as a script; not plan-only workflow design (`reflective-spec-plan`).
+- **Runnable one-pass flow script** → `flow-control-generator` — chain, pipeline, fan-out, DAG, orchestrate agent CLI steps as a script; not plan-only workflow design (`reflective-spec-plan`).
 - **Runnable loop script** → `flow-loop-harness` — loop until, ralph, fix-until-green with external verifier; not an in-repo `verifier/test` artifact on the primary workflow (Acquisition L3 quick cue above).
 - **Governance scaffolding for an effect-producing agent** → `agent-governance-scaffold` — split proposal/authorization/effect/acceptance authority, capability tokens, broker receipts, lease-keyed effect budgets, constitutional paths; emits host-run contracts, does not enforce them; high-risk artifacts still gate through `reflective-risk`.
 - **Deliver end-to-end under governance (Software Factory / AI-native SDLC)** → `governed-delivery` — autonomous or unattended delivery run with a gate sequence, oracle manifest, task packet, failure-signature exits, decorrelated verification, evidence ledger, and named acceptance; emits a host-run delivery contract set, does not enforce it; side effects still gate through `reflective-risk`.

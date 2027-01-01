@@ -4,47 +4,53 @@ Companion examples for the domain-pack skill. These show expected ledger,
 delta-table, and verdict shapes with confound labeling — not proof that a
 skill effect was measured.
 
-## Example 1 — Paired run with structural scorers (A-code shape)
+## Example 1 — Service scores vs confirmed model scores
 
 Input:
 
 ```text
-Run the golden comparison on 2 tasks with AGENT_CMD="run-agent --model <model> --prompt-file {prompt_file}", per-invocation timeout 120s, max 4 invocations, approver named.
+Compare four container tasks with AGENT_CMD="run-agent --model model-a --prompt-file {prompt_file}". Approved caps: 8 invocations, 120s each, $10 total. Each arm has 1 CPU and 512 MiB guaranteed, with hard limits of 2 CPUs and 1024 MiB.
 ```
 
-Expected output shape (all required ledger fields; F13: completion/censoring
-status plus reason, pinned scorer identity plus revision, null-means-unscored):
+Illustrative service receipts: B002/T exhausted its time cap without reporting
+a model. B004/T fell back to `model-b`. B006/T succeeded without reporting a
+model. All other receipts confirm `model-a`. Agent identity is not evidence
+of which model answered.
+
+Expected output shape (all required ledger fields; hashes and UTC times abbreviated):
 
 ```jsonl
-{"task_id": "B001", "arm": "C", "agent": "<agent-id>", "agent_version": "<version>", "candidate_sha256": "<hash>", "score": 0, "completion": "completed", "status_reason": "scorer-verdict", "scorer_executable": "fixtures/B001/oracle.py", "scorer_revision": "<sha256-of-oracle>", "semantic_scorer_person": null, "judge_backed": false, "arm_order": "control-first", "observed_at": "<utc>", "caps": {"timeout_s": 120, "max_tasks": 2, "spend": "<envelope>"}}
-{"task_id": "B001", "arm": "T", "agent": "<agent-id>", "agent_version": "<version>", "candidate_sha256": "<hash>", "score": 100, "completion": "completed", "status_reason": "scorer-verdict", "scorer_executable": "fixtures/B001/oracle.py", "scorer_revision": "<sha256-of-oracle>", "semantic_scorer_person": null, "judge_backed": false, "arm_order": "control-first", "observed_at": "<utc>", "caps": {"timeout_s": 120, "max_tasks": 2, "spend": "<envelope>"}}
+{"task_id":"B001","arm":"C","requested_model":"model-a","answering_model":"model-a","agent":"runner","agent_version":"1","candidate_sha256":"<c1>","score":0,"completion":"completed","status_reason":"scorer-verdict","scorer_executable":"fixtures/B001/oracle.py","scorer_revision":"<s1>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"control-first","observed_at":"<t1>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
+{"task_id":"B001","arm":"T","requested_model":"model-a","answering_model":"model-a","agent":"runner","agent_version":"1","candidate_sha256":"<treatment1>","score":100,"completion":"completed","status_reason":"scorer-verdict","scorer_executable":"fixtures/B001/oracle.py","scorer_revision":"<s1>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"control-first","observed_at":"<t2>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
+{"task_id":"B002","arm":"T","requested_model":"model-a","answering_model":"unknown","agent":"runner","agent_version":"1","candidate_sha256":null,"score":null,"completion":"censored","status_reason":"cap-exhausted","scorer_executable":"fixtures/B002/oracle.py","scorer_revision":"<s2>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"treatment-first","observed_at":"<t3>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
+{"task_id":"B002","arm":"C","requested_model":"model-a","answering_model":"model-a","agent":"runner","agent_version":"1","candidate_sha256":"<c2>","score":100,"completion":"completed","status_reason":"scorer-verdict","scorer_executable":"fixtures/B002/oracle.py","scorer_revision":"<s2>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"treatment-first","observed_at":"<t4>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
+{"task_id":"B004","arm":"C","requested_model":"model-a","answering_model":"model-a","agent":"runner","agent_version":"1","candidate_sha256":"<c4>","score":0,"completion":"completed","status_reason":"scorer-verdict","scorer_executable":"fixtures/B004/oracle.py","scorer_revision":"<s4>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"control-first","observed_at":"<t5>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
+{"task_id":"B004","arm":"T","requested_model":"model-a","answering_model":"model-b","agent":"runner","agent_version":"1","candidate_sha256":"<treatment4>","score":100,"completion":"completed","status_reason":"scorer-verdict","scorer_executable":"fixtures/B004/oracle.py","scorer_revision":"<s4>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"control-first","observed_at":"<t6>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
+{"task_id":"B006","arm":"T","requested_model":"model-a","answering_model":"unknown","agent":"runner","agent_version":"1","candidate_sha256":"<treatment6>","score":100,"completion":"completed","status_reason":"scorer-verdict","scorer_executable":"fixtures/B006/oracle.py","scorer_revision":"<s6>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"treatment-first","observed_at":"<t7>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
+{"task_id":"B006","arm":"C","requested_model":"model-a","answering_model":"model-a","agent":"runner","agent_version":"1","candidate_sha256":"<c6>","score":0,"completion":"completed","status_reason":"scorer-verdict","scorer_executable":"fixtures/B006/oracle.py","scorer_revision":"<s6>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"treatment-first","observed_at":"<t8>","caps":{"timeout_s":120,"max_tasks":4,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
 ```
 
-Field semantics: `score: null` means unscored (censored, incomplete, or
-oracle-side error) — never a zero-score loss. `completion` is
-`completed` | `censored` | `incomplete`; `status_reason` names the cause
-(`scorer-verdict`, `cap-exhausted`, `oracle-error`, `hold-no-dispatch`, …).
-`scorer_executable` plus `scorer_revision` (content hash of the executed
-oracle script) is the pinned deterministic scorer; `semantic_scorer_person`
-is a separately named human role and stays `null` on structural rows. A
-representative censored row:
-
-```jsonl
-{"task_id": "B002", "arm": "T", "agent": "<agent-id>", "agent_version": "<version>", "candidate_sha256": "<hash>", "score": null, "completion": "censored", "status_reason": "cap-exhausted", "scorer_executable": "fixtures/B002/oracle.py", "scorer_revision": "<sha256-of-oracle>", "semantic_scorer_person": null, "judge_backed": false, "arm_order": "treatment-first", "observed_at": "<utc>", "caps": {"timeout_s": 120, "max_tasks": 2, "spend": "<envelope>"}}
-```
-
-Censored rows keep their allocation, contribute `score: null`, and never
-enter the delta table.
+`score: null` means unscored, never a zero-score loss. Pair B002 stays in
+the allocation ledger but not the delta table. `scorer_executable` plus
+`scorer_revision` pins the deterministic oracle; `semantic_scorer_person`
+is a separate human role and stays `null` on structural rows.
 
 ```markdown
 ## Delta table (T − C)
-- B001: raw structural difference +100 (scorer fixtures/B001/oracle.py @ <sha256-of-oracle>) — withheld as a skill-effect claim
+Four pairs allocated, three complete, one censored. Only one complete pair
+has two receipts confirming the requested model.
+
+| Task | Service Δ | Confirmed model-a Δ | Evidence |
+| --- | --- | --- | --- |
+| B001 | +100 | +100 | Both receipts confirm model-a |
+| B004 | +100 | — | Fallback; composite |
+| B006 | +100 | — | Answering model unknown |
 
 ## Treatment construction
-- artifact: `<skills-root>/reflective-brief/SKILL.md`, revision/hash pinned in the run manifest
+- artifacts: `reflective-implement` for B001/B002, `reflective-review` for B004, `reflective-brief` for B006; each `<skills-root>/<skill>/SKILL.md` revision and hash pinned in the run manifest
 - payload: full skill text; delivery slot: user prompt
 - composition: base task text, newline, then skill text; control receives only the base text
-- task-to-skill mapping and composition rule fixed before either arm runs; model, CLI, fixture, and caps matched
+- task-to-skill mapping and composition rule fixed before either arm runs; requested model, CLI, fixture and caps matched within each pair
 
 ## Measurement preflight
 - noise_floor_basis: single-run caveat (one run per arm; no repeated-baseline spread)
@@ -52,14 +58,13 @@ enter the delta table.
 - selection_vs_final: not-a-final-claim (this score was not an untouched final evaluation)
 
 ## Confounds
-- single run per arm → verdict `directional`, not stable, never `proves`
+- single run per arm → at most `directional`, not stable, never `proves`; B004 is `composite`, B006 cannot establish a model match
 - scorer extraction not arm-blinded (recorded; blind on repeat)
 ```
 
-The scorer passed its check first: it fails the broken fixture
-(`return a - b`) and passes the fixed fixture (`return a + b`).
-The ledger may record the raw scores. It may not call +100 an improvement:
-a delta with an unresolved failure categorization is a measurement misreport.
+Each task's scorer must reject its broken fixture and pass its fixed fixture
+before scoring. Even for B001, the +100 is a raw difference, not an improvement
+claim: the model match does not resolve the other confounds.
 
 ## Example 2 — Composite arms must be relabeled, not reported as skill effect
 
@@ -133,11 +138,11 @@ Report three allocated pairs, one completed comparison and two
 censored/incomplete comparisons. B002/B003 stay in the allocation ledger;
 neither becomes a zero-score loss or disappears from accounting. Discards and
 the separately reported preflight-hold fixture remain outside this population.
-Representative censored rows (both `score: null`, never zero):
+For a censored row see B002/T in Example 1. Here B003/T has a confirmed
+model but no valid score; confirmation alone does not make a pair scorable.
 
 ```jsonl
-{"task_id": "B002", "arm": "T", "agent": "<agent-id>", "agent_version": "<version>", "candidate_sha256": "<hash>", "score": null, "completion": "censored", "status_reason": "cap-exhausted", "scorer_executable": "fixtures/B002/oracle.py", "scorer_revision": "<sha256-of-oracle>", "semantic_scorer_person": null, "judge_backed": false, "arm_order": "treatment-first", "observed_at": "<utc>", "caps": {"timeout_s": 120, "max_tasks": 2, "spend": "<envelope>"}}
-{"task_id": "B003", "arm": "T", "agent": "<agent-id>", "agent_version": "<version>", "candidate_sha256": "<hash>", "score": null, "completion": "incomplete", "status_reason": "oracle-error", "scorer_executable": "fixtures/B003/oracle.py", "scorer_revision": "<sha256-of-oracle>", "semantic_scorer_person": null, "judge_backed": false, "arm_order": "treatment-first", "observed_at": "<utc>", "caps": {"timeout_s": 120, "max_tasks": 2, "spend": "<envelope>"}}
+{"task_id":"B003","arm":"T","requested_model":"model-a","answering_model":"model-a","agent":"runner","agent_version":"1","candidate_sha256":"<treatment3>","score":null,"completion":"incomplete","status_reason":"oracle-error","scorer_executable":"fixtures/B003/oracle.py","scorer_revision":"<s3>","semantic_scorer_person":null,"judge_backed":false,"arm_order":"control-first","observed_at":"<utc>","caps":{"timeout_s":120,"max_tasks":3,"spend":10,"guaranteed":{"cpu_cores":1,"memory_mib":512},"hard":{"cpu_cores":2,"memory_mib":1024}}}
 ```
 
 For a protected executable result, a candidate exception containing “budget”

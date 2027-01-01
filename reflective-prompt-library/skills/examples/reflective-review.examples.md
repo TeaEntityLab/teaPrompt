@@ -2,53 +2,60 @@
 
 ## Example 1 (End-to-End Worked Review)
 
-Input (fictional diff and evidence packet):
+Input (fictional evidence packet):
 
 ```text
 Review revision a1b2c3d against the acceptance criteria: reject expired or expiry-less session tokens and preserve backward-compatible /v1/profile responses.
 PR note: "Updated auth middleware to reject expired JWTs, verified all edge cases pass, and confirmed 40% p99 latency drop per benchmark report."
-Diff excerpt summary: verify_token rejects an expired timestamp when present but accepts a missing expiry.
-CI receipt: tests/test_auth.py::test_expired_token passed on a1b2c3d. The packet contains no omitted-expiry or profile-compatibility test.
-Benchmark evidence: vendor microbenchmark on synthetic single-key payloads; no measurement on a1b2c3d.
+Probe log on a1b2c3d, otherwise valid tokens: expired exp -> rejected; missing exp -> accepted.
+CI receipt on a1b2c3d: tests/test_auth.py::test_expired_token PASSED (past timestamp).
+Benchmark excerpt: vendor reports 40% lower p99 on synthetic single-key payloads.
+No baseline revision, profile comparison, profile test receipt or branch benchmark supplied.
 ```
 
 Expected output:
 
 ```markdown
 Mode: Code Review (secondary: AI Output / Evidence Review)
-Verification channels: static diff review and supplied fixture test receipt; no independent local benchmark.
+Verification channels: supplied probe log, CI receipt and benchmark excerpt. No independent reproduction or baseline comparison.
 
 ## Findings
-- `src/auth/middleware.py`:L44: High — `verify_token()` accepts a missing expiry, violating the expiry-required acceptance criterion.
-- `PR note` claim ("40% p99 latency drop per benchmark report"): Medium — Four-Dimension evidence failure (**Attribution/Process** + **Extrapolation**): the cited 40% figure comes from an unverified vendor microbenchmark on synthetic single-key payloads, with no local load-test run on this branch.
-- `tests/test_auth.py`:L88: Medium — `test_expired_token` covers past timestamps only; missing test for omitted `exp` claim and `/v1/profile` schema compatibility.
+- High [origin unknown — no baseline] — `a1b2c3d` accepts an otherwise valid token without `exp`. This fails acceptance regardless of when it began.
+- Medium [origin unknown — no prior report] — the PR note attributes a vendor's 40% p99 result to this revision. Neither the measurement process nor the workload supports that extrapolation.
+- Medium [origin unknown — no baseline] — the packet does not establish `/v1/profile` compatibility. Missing evidence does not show that a test was never run.
 
 ### Claims Ledger
 | Claim | Checked How | Status |
 | --- | --- | --- |
-| Expired timestamp rejected | Reviewed `src/auth/middleware.py:L40-L46` and the supplied passing expiry-test receipt for this revision | `verified` for that case |
-| All edge cases pass | The changed conditional accepts a missing expiry; the supplied test covers only expired timestamps | `refuted` |
-| 40% p99 latency drop | Checked cited vendor blog summary; no local benchmark artifact or branch measurement exists | `unverifiable` |
+| Expired timestamp rejected | Probe and passing CI receipt for a past timestamp on `a1b2c3d` | `verified` for that case |
+| All edge cases pass | The missing-expiry probe returned accepted | `refuted` |
+| 40% p99 latency drop on this revision | The supplied excerpt measures a vendor workload, not this revision | `unverifiable` |
+| `/v1/profile` remains backward compatible | Neither a response comparison nor a compatibility receipt was supplied | `unverifiable` |
 
 ## Traceability
 | Acceptance Criteria | Artifact Evidence | Test Evidence | Status |
 | --- | --- | --- | --- |
-| Reject expired or expiry-less session tokens | `src/auth/middleware.py:L40-L46` accepts a missing expiry | Supplied receipt covers past `exp` only | Fail |
-| Preserve `/v1/profile` backward compatibility | `src/routes/profile.py` untouched in diff | No `/v1/profile` regression test executed | Unverified |
+| Reject expired or expiry-less session tokens | Probe log: missing expiry accepted | CI receipt covers past `exp` only | Fail |
+| Preserve `/v1/profile` backward compatibility | No response comparison supplied | No compatibility receipt supplied | Unverified |
 
 ## Declined to Judge
-- OAuth2 refresh-token rotation schedule — outside this PR's session-validation acceptance criteria; owned by Security Architecture lead.
+- None. Profile compatibility was checked but could not be verified.
 
 ## Required Fixes
-1. Treat missing or non-numeric `exp` claims in `src/auth/middleware.py:L44` as invalid (`401 Unauthorized`), and add unit tests for missing `exp` and `/v1/profile` response shape.
-2. Remove the unverified "40% p99 latency drop" claim from the PR release note (or attach a reproducible branch benchmark artifact).
+1. Reject missing `exp`, supply a passing regression check and correct the PR note's edge-case claim.
+2. Provide evidence comparing `/v1/profile` responses against the supported contract.
+3. Remove the 40% claim or attach a reproducible benchmark for this revision.
 
 ## Decision
 **Request changes** (bound to commit `a1b2c3d`; re-review required after code/test changes).
 
 ## Residual Risks
-- Clock skew across auth nodes (e.g., ±30s leeway) is unspecified in the acceptance criteria and untested.
+- The packet does not establish behavior at the exact expiry boundary.
 ```
+
+Attribution control: if the same missing-expiry probe also passed the token on
+the baseline, the defect is `pre-existing`. If the baseline rejected it, the
+defect was `introduced by this change`. Neither result changes the current failure.
 
 ## Example 2
 

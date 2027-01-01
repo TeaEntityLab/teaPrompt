@@ -129,13 +129,15 @@ Activate this mode when the user asks to design tests from a requirement or spec
 2. Define the smallest sufficient test set, proportional to risk:
    - acceptance scenarios with `Given / When / Then / Expected / Failure Signal`
    - edge and boundary cases
-   - negative and permission-denial cases
+   - negative and permission-denial cases — exercise the actual caller, not just a helper. Pair a denial with a legitimate allowed control. Only for approval gates, hold before approval, release the same approved revision, and reject a substituted revision or wrong destination.
    - regression cases for existing behavior
    - adversarial, hidden-evaluation, or anti-cheating checks when relevant
 3. Separate observable behavior from implementation details so tests do not merely mirror the proposed code.
 4. Identify fixtures, environment assumptions, test doubles, and data boundaries without inventing unavailable values.
 5. Mark coverage gaps and unknowns explicitly. Define what result would falsify the requirement or reveal a false positive.
 6. Stop before production-code changes. Hand off executable test or implementation work to `reflective-implement`.
+
+Plan-level Oracle manifest: list every acceptance, invariant, and security oracle with its class (authoritative or developer), owner, host sealing precondition, and change protocol.
 
 Use this per-test template:
 
@@ -144,7 +146,6 @@ Use this per-test template:
 - Requirement:
 - Type: acceptance / edge / negative / regression / adversarial / hidden-evaluation / anti-cheating
 - Oracle class: authoritative (sealed during runs; changes need Human Review) / developer
-- Oracle manifest: list every acceptance, invariant, and security oracle with its class (authoritative or developer), owner, host sealing precondition, and change protocol.
 - Given:
 - When:
 - Then:

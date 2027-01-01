@@ -61,7 +61,7 @@ Use before:
 - Legal, medical, or financial high-stakes advice
 - Any workflow where untrusted external content can influence side-effectful tool actions
 - Agent-run results that can mutate canonical product state, or remote execution hosts that can access product or tenant data
-- Sending internal code, data, or evidence to external services or reviewers (data egress): redact secrets and identifiers first, send only the minimum evidence the question needs, and record a manifest of exactly what left the boundary (packet-handling lens: `04-agent/external-adoption-review.md` §2a in the TeaPrompt source repository)
+- Sending internal code, data, or evidence to external services or reviewers (data egress): redact secrets and identifiers first, send only the minimum evidence the question needs, and record a manifest of exactly what left the boundary (including earlier commits in an outgoing push) (packet-handling lens: `04-agent/external-adoption-review.md` §2a in the TeaPrompt source repository)
 
 ## Output
 
@@ -111,7 +111,7 @@ Use before:
 
 Record both before the dry-run; the host, not this prompt, isolates sinks and stops a run outside the envelope.
 
-Sink inventory: list every sink the task can reach — secrets, memory or skill promotion, permissions, deployment, outbound communication, money — and name the deterministic host gate or Human Review that fronts each.
+Sink inventory: list every sink the task can reach — secrets, memory or skill promotion, permissions, deployment, outbound communication, money — and name the deterministic host gate or Human Review that fronts each. State each limit as the forbidden effect covering every route that can produce it (blocking one tool or sandbox path does not confine the effect if another route still reaches the sink); verify a gate with an attempted-and-blocked probe paired with a legitimate allowed control, not merely an incident-free run.
 
 Unattended envelope: before any unattended run, record the pre-approved budget, the per-action pause list, and the kill conditions; a run outside the envelope stops.
 
@@ -145,3 +145,4 @@ Companion examples live in the installed `<skills-root>/examples/reflective-risk
 - `02-engineering/local-feedback.md`
 - `01-thinking/critical-thinking-check.md`
 - `04-agent/runtime-trust-boundary.md`
+- `04-agent/external-adoption-review.md`

@@ -41,9 +41,9 @@ Every agent CLI spells "run headlessly" differently, and guessing the spelling w
    - *Headless permission flags* — exact skip/approval flags needed so a non-interactive run does not stall on a prompt. For `agy` in `tool-using` mode the receipt prescribes an allow-rule under `permissions.allow` in `settings.json` (e.g. `command(<target>)`); the `--dangerously-skip-permissions` alternative is recorded but NEVER auto-selected — it requires explicit human approval per the `reflective-risk` boundary.
    - *Output-isolation flags* — flags separating proposal stdout from logs/stats (or, where none exist, the capture discipline: redirect stdout/stderr to separate files at the call site).
    - *Side-channels to strip* — provider-specific noise observed in receipts: `cursor-agent` stderr `claude-mem …` hook lines (side-path, not the proposal); `ollama` spinner glyphs (`⠙ ⠹ …`) and timing/stat block (`total duration: …`, `eval rate: …`) — channel varies run-to-run: 2026-10-06 run A put spinner+stats on **stdout**, run B put ANSI-wrapped spinner on **stderr** with stats absent entirely. Strip rules MUST cover both streams. TASK-005 B-control failed its oracle because stdout spinner pollution dropped the `## Next` heading form.
-   - *Known malformed spellings* — `devin -p -` treats the literal dash as the prompt text (observed malformed invocation, re-run; receipt kept in `evidence/task005/`). Never assume `-` means stdin for a CLI that defines its own prompt argv.
+   - *Known malformed spellings* — `devin -p -` treats the literal dash as the prompt text (observed malformed invocation, re-run; historical 2026-10-06 dry-run receipt in `evidence/task005/`). Never assume `-` means stdin for a CLI that defines its own prompt argv.
 3. **Blocking policy.** When the CLI lacks a non-interactive mode, or headless would require auto-approving destructive permissions, output `BLOCKED: <reason>` and stop. No pseudo-tty hacks, no expect-scripts, no silent `--dangerously-skip-permissions`. `agy` in the dry run is the reference case: headless auto-denied the `command` tool permission and produced no output — a provider policy, not a model failure; the correct outcome is a blocked receipt, not a retry with wider permissions.
-4. **Mode separation.** `read-only-proposal` recipes MUST NOT include tool-use permission flags and require a verified no-tool configuration at the pinned version; a prompt asking for no tools, workspace trust, or merely omitting force flags does not establish that boundary. If it is unverified, output `BLOCKED` before dispatch. `tool-using` recipes MUST name the human approval recorded before first unattended run (per flow-control-generator's Human Review Boundary) and the blast radius (host write-exclusions, egress stance).
+4. **Mode separation.** `read-only-proposal` recipes MUST NOT include tool-use permission flags and require a verified no-tool configuration at the pinned version; a prompt asking for no tools, workspace trust, or merely omitting force flags does not establish that boundary. If it is unverified, output `BLOCKED` before dispatch. Separate host-prevented local tools from server-side tools (which require stream-event detection rather than assumed OS-sandbox prevention). When nesting a CLI with its own built-in sandbox inside an outer OS sandbox, expect pre-inference launch failures; toggling the inner sandbox changes the host-context stratum. `tool-using` recipes MUST name the human approval recorded before first unattended run (per flow-control-generator's Human Review Boundary) and the blast radius (host write-exclusions, egress stance).
 
 ### Never
 
@@ -58,7 +58,7 @@ Every agent CLI spells "run headlessly" differently, and guessing the spelling w
 ### Output
 
 - One invocation recipe for the (`target_cli`, `mode`) pair: transport spelling, permission flags, output-isolation discipline, strip list, inventory evidence — or a `BLOCKED` verdict with reason.
-- For each qualified, authorized read-only proposal run, file raw receipts (stdout/stderr captured separately, exit code, artifact hashes) under the task's evidence dir. A blocked pair gets inventory evidence and the blocking reason, not a model call.
+- For each qualified, authorized read-only proposal run, file raw receipts (stdout/stderr captured separately, exit code, requested and service-reported answering model or `unknown` when omitted, artifact hashes) under the task's evidence dir. A blocked pair gets inventory evidence and the blocking reason, not a model call.
 
 ### Escalation
 
@@ -85,7 +85,7 @@ Before the recipe is handed to a host harness:
 
 ## Honest Limits
 
-- All provider invocations ran host-side: seatbelt denies the egress they need (even ollama's loopback), so every receipt is host-context evidence. A sandboxed *model* worker has zero evidence; containment claims scope to the stub worker.
+- In the 2026-10-06 dry run, all provider invocations ran host-side: seatbelt denies the egress they need (even ollama's loopback). In November 2026, local `sandbox-exec` profiles denied shell and localhost access. The WGS-X4b continuation denied workspace writes; the RFT-1 repair job allowed writes to its fixture. Provider egress stayed open; stream events detected server-side tool calls rather than preventing them. Fully egress-denied model workers remain unverified.
 - Treatment/control pilot arms differed in model *and* guidance (`devin swe-2-max` vs `ollama qwen2.5-coder:1.5b`) — composite effect only, n=1 per arm, directional.
 - Recipes pin observed versions; CLI flag drift invalidates a recipe until re-probed.
 - No recipe covers cost/latency envelopes: host-enforced caps stayed `UNKNOWN` (no budgeted model calls in the dry run) and remain a hard prerequisite before repeated or tool-using runs.

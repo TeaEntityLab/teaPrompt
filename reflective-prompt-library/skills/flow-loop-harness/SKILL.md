@@ -1,6 +1,6 @@
 ---
 name: flow-loop-harness
-description: Use when an agent must iterate until a condition is verified — fix-until-tests-pass, writer-critic refinement, backlog burn-down, ralph-style loops — over a host agent CLI in headless mode. It writes loop scripts whose stop conditions are external deterministic verifiers.
+description: Use when an agent must iterate until a condition is verified — fix-until-tests-pass, writer-critic refinement, backlog burn-down, ralph-style loops — over a host agent CLI in headless mode. It writes loop scripts whose stop conditions are external deterministic verifiers. For fixed one-pass flows or DAGs, use flow-control-generator.
 license: MIT
 compatibility: Requires a POSIX host with bash 3.2+ and a headless host agent CLI; git enables progress detection; unattended or side-effectful loop runs stay human-gated.
 metadata:
@@ -65,7 +65,7 @@ Every generated loop must contain all six parts:
 3. Ledger: append iteration, verifier result and progress. Fresh agent contexts read its bounded tail, not accumulated chat; append `RESUMED` on restart with a nonempty ledger.
 4. Progress detector: abort on equal content signals, not equal churn. Hash staged + unstaged binary diffs (including names/deletions) and untracked contents, excluding STATE. Outside git, disable detection and rely on caps.
 5. Permission boundary: human-reviewed least-privilege host flags (e.g. `--allowedTools` / permission mode). Host MUST exclude `checks/`, canonical `state/TASKS.canon` and `prompts/critic-rubric.md` as applicable from agent writes. Comments/copies do not enforce these exclusions.
-6. Exits: `0` verified done; `2` cap; `3` no progress, verify-fail stop, or worker failure; `4` blank agent command, missing/non-executable verifier, invalid cap, missing/unreadable canonical backlog, or selected-preflight failure; `5` raw worker exit 4 remapped away from the reserved configuration class. Callers must distinguish them.
+6. Exits: `0` verified done; `2` cap; `3` no progress, verify-fail stop, or worker failure; `4` blank agent command, missing/non-executable verifier, invalid cap, missing/unreadable canonical backlog, or selected-preflight failure; `5` raw worker exit 4 remapped away from the reserved configuration class in single-worker loops (Multi-Wave Fan-out remaps branch worker failures to branch failure, never preflight exit 4). Callers must distinguish them.
 
 Selected preflight gate (shared interface): `PREFLIGHT="${PREFLIGHT:-}"` names one executable file, never shell text. Empty preserves ordinary attended behavior and claims no runtime enforcement; a workflow requiring observed host preconditions must set it, and empty never means met. When set, every template checks executability before the first/each agent dispatch — including the zero-call already-converged/already-verified/backlog-empty path — invokes it with no shell (`"$PREFLIGHT"`, per-stage capture under `$STATE/preflight-<stage>.out`; `flow.log` holds one log line per check), and exits 4 before the verifier result is accepted, the final artifact is published, the backlog line is retired, or the satisfied queue retires — including under partial multi-wave policy. Gate output is point-in-time evidence, not enforcement proof; the host owns the gate, manifests, and write exclusions. There is no cancellation manager: killing the driver does not cancel in-flight agent/child processes (driver SIGTERM can leave a stand-in child alive in its own group; examine the process group and stop only coordinator-created groups), and absence of lifecycle evidence is unknown, not kill assurance.
 
@@ -81,7 +81,7 @@ travels with `SKILL.md` outside the TeaPrompt checkout. Menu:
 | Loop shape | Template section |
 | --- | --- |
 | Verify-gated fix loop | `## Template: Verify-Gated Fix Loop (bash)` |
-| Evaluator-optimizer / writer-critic | `## Template: Evaluator-Optimizer / Writer-Critic (bash)` (+ `### Deterministic companion check`) |
+| Evaluator-optimizer / writer-critic | `## Template: Evaluator-Optimizer / Writer-Critic (bash)` (+ `### Deterministic companion check (raise the ACCEPT floor)`) |
 | Task-ledger backlog | `## Template: Task-Ledger Backlog Loop (bash, ralph-style)` |
 | Multi-wave fan-out | `## Template: Multi-Wave Fan-out (bash)` |
 
@@ -101,10 +101,10 @@ Unattended: recorded approval of verifier, caps, host flags and blast radius. At
 
 1. Stub dry run: prove exits 0/2/3/4, including missing verifier/floor before calls, equal-churn content changes, true stalls and reused STATE with failed/empty branches. With `PREFLIGHT` unset the attended path is unchanged; with a failing/missing selected gate the script exits 4 before dispatch and before acceptance, including the zero-call already-done path and partial multi-wave tallies. This is rig-tier control-flow evidence, not production or host-enforcement proof.
 2. `bash -n` the script; run `shellcheck` when available.
-3. Confirm the verifier is committed and deterministic, every dispatch carries the shared `preflight()` gate before and after, and record the Anatomy #5 host permission mode.
+3. Confirm the verifier is committed and deterministic, every dispatch carries the shared `preflight()` gate before dispatch and before any acceptance, publish, or queue-retirement boundary, and record the Anatomy #5 host permission mode.
 4. Report dry-run evidence with the deliverable. A required-precondition workflow's run note names the selected `PREFLIGHT` executable; never imply an empty gate means met.
 
-Durable promotion requires fail-closed Acquisition L3 gates (`04-agent/artifact-promotion.md` §4), recurrence evidence and explicit human approval.
+Durable promotion requires fail-closed Acquisition L3 gates (prompt-injection authority boundary, supply-chain provenance, memory-write provenance; `04-agent/artifact-promotion.md` §4), recurrence evidence and explicit human approval.
 
 ## Host-Native Alternatives
 
@@ -112,7 +112,8 @@ Prefer host-native keep-working modes for transcript-judgeable, single-run, low-
 
 ## Demotion Triggers
 
-- Regenerate disposable scripts when verifier, host CLI or task shape changes; check pack demotion triggers (zero recurrence / host absorption) in `plans/agent-flow-control-research-2026-07-11.md`.
+- Regenerate disposable scripts when verifier, host CLI or task shape changes. Zero invocations after three months or repeated stub dry-run failures retire both flow packs; if the host enforces all templates natively, demote the loop pack first (`plans/agent-flow-control-research-2026-07-11.md`).
+- Missing invocation evidence stays `unknown`. The 2027-01-11 P6 review concerns merging the flow packs, not automatic retirement.
 
 ## Examples
 

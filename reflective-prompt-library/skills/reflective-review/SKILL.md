@@ -1,6 +1,6 @@
 ---
 name: reflective-review
-description: Use this to review code, diffs, specs, plans, AI outputs, articles, or decisions.
+description: Use this to review code, diffs, specs, plans, AI outputs, articles, or decisions for correctness, evidence quality, and trust boundaries without editing files. For production, security, or irreversible risk gating, route to reflective-risk.
 license: MIT
 metadata:
   risk_level: low
@@ -130,7 +130,7 @@ Prioritize findings by severity:
 
 Lead with findings. Include file and line references when available.
 
-An empty findings list is a valid result; never add a finding to make the review look thorough. Attribute each finding as introduced by the change or pre-existing; a pre-existing defect is reported, not charged to the change.
+An empty findings list is a valid result; never add a finding to make the review look thorough. Compare with the baseline before attributing a finding: `introduced by this change`, `pre-existing`, or `origin unknown` with the missing evidence. Report pre-existing defects without charging them to the change. Judge current acceptance separately from origin.
 
 ## Runtime Trust Boundary Checks
 

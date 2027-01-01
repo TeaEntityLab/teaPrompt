@@ -115,7 +115,7 @@ Choose the lowest strictness level that still controls risk:
 | `L5` | Long-running, multi-tool, resumable work | `reflective-spec-plan` (workflow mode) -> `reflective-implement` |
 | `L6` | Strategy/education/business framing | Domain lenses as overlays, not core execution |
 
-L3's `reflective-spec-plan` stage is for work that needs a plan artifact; a small, clear change routes directly to `reflective-implement` and may use its Small-Change Fast Path (cheatsheet cues: "Trivial fix not review", "Doc edit not review").
+Strictness L3's `reflective-spec-plan` stage is for work that needs a plan artifact; a small, clear change routes directly to `reflective-implement` and may use its Small-Change Fast Path (cheatsheet cues: "Trivial fix not review", "Doc edit not review").
 
 Escalate only when needed. De-escalate once risk is controlled.
 
@@ -180,3 +180,6 @@ Companion examples live in the installed `<skills-root>/examples/reflective-disp
 - `04-agent/runtime-trust-boundary.md`
 - `01-thinking/socratic-reviewer.md`
 - `02-engineering/task-start.md`
+- `04-agent/artifact-promotion.md`
+- `04-agent/workflow-acquisition.md`
+- `04-agent/external-adoption-review.md`

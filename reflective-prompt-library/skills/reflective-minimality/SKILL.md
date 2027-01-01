@@ -96,6 +96,7 @@ Minimal does not mean careless. Never simplify away:
 - One minimal runnable check for non-trivial logic.
 - A rule, guard, or check whose origin you cannot yet explain: before concluding it defends no invariant, look for the failure it was added for, and record what the search found beside the cut. If the search finds the originating failure, keep the rule; if it finds none, record that negative result and only then apply the ceremony test.
 - A hard stop, Human Review point, required evidence output, or ownership boundary in a prompt, rule, or governance artifact: a shorter text that drops one is a weakened control, not an improvement.
+- A check rejecting one known violation demonstrates sensitivity to that case (verify coverage and false positives separately); routine-task averages never justify retiring a rarely triggered safety or authorization control.
 
 Preserve the protection, not necessarily its original mechanism: an authorized replacement may supersede a failure-born rule only after a check against the originating failure demonstrates that the protection still holds. Link the replacement and its evidence to the original decision so retiring the old mechanism does not erase its rationale.
 
@@ -145,3 +146,5 @@ Companion examples live in the installed `<skills-root>/examples/reflective-mini
 - `02-engineering/code-reviewer.md`
 - `04-agent/runtime-trust-boundary.md`
 - `02-engineering/implementation-agent.md`
+- `04-agent/artifact-promotion.md`
+- `04-agent/external-adoption-review.md`

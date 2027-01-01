@@ -203,7 +203,7 @@ def test_quoted_confidence_passes_and_prose_still_fails():
 def test_dispatch_examples_are_not_false_positives():
     checker = _checker()
     traces = re.findall(r"```markdown\n(.*?)```", DISPATCH.read_text(encoding="utf-8"), re.S)
-    assert len(traces) == 2
+    assert len(traces) == 3
     for trace in traces:
         result = checker.lint(trace)
         assert result["verdict"] == "pass", _failing(result)
@@ -304,3 +304,19 @@ def test_low_risk_documented_forms_pass_without_weakening_hazards():
     skipped = checker.lint(_sub(CONTROL, "Human Review", "skipped"))
     assert skipped["verdict"] == "pass"
     assert _failing(skipped) == []
+
+
+def test_capitalized_non_prefix_does_not_trigger_r4():
+    checker = _checker()
+    for wording in (
+        "Non-production staging refactor",
+        "NON-DESTRUCTIVE dry run check",
+    ):
+        result = checker.lint(_sub(CONTROL, "Goal", wording))
+        assert result["verdict"] == "pass", wording
+        assert _failing(result) == [], wording
+
+    blocked = checker.lint(_sub(CONTROL, "Goal", "deploy to production"))
+    assert blocked["verdict"] == "fail"
+    row = next(r for r in blocked["rows"] if r["field"] == "Human Review")
+    assert row["detail"] == "R4"

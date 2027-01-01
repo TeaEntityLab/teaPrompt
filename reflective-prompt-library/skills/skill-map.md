@@ -57,15 +57,15 @@ Routing fairness rule:
 
 | Prompt Area | Workflow Skill |
 | --- | --- |
-| Core minimal, core short, master, daily minimal, global controller | `reflective-dispatch`, `reflective-brief` |
+| Core minimal, core short, master, daily minimal, global controller, agent selection, artifact promotion, workflow recipes | `reflective-dispatch`, `reflective-brief` |
 | Socratic, critical thinking, counterargument, falsifiability, Why/What/How/Done, Task start | `reflective-brief`, `reflective-review` |
-| Spec writer, usage-first, task slicer, test designer (plan-only), workflow design (plan-only), workflow engine, SOP compiler | `reflective-spec-plan`, with `04-agent/workflow-engine.md` and `04-agent/sop-compiler.md` as supporting source material |
-| Implementation agent, executable tests, test design during code work, local feedback, Codex/OpenCode | `reflective-implement` |
+| Spec writer, usage-first, task slicer, test designer (plan-only), workflow design (plan-only), workflow engine, SOP compiler, workflow acquisition | `reflective-spec-plan`, with `04-agent/workflow-engine.md` and `04-agent/sop-compiler.md` as supporting source material |
+| Implementation agent, executable tests, test design during code work, local feedback, Codex/OpenCode, `AGENTS.md`, `cursor-rules` | `reflective-implement` |
 | Code reviewer, review-rating-fix | `reflective-review` |
 | Minimality, anti-overengineering, YAGNI, stdlib/native/dependency ladder | `reflective-minimality`, with `reflective-review` or `reflective-implement` as needed |
-| Context engineering, long context, Gemini long document, research, scaffold provenance | `reflective-research`, with `04-agent/agent-scaffold-provenance.md` as supporting source material |
+| Context engineering, long context, Gemini long document, research, scaffold provenance, external adoption review | `reflective-research`, with `04-agent/agent-scaffold-provenance.md` as supporting source material |
 | High-risk and runtime trust boundaries | `reflective-risk`, with `04-agent/runtime-trust-boundary.md` as supporting source material |
-| Context handoff, retro, memory consolidation | `reflective-handoff-retro` |
+| Context handoff, retro, memory consolidation, `PROJECT_KNOWLEDGE.template.md` | `reflective-handoff-retro` |
 
 ## Installation Notes
 
@@ -77,7 +77,7 @@ These optional packs produce scripts, contracts, verification maps, evaluation r
 
 | Pack skill | Use when | Route elsewhere when |
 | --- | --- | --- |
-| `flow-control-generator` | User wants a **runnable one-pass** flow script (pipeline, fan-out/fan-in, conditional routing, orchestrator-workers) over a host CLI | No-code workflow spec → `reflective-spec-plan` with `04-agent/workflow-engine.md`; iterative loops → `flow-loop-harness` |
+| `flow-control-generator` | User wants a **runnable one-pass** flow script (pipeline, fan-out/fan-in, conditional routing, DAGs, orchestrator-workers) over a host CLI | No-code workflow spec → `reflective-spec-plan` with `04-agent/workflow-engine.md`; iterative loops → `flow-loop-harness` |
 | `flow-loop-harness` | User wants a **runnable loop** script (loop until verified, ralph-style backlog, writer–critic rounds) with external verifiers and caps | Recurring objective check → primary workflow + in-repo `verifier/test` artifact (Acquisition L3); durable multi-session workflow → `reflective-spec-plan` |
 | `agent-governance-scaffold` | User wants **governance scaffolding** for an effect-producing agent (four-power split, capability tokens, broker receipts, lease-keyed effect budgets, L0–L5 acceptance ladder, constitutional paths, named approval, mutation/canary set) | Flow/loop control scripts → `flow-control-generator` / `flow-loop-harness`; governance workflow/spec on paper (no emitted contract files) → `reflective-spec-plan`; high-risk auth/permission review → `reflective-risk` |
 | `governed-delivery` | User wants a task **delivered end-to-end under governance** (gate sequence, oracle manifest, task packet, failure-signature exits, decorrelated verification, evidence ledger, named acceptance record, autonomy envelope) as an emitted delivery contract set | Effect authority, capability tokens, broker receipts → `agent-governance-scaffold`; iteration → `flow-loop-harness`; fixed topology → `flow-control-generator`; no-code delivery spec → `reflective-spec-plan`; side effects → `reflective-risk` first |

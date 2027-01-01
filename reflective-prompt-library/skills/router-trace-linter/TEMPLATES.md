@@ -133,7 +133,7 @@ def sentence(value):
 def hazard(text):
     for clause in re.split(r"[.;\n]", text or ""):
         for m in HAZARD.finditer(clause):
-            if clause[:m.start()].endswith("non-"):
+            if clause[:m.start()].lower().endswith("non-"):
                 continue  # directly prefixed (e.g. non-destructive, non-production)
             before = clause[:m.start()]
             neg = None

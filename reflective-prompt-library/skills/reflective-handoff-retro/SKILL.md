@@ -50,7 +50,7 @@ Escalation:
 
 Use when switching tools, agents, models, sessions, or context windows.
 
-When the session kept a State Ledger (`reflective-implement`), a research ledger (`reflective-research`), or a loop ledger (`flow-loop-harness` state files), attach it under `Files / Artifacts` — or summarize it only after the Continuation Packet check below confirms every identifier, count, command, and open unknown survived, including named invalidations and their affected decisions or steps — instead of re-deriving state from the transcript.
+When the session kept a State Ledger (`reflective-implement`), a research ledger (`reflective-research`), a Claims Ledger (`reflective-review`), or a loop ledger (`flow-loop-harness` state files), attach it under `Files / Artifacts` — or summarize it only after the Continuation Packet check below confirms every identifier, count, command, and open unknown survived, including named invalidations and their affected decisions or steps — instead of re-deriving state from the transcript. When summarizing statuses across phases, name the source ledger's status family (brief, research, implement, or review) so equivalent epistemic states are not misread.
 
 If an external mutation's outcome is still unknown, the handoff must preserve
 the operation ID, exact parameter/resource/version binding, dispatch and receipt
@@ -85,7 +85,7 @@ A continuation packet carries the spec version, the State Ledger, oracle manifes
 
 It also carries named invalidations — claims or supports refuted, retracted, or superseded since recording, with the decisions or steps depending on them — and includes those invalidations and dependency links in the source-fidelity check.
 
-When a task is waiting for a decision, distinguish work already authorized from the step that must wait. Carry the task and revision, who can decide, why their answer matters, and your recommendation. Give the successor the owner's actual reply from the task record and the next action it covers. Don't ask again if that answer still applies; a suggestion, a refusal, or an answer for a different scope does not authorize the blocked step.
+When a task is waiting for a decision, distinguish work already authorized from the step that must wait. Carry the task and revision, who can decide, why their answer matters, and your recommendation. Give the successor the owner's actual reply from the task record and the next action it covers. Don't ask again if that answer still applies; a suggestion, a refusal, or an answer for a different scope does not authorize the blocked step. Match each open request to its actual reply and named deliverable before marking it closed — neither a host session status (`completed`/`aborted`), a source-fetch receipt, nor a verified save or commit receipt proves that every requested deliverable or open question was answered.
 
 ## Retro Workflow
 
