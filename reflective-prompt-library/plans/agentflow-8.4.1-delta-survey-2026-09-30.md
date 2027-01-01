@@ -2,7 +2,7 @@
 
 > **Status: decided — nine upstream candidates not adopted; one local recipe correction adopted (AF841-M1); no skill, routing, permission, dependency, or runtime change.** The delta starts at the 8.3.3 baseline `738d0b3f4aa1df870835813d9dcc015136628434`, recorded in the [2026-09-28 factory rethink panel](software-factory-rethink-panel-record-2026-09-28.md), downstream of the [8.3.2](agentflow-8.3.2-delta-survey-2026-09-22.md), [8.3.0](agentflow-8.3-delta-survey-2026-09-21.md), [8.2.0](agentflow-8.2-delta-survey-2026-09-13.md), and [2026-09-05](agentflow-survey-2026-09-05.md) surveys. The user authorized worthwhile doc/skill updates, not automatic promotion. The span carries 8.3.4, 8.4.0, and 8.4.1; the requested 8.4.1 patch itself is documentation/metadata-only. Existing guards cover the doc repair; no new paragraph-pin test is added.
 
-> **Current-source pointer (2026-11-12):** the [Agentflow 9.1.10 supplement](#agentflow-9110-delta--2026-11-12) records the source-only delta from v9.1.6; AF9110-DOC1 adopts reference documentation only. The [November 4 observations](#agentflow-916-delta--2026-11-04), [October v9 refresh](#agentflow-9-refresh--2026-10-25) and v8 findings remain dated evidence, not current-host certifications. Firstmate remains separate, last checked here on 2026-10-22.
+> **Latest comparison:** [Agentflow 10.0.4](#agentflow-1004-delta--2027-01-01) follows [9.1.12](#agentflow-9112-delta--2026-11-17) and adds one optional [Git publication example](../02-engineering/test-designer.md#who-would-receive-the-deleted-note). The [November 4 observations](#agentflow-916-delta--2026-11-04), [October v9 refresh](#agentflow-9-refresh--2026-10-25) and v8 findings remain dated evidence, not current-host certifications. Firstmate remains separate, last checked here on 2026-10-22.
 
 ## Research Question and Scope
 
@@ -710,3 +710,126 @@ source repair or an authorized host reproduction can change a corresponding
 finding, without rewriting the historical receipt. Documentation validation
 establishes discoverability and record consistency only; it cannot clear
 runtime holds.
+
+## Agentflow 10.0.4 delta — 2027-01-01
+
+**What would a push disclose if the final files look safe?** A recipient can
+read a note in an earlier commit even after a later commit deletes it.
+[Who would receive the deleted note?](../02-engineering/test-designer.md#who-would-receive-the-deleted-note)
+adds that case to Test Designer. No change to Skills, routing or runtime.
+
+### Evidence Actually Checked
+
+`git ls-remote` resolved the original repository's tags to the commits below.
+The [comparison from 9.1.12](https://github.com/agfnow/agentflow/compare/1e9fc320f6363adb34139563809d4735b34b6845...2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1) lists 108 file changes, including two renames (checked 2027-01-01).
+The changed paths matched the source archives when counting both sides of
+each rename. Review covered selected guides, implementations and test
+assertions, not every changed line. These are comparison points, not required
+upgrade steps.
+
+| Core revision | What distinguishes it? |
+| --- | --- |
+| [9.1.12 · `1e9fc32`](https://github.com/agfnow/agentflow/blob/1e9fc320f6363adb34139563809d4735b34b6845/skills/agentflow/assets/.agentflow/ag.json#L1-L12) | Previous survey baseline. Settings schema 14. |
+| [9.2.5 · `1e1baa1`](https://github.com/agfnow/agentflow/blob/1e1baa14657e9358cf58c3503384a89574a3b642/skills/agentflow/assets/.agentflow/ag.json#L1-L23) | Already schema 15. The [delivery guide](https://github.com/agfnow/agentflow/blob/1e1baa14657e9358cf58c3503384a89574a3b642/skills/agentflow/references/delivery.md#L74-L82) already asks the host to inspect every outgoing commit (checked 2027-01-01). |
+| [10.0.4 · `2fe453f`](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/assets/.agentflow/ag.json#L1-L23) | `main`, HEAD and the peeled `agentflow-v10.0.4` tag agreed. Still schema 15, now with `assist-mode` and `writing-guide`. Both 9.2.5 and 10.0.4 default automatic commits and pushes to on. Defaults do not confer permission. |
+
+The [release](https://github.com/agfnow/agentflow/releases/tag/agentflow-v10.0.4) was published 2026-12-31 (checked 2027-01-01).
+All 63 files in `agentflow-10.0.4.zip` matched the relative paths and bytes
+under `skills/agentflow/` at that commit, including hidden files. ZIP SHA-256:
+`e04f0ba38f937e4c7441f6b1da74fcaa38c8251988cbb43996398866a673b896`.
+That identifies the download, not a user's installed or loaded copy.
+
+**Which update?** The [maintainer's guide](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/README.md#L17-L23) says Git and plugin installs tracking the original source move to v10 when updated. For v9 it points to [agentflow-v9](https://github.com/agfnow/agentflow-v9/blob/df7e62f96eb1eb18a50dbe2b800e25d3c9548e66/README.md#L1-L3), also labeled 9.2.5 but with a different update source (checked 2027-01-01).
+A [migration check](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/migrate.js#L19-L42) can report `current` before reading notebook history. It covers settings and Git exclusion of the owner marker, not [startup instructions, hooks or queue conversion](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/references/migration.md#L3-L5).
+For new projects, [9.2.5](https://github.com/agfnow/agentflow/blob/1e1baa14657e9358cf58c3503384a89574a3b642/skills/agentflow/scripts/init.js#L30-L35) consults the environment when no language is supplied. The [10.0.4 test](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/init.test.js#L349-L357) expects `zh-tw` across three environment settings (checked 2027-01-01). This says nothing about translating existing notes.
+
+#### Which commits would the recipient get?
+
+The [Git guide](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/references/git.md#L15-L25) distinguishes permission to send code from permission to share records with each actual recipient, including records at old paths (checked 2027-01-01).
+Two different paths illustrate why this matters:
+
+- [Ordinary inspection](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/delivery.js#L5-L39) checks a supplied linear history commit by commit. For `.agentflow` or the configured directory, the [add-then-delete test](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/notebook.test.js#L235-L250) expects missing permission and the string `"true"` to fail. Boolean `true` yields counts. The helper neither obtains consent nor pushes (checked 2027-01-01).
+- [Feature delivery](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/feature-merge.js#L171-L197) rechecks the destination before invoking Git. The [redirect test](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/feature-merge.test.js#L738-L763) expects a destination error and unchanged remote tips. After restoring the destination and renewing permission it compares the first tip with local `main` and the second with its original value (checked 2027-01-01).
+
+Neither assertion set proves that no send was attempted. The TeaPrompt
+example adds a final code-only commit, an allowed control and an observation
+of both the request and the actual ref changes. It does not describe an
+end-to-end test run against Agentflow.
+
+#### Can a verified receipt leave a decision open?
+
+Yes. The [restart test](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/notebook.test.js#L322-L349) expects a verified receipt for `A-002` after checking local `HEAD`, yet the next intake still reports `Q-002-1` unanswered (checked 2027-01-01).
+The [ordinary check](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/notebook.js#L226-L240) checks the supplied digest, [round structure](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/rounds.js#L48-L62) and stable reread. `--head` adds local notebook blob equality; `--released` checks that the owner marker is absent.
+[Separate assertions](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/notebook.test.js#L252-L278) expect plain verification to succeed before either extra check passes. The [record guide](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/references/records.md#L29-L37) explicitly allows receipts for pending updates (checked 2027-01-01).
+In a [handoff](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-what-survives-a-session-cleanup),
+keep the save closed and the decision open. Match the answer and deliverable
+to the request before accepting the work. None of these checks proves a push.
+
+#### Did the split settle the earlier failures?
+
+The [separate queue Skill](https://github.com/agfnow/agf-looper/blob/d4fbad4cca2bbe4bb3d03da0d59fe1734876a11b/skills/agf-looper/SKILL.md#L1-L8) labels itself 10.0.0, not the core release number (checked 2027-01-01).
+It can [record a blocked review](https://github.com/agfnow/agf-looper/blob/d4fbad4cca2bbe4bb3d03da0d59fe1734876a11b/skills/agf-looper/scripts/looper.js#L672-L685). The [pass check](https://github.com/agfnow/agf-looper/blob/d4fbad4cca2bbe4bb3d03da0d59fe1734876a11b/skills/agf-looper/scripts/looper.js#L337-L355) considers the latest success, source and outstanding reviews. [Cleanup](https://github.com/agfnow/agf-looper/blob/d4fbad4cca2bbe4bb3d03da0d59fe1734876a11b/skills/agf-looper/scripts/looper-cleanup.js#L48-L55) requires every retained ordinary review to be complete or cancelled, with a result and no errors.
+That difference does not show whether the [9.1.6 synthetic history](#reproduced-cleanup-state-inconsistency)
+can arise and persist through a complete standalone run. On macOS,
+[ordinary finish](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/notebook.js#L145-L185) retires the marker locally, but the [feature path](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/scripts/feature-common.js#L84-L94) still checks Trash access (checked 2027-01-01).
+The [earlier incomplete run](#separate-incomplete-feature-path) remains
+`INCOMPLETE_HOST_PRECONDITION`, not a result for this release.
+
+### Panel Consensus
+
+Four parallel, read-only reviews of the proposal against TeaPrompt `e0035e6`
+returned **AGREE WITH CHANGES**. All saw the same evidence and proposed
+direction. This was a critique, not a blind comparison or four replications.
+Study the checks and adopt one illustration, not the software.
+
+#### Required Wording Changes
+
+| Perspective | Question that changed the recommendation or wording |
+| --- | --- |
+| Scope and readership | Would a reader with only the installed Skill see the example? No. Its authority rules must stand alone. The [merge example](../02-engineering/test-designer.md#did-the-merge-wait-for-approval) already catches a substituted commit, so keep the tip fixed when changing permission or recipient. |
+| Git test design | Could a last-commit check pass the upstream example? Yes, the deletion is last. End with a code edit and distinguish deliberate holds from failed attempts. |
+| Handoff | Could a real receipt coexist with unfinished work? Yes. Show the unanswered question, not just the weaker pre-commit check. |
+| Release evidence | Does a matching ZIP establish which version the host ran? No. Identify each source separately and preserve the earlier limits. |
+
+#### Shared Findings
+
+The [portable risk Skill](../skills/reflective-risk/SKILL.md#rules) already
+requires authorization for this work and binds external effects to exact
+parameters and scope. The gap is a test example, not a missing duty.
+For reviews, [deriving a counterexample before reading the author's case](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/references/accept.md#L17) and [pairing a fresh variant with a legitimate control](https://github.com/agfnow/agentflow/blob/2fe453fbb32fae0b2ecb8d3b963e60f6802a6ec1/skills/agentflow/references/verification.md#L7) are upstream guidance (checked 2027-01-01).
+TeaPrompt already illustrates [initial judgment before seeing a verdict](../04-agent/review-rating-fix.md).
+No comparison here measured review quality.
+
+#### Disagreements / Residual Risks
+
+[INFERENCE] The strongest case for keeping everything in the survey is that
+the merge example already checks identity. But a checker could enforce the
+approved commit ID exactly and still publish a note in its ancestry to the
+wrong recipient. The handoff example, by contrast, already asks which part
+of the request remains open. No installation, upstream tests, live delivery,
+concurrency or cross-platform recovery was exercised in this comparison.
+
+### Candidate Adoption Ledger — v10.0.4
+
+| ID | Candidate | Decision and evidence | Reopen when |
+| --- | --- | --- | --- |
+| AF1004-DOC1 | Publication example and source refresh | Adopted in Test Designer, this supplement, the catalogue and generated index. A final diff omits earlier disclosures. | Another example catches both the historical note and a redirected recipient, or the source changes. |
+| AF1004-SK1 | New approval, review or handoff rule | Not adopted. Existing scope and [acceptance distinctions](../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md) cover the duties. | A standalone consumer can follow the contract yet treat a changed recipient as authorized or close a pending decision on a save receipt alone. |
+| AF1004-RT1 | Automatic publishing or queue integration | Not adopted. Execution and recovery belong to the host. Prior holds stand. | A demonstrated local need, explicit owner authorization and relevant host evidence, including blocked → pass → cleanup and genuinely unsettled controls. |
+
+### Falsifiability and checks
+
+A last-diff check, a check of the remote name alone and an unconditional
+refusal must each fail a different case. A rejected send or a reverted update
+must not count as a hold.
+
+A local Git demonstration with two bare receivers and file transport only
+matched all four expected traces and detected all seven counterexamples:
+last commit only, remote name only, blanket refusal, rejected push, reverted
+update, queued request and timeout. After the approved push, A could read
+the deleted note at `main~2`. The driver simulated approval decisions,
+queueing and timeout; it did not run Agentflow.
+
+The engineering prompt and composer tests cover the reading surface; the
+link, record-hygiene and index checks cover discovery. They cannot establish
+enforcement or reader outcomes.

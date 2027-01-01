@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-31T11:40:32.698954",
+  "generated_at": "2027-01-01T11:13:54.081028",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -1737,10 +1737,14 @@
         {
           "level": 3,
           "text": "Did the merge wait for approval?"
+        },
+        {
+          "level": 3,
+          "text": "Who would receive the deleted note?"
         }
       ],
-      "line_count": 223,
-      "char_count": 10356
+      "line_count": 251,
+      "char_count": 11840
     },
     {
       "path": "reflective-prompt-library/02-engineering/usage-first.md",
@@ -6555,6 +6559,7 @@
           "agentflow-8.3-delta-survey-2026-09-21.md",
           "agentflow-8.2-delta-survey-2026-09-13.md",
           "agentflow-survey-2026-09-05.md",
+          "../02-engineering/test-designer.md#who-would-receive-the-deleted-note",
           "../04-agent/workflow-recipes.md#factory-composition-rules",
           "../skills/governed-delivery/SKILL.md#host-preconditions",
           "../skills/reflective-review/SKILL.md",
@@ -6569,7 +6574,13 @@
           "../skills/reflective-review/SKILL.md",
           "../skills/reflective-implement/SKILL.md",
           "../skills/reflective-spec-plan/SKILL.md",
-          "../skills/reflective-brief/SKILL.md"
+          "../skills/reflective-brief/SKILL.md",
+          "../02-engineering/test-designer.md#who-would-receive-the-deleted-note",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-what-survives-a-session-cleanup",
+          "../02-engineering/test-designer.md#did-the-merge-wait-for-approval",
+          "../skills/reflective-risk/SKILL.md#rules",
+          "../04-agent/review-rating-fix.md",
+          "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md"
         ]
       },
       "structure": [
@@ -6772,10 +6783,54 @@
         {
           "level": 3,
           "text": "Falsifiability and handoff"
+        },
+        {
+          "level": 2,
+          "text": "Agentflow 10.0.4 delta — 2027-01-01"
+        },
+        {
+          "level": 3,
+          "text": "Evidence Actually Checked"
+        },
+        {
+          "level": 4,
+          "text": "Which commits would the recipient get?"
+        },
+        {
+          "level": 4,
+          "text": "Can a verified receipt leave a decision open?"
+        },
+        {
+          "level": 4,
+          "text": "Did the split settle the earlier failures?"
+        },
+        {
+          "level": 3,
+          "text": "Panel Consensus"
+        },
+        {
+          "level": 4,
+          "text": "Required Wording Changes"
+        },
+        {
+          "level": 4,
+          "text": "Shared Findings"
+        },
+        {
+          "level": 4,
+          "text": "Disagreements / Residual Risks"
+        },
+        {
+          "level": 3,
+          "text": "Candidate Adoption Ledger — v10.0.4"
+        },
+        {
+          "level": 3,
+          "text": "Falsifiability and checks"
         }
       ],
-      "line_count": 712,
-      "char_count": 72091
+      "line_count": 835,
+      "char_count": 85160
     },
     {
       "path": "reflective-prompt-library/plans/agentflow-survey-2026-09-05.md",
@@ -11025,6 +11080,8 @@
           "agent-work-and-evidence-survey-2026-12-28.md#what-grew-by-172-times",
           "../02-engineering/test-designer.md#did-the-merge-wait-for-approval",
           "noodle-survey-2026-12-31.md",
+          "../02-engineering/test-designer.md#who-would-receive-the-deleted-note",
+          "agentflow-8.4.1-delta-survey-2026-09-30.md#which-commits-would-the-recipient-get",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-investigating-a-slow-query",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-finishing-without-breaking-a-limit",
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-was-the-limit-enforced",
@@ -11064,7 +11121,7 @@
           "cat-wu-product-method-survey-2026-11-09.md",
           "cat-wu-product-method-survey-2026-11-09.md#review-of-the-recent-surveys",
           "eian-video-workflow-survey-2026-11-09.md",
-          "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9112-delta--2026-11-17",
+          "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-1004-delta--2027-01-01",
           "fable-5-scaffold-provenance-reflection-2026-06-11.md#fable-52-mirror-check--2026-11-12",
           "token-quota-decomposition-survey-2026-11-09.md",
           "agent-efficiency-autonomy-learning-survey-2026-11-01.md#grok-methodology-follow-through--2026-11-04",
@@ -11199,6 +11256,7 @@
           "../AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-comparing-agent-runs",
           "agent-work-and-evidence-survey-2026-12-28.md",
           "noodle-survey-2026-12-31.md",
+          "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-1004-delta--2027-01-01",
           "agentic-sop-workflow-reflection-2026-06-13.md",
           "../04-agent/sop-compiler.md",
           "../skills/reflective-review/SKILL.md",
@@ -11264,6 +11322,7 @@
           "josh-strange-model-access-survey-2026-12-28.md#candidate-adoption-ledger",
           "agent-work-and-evidence-survey-2026-12-28.md#candidate-adoption-ledger",
           "noodle-survey-2026-12-31.md#candidate-adoption-ledger",
+          "agentflow-8.4.1-delta-survey-2026-09-30.md#candidate-adoption-ledger--v1004",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#agentflow-9-refresh--2026-10-25",
           "agentflow-8.4.1-delta-survey-2026-09-30.md#firstmate-separate-project-prior-baseline-and-latest-identity",
           "agentic-sop-workflow-reflection-2026-06-13.md",
@@ -11433,8 +11492,8 @@
           "text": "Agentflow 9 follow-through — 2026-10-25"
         }
       ],
-      "line_count": 740,
-      "char_count": 185582
+      "line_count": 744,
+      "char_count": 186584
     },
     {
       "path": "reflective-prompt-library/plans/fable-5-scaffold-provenance-reflection-2026-06-11.md",
