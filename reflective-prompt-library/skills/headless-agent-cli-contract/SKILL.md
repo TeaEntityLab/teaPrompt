@@ -85,7 +85,7 @@ Before the recipe is handed to a host harness:
 
 ## Honest Limits
 
-- In the 2026-10-06 dry run, all provider invocations ran host-side: seatbelt denies the egress they need (even ollama's loopback). In November 2026, local `sandbox-exec` profiles denied shell and localhost access. The WGS-X4b continuation denied workspace writes; the RFT-1 repair job allowed writes to its fixture. Provider egress stayed open; stream events detected server-side tool calls rather than preventing them. Fully egress-denied model workers remain unverified.
+- In TASK-004/005 (2026-10-06), all provider invocations ran host-side: seatbelt denies the egress they need (even ollama's loopback). Two later jobs used local `sandbox-exec` profiles that denied shell and localhost access. The WGS-X4b continuation (2026-11-26) denied workspace writes; the RFT-1 repair job (2026-11-27) allowed writes to its fixture. Provider egress stayed open; stream events detected server-side tool calls rather than preventing them. Fully egress-denied model workers remain unverified.
 - Treatment/control pilot arms differed in model *and* guidance (`devin swe-2-max` vs `ollama qwen2.5-coder:1.5b`) — composite effect only, n=1 per arm, directional.
 - Recipes pin observed versions; CLI flag drift invalidates a recipe until re-probed.
 - No recipe covers cost/latency envelopes: host-enforced caps stayed `UNKNOWN` (no budgeted model calls in the dry run) and remain a hard prerequisite before repeated or tool-using runs.

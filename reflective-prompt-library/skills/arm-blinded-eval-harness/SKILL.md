@@ -117,7 +117,7 @@ applying.
 - Same-model requirement is a stop gate, not a repair: if the arms ran different models (as in the 2026-10-06 pilot: `devin swe-2-max` vs `ollama qwen2.5-coder:1.5b`), the output is a composite reading, and this harness refuses to present it as a skill effect.
 - One pass per arm per pair unless the ticket predeclares repeats: directional single-case evidence only. Alternated order is reported, not claimed canceled — two pairs cannot separate order effects from fixture-order interaction.
 - A single ordinal guess is evidence of nothing in either direction: one failed or successful ordinal-only prediction is not blinding proof — the guarantee is the order-independent scoring schedule, verified by the swapped-order run, not by any predictor's hit rate.
-- The October 2026 pilot ran providers host-side. November model-worker restrictions varied by job; they do not establish scorer isolation.
+- The 2026-10-06 pilot ran providers host-side. WGS-X4b and RFT-1 used different restrictions on model workers. Neither establishes scorer isolation.
 - Discarded-invocation re-runs cost budget: each re-run decrements the ticket's declared invocation cap. Ledger entries without raw receipts invalidate the run note.
 
 ## Demotion Triggers

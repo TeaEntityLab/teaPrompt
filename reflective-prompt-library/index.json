@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2027-01-01T14:52:31.401187",
+  "generated_at": "2027-01-01T14:58:02.490269",
   "repo_root": ".",
   "categories": {
     "prompt-library": {
@@ -25120,7 +25120,7 @@
         }
       ],
       "line_count": 140,
-      "char_count": 17146
+      "char_count": 17156
     },
     {
       "path": "reflective-prompt-library/skills/flow-control-generator/SKILL.md",
@@ -25583,7 +25583,7 @@
         }
       ],
       "line_count": 109,
-      "char_count": 11376
+      "char_count": 11412
     },
     {
       "path": "reflective-prompt-library/skills/reflective-brief/SKILL.md",
