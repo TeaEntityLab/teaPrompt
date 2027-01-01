@@ -10397,3 +10397,45 @@ The private Stage-1 inventory covered 1,146 `.sqlite` paths, 178 WAL files and 1
 Across nine large capture directories, `cmp` matched all 176 corresponding files in eight sets against the ninth. The sets differed in modification times; baseline receipts had eight distinct hashes. Of 588 initial-snapshot references, 36 matched by original path and digest and 546 by receipt-relative basename and digest only. Six references pointed to three deliberately altered fixtures. The bytes matched the test's tamper marker and each boundary recorded a rejection. Replacing them with the expected baseline would erase the negative control.
 
 Two isolated restores reproduced 1,571 files including 99 receipts, with independent files per path, matching modes, nanosecond modification times, sizes, hashes and sidecar presence. No database was opened through SQL. This checks the selected files, not original inode identity, database validity or the whole experiment. The archive remains on the source disk; no originals were removed.
+
+### Retiring experiment tools without losing the decision (2027-01-01)
+
+#### Panel Consensus
+
+The [Stage-1 decision](../reflective-prompt-library/plans/skill-dogfood-test-plan-2026-10-08.md#stage-1-outcome-disposition-2026-10-13) closed a question, not a requirement to keep a bootable laboratory. For interpretation, preserve the decision, denominator, missing outcomes and accounting. For audit, preserve the observations behind a named claim. For a new run, the old installation supplies neither authorization nor a qualified host. This narrows the earlier blanket hold; it is not disposal authority.
+
+#### Required Wording Changes
+
+“Verified in October” describes a check at that time. It does not mean “recoverable today.” “No current use observed” does not mean “no dependent configuration.” The [cleanup example](../reflective-prompt-library/AGENT_KNOWLEDGE_CONSTRAINTS_AND_ACCEPTANCE.md#worked-reference-what-survives-a-session-cleanup) now asks what capability would be lost.
+
+#### Shared Findings
+
+- **Keep the basis for the result.** Only three of 18 pairs had both primary ratings, all why-only ties. Keep the frozen judgments and nulls, original and [corrected ledgers](../reflective-prompt-library/plans/skill-dogfood-test-plan-2026-10-08.md#stage-1-go-corrective-offline-audit-2026-10-13), assignments, source copies, analysis, owner ruling and cumulative accounting (334 calls, 12 reserves, USD 0). A corrected leak classification was not another success. The outcome remains inconclusive.
+- **Store repeated bytes once.** The [capture restores](#restoring-sqlite-captures-2027-01-01) support retiring redundant working copies while keeping the content, per-occurrence paths, times, modes, sidecar states and distinct receipts. Original file identities would not survive a restore. The selected archive is not a substitute for the execution record.
+- **Keep decisions, not every draft.** Six linked research and review drafts had corresponding repository records. For example, the [Skills review](../reflective-prompt-library/plans/skills-multi-role-review-2027-01-01.md) records why the ledger change was deferred and when to revisit it. A second copy of the discussion adds nothing to that decision. Unique source attachments or unresolved requests need separate treatment.
+
+#### Disagreements / Residual Risks
+
+Four advisory reviews qualified the prior hold. The outcome reviewer favored independent backup before release; the tooling, documentation and privacy reviewers distinguished a lost reinstall option from lost proof and the exposure of another copy. A fifth reviewer opposed the hold but exceeded the public-only assignment by searching private session trees and reading transcript and archive records. Its judgment is excluded as independent evidence. Call metadata confirms the scope breach, not whether any withheld case was disclosed. Do not claim an uncontaminated review or resolve exposure by deleting records. Leave [protected custody](../reflective-prompt-library/plans/df-c2-protected-custody-workflow-spec-2026-10-15.md#source-of-truth-and-preservation) and [procedural non-reading](../reflective-prompt-library/plans/procedural-blind-dogfood-preregistration-2026-10-15.md#selected-method-and-limits) in force pending owner assessment.
+
+#### Evidence Actually Checked
+
+At repository revision `39006fe6ae`, the local [descriptive analysis](../reflective-prompt-library/plans/skill-dogfood-test-plan-2026-10-08.md#stage-1-bounded-descriptive-unblinding-2026-10-13) inventory pointed all 1,615 execution files to one temporary campaign root that was absent. A SHA-256 comparison against 395 regular files in the retained fresh cohort directory, excluding memory-boundary captures, found matches for 36 execution entries in the corrective audit. All 57 frozen source copies matched, covering all 54 protected code digests.
+
+Of 60 pinned analysis inputs, 51 matched at their recorded locations and five more matched frozen copies. Four had no matching standalone file in that comparison: the P0 record, accounting log, receipt and ledger. This does not rule out embedded or separately archived copies. No scores were recomputed. Missing paths do not establish why they disappeared or change the historical ruling.
+
+The earlier cleanup removed only the two [reconstructed expansions](#offline-runtime-reconstruction-2027-01-01). Both installer hashes still matched. No open runtime files or loaded service were observed, but two configurations still name the expanded CLI and state. Neither an offline reinstall nor a guest boot was demonstrated. Three interrupted reviews were replaced with packet-only critiques; role counts are not independent measurements.
+
+#### Candidate Adoption Ledger
+
+| ID | Candidate | Status | Evidence and next decision |
+| --- | --- | --- | --- |
+| RET-1 | Separate decision, audit and replay in the existing example | Adopted (documentation) | Revisit if a specific replay obligation is identified. |
+| RET-2 | Retire installers and consolidate duplicate working files | Completed by owner direction | The retained archive restored all 176 removed SQLite-family files. One complete comparison set and the separate capture receipts remain. |
+| RET-3 | Retire the shared historical environment | Completed by owner direction | Both configurations remain as evidence, not usable installations. Protected custody is unchanged. |
+
+**Recovery after retirement (2027-01-01).** The historical CLI, guest state, OCI archive and inactive test browser profile were removed. Both snapshot descriptors remain, not the disks they described. A future run needs a newly qualified environment. An isolated restore reproduced all 1,571 selected capture and receipt files. Content hashes, modes, sizes and modification times matched the pre-removal inventory without relying on deleted originals. The 27 quarantined histories and one later closed history also passed archive-only recovery after their working copies were removed. These were local restores, not independent backups or a replay of the experiment.
+
+**Did the four earlier archives fill the gap? (2027-01-02)** No standalone member matched the four unresolved analysis inputs. Of the 1,615 execution entries, 369 had matching bytes in these archives, but they represented just seven distinct contents, none larger than 291 bytes. Of those matches, 189 were empty files. Counting each match as a recovered observation would confuse shared content with evidence of a particular run.
+
+Each archive contained unique material. A private bundle preserved the four complete tar streams, including metadata and two FIFO headers, without opening a database or creating pipes from the archives. An isolated restore reproduced all four original gzip files byte for byte against the originals and their recorded digests. Exact gzip reproduction depends on a compatible encoder; the tar streams have separate checksums. The bundle is one local copy, not independent disaster recovery.

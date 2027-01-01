@@ -45,6 +45,8 @@ The [context-engineering lens](03-context/context-engineering.md) covers selecti
 
 ### Worked reference: what survives a session cleanup?
 
+**What would stop being possible if this file disappeared?** In a [closed experiment](../review/final-report.md#retiring-experiment-tools-without-losing-the-decision-2027-01-01), the decision and its limits were readable without the original tools. Checking the scores still needed the frozen inputs. Keeping the installers would not recover missing observations; discarding them would cost an offline reinstall option. Back up what would be unacceptable to lose, not every file once used to produce it. A protected copy may itself need approval.
+
 **What still needs an answer?** A session marked `aborted` may already contain the requested decision. A later session on the same topic may answer only part of an earlier request. In the [delivery check](../review/final-report.md#delivery-evidence-for-ambiguous-session-states-2026-12-21), matching the request to a reply and its named deliverable resolved cases the status field alone could not. A separate input history helped identify the request; it did not establish completion or grant fresh permission.
 
 **Which request did the answer satisfy?** In a [survey that went unanswered](../review/final-report.md#matching-a-reply-to-the-request-it-answers-2026-12-21), the requested article was fetched, but the reply reported a successful repair from the previous task. The repair would have been equally good evidence without the article. A useful handoff would keep the repair closed and carry forward the missing comparison, not repeat the repair or mark both tasks complete.
